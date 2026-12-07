@@ -1,0 +1,6 @@
+{
+  "name": "STYLIQ",
+  "description": "Your style. Your identity. Your confidence. An AI personal presentation companion coordinating outfits, grooming, wardrobe reuse, and strict budgets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
