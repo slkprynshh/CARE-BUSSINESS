@@ -94,6 +94,8 @@ export function App() {
   const [excludedForBudgetCount, setExcludedForBudgetCount] = useState(0);
 
   const [inspectedOutfitId, setInspectedOutfitId] = useState<string | null>(null);
+  const [inspectedRemix, setInspectedRemix] = useState<OutfitRecommendation | null>(null);
+  const [activeRemixItemId, setActiveRemixItemId] = useState<string | null>(null);
   const [selectedGroomingId, setSelectedGroomingId] = useState<string>('grm-sharp-minimal');
 
   // Deep AI Stylist state
@@ -366,6 +368,11 @@ export function App() {
   };
 
   const handleSwapSlot = (recId: string, slot: GarmentSlot, altItemId: string) => {
+    if (inspectedRemix && inspectedRemix.id === recId) {
+      setInspectedRemix((prev) => (prev ? swapOutfitSlotItem(prev, slot, altItemId) : null));
+      showToast('Updated remix item within your strict budget.');
+      return;
+    }
     setRecommendations((prev) =>
       prev.map((rec) => (rec.id === recId ? swapOutfitSlotItem(rec, slot, altItemId) : rec))
     );
@@ -807,6 +814,8 @@ export function App() {
     setActiveStoreTarget(null);
     setStoreMatches([]);
     setStoreBuyingGuide(null);
+    setActiveRemixItemId(null);
+    setInspectedRemix(null);
     const freshReq: StylingRequest = {
       occasion: 'campus_presentation',
       climateZone: DEFAULT_PROFILE.climateZone,
@@ -820,14 +829,22 @@ export function App() {
     showToast('All local browser data erased and reset.');
   };
 
+  const handleRemixOwnedItem = (itemId: string) => {
+    setInspectedOutfitId(null);
+    setInspectedRemix(null);
+    setActiveRemixItemId(itemId);
+    navigateTo('wardrobe');
+  };
+
   const inspectedOutfit = useMemo(() => {
+    if (inspectedRemix) return inspectedRemix;
     if (!inspectedOutfitId) return null;
     return (
       recommendations.find((r) => r.id === inspectedOutfitId) ??
       savedOutfits.find((s) => s.recommendation.id === inspectedOutfitId)?.recommendation ??
       null
     );
-  }, [inspectedOutfitId, recommendations, savedOutfits]);
+  }, [inspectedRemix, inspectedOutfitId, recommendations, savedOutfits]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F7F5] text-[#141413]">
@@ -920,11 +937,30 @@ export function App() {
         {activeView === 'wardrobe' && (
           <WardrobeView
             items={wardrobe}
+            profile={profile}
+            hardBudgetInr={request.hardBudgetInr}
+            climateZone={request.climateZone}
+            feedbackHistory={feedback}
             currency={profile.currency}
+            activeRemixItemId={activeRemixItemId}
+            onSelectRemixItem={setActiveRemixItemId}
+            savedIds={savedIds}
+            onInspectOutfit={(rec) => {
+              setInspectedOutfitId(null);
+              setInspectedRemix(rec);
+            }}
+            onToggleSave={handleToggleSave}
+            onFindSlotAcrossStores={handleFindSlotAcrossStores}
             onAddItem={handleAddWardrobeItem}
             onUpdateItem={handleUpdateWardrobeItem}
-            onDeleteItem={handleDeleteWardrobeItem}
-            onClearSamples={handleClearSamples}
+            onDeleteItem={(id) => {
+              if (activeRemixItemId === id) setActiveRemixItemId(null);
+              handleDeleteWardrobeItem(id);
+            }}
+            onClearSamples={() => {
+              setActiveRemixItemId(null);
+              handleClearSamples();
+            }}
             onRestoreSamples={handleRestoreSamples}
           />
         )}
@@ -1015,12 +1051,23 @@ export function App() {
         outfit={inspectedOutfit}
         profile={profile}
         isSaved={inspectedOutfit ? savedIds.has(inspectedOutfit.id) : false}
-        onClose={() => setInspectedOutfitId(null)}
+        onClose={() => {
+          setInspectedOutfitId(null);
+          setInspectedRemix(null);
+        }}
         onToggleSave={handleToggleSave}
         onSwapSlot={handleSwapSlot}
         onMarkItemOwned={handleMarkSlotOwned}
-        onOpenShopSmart={() => navigateTo('shop')}
-        onFindSlotAcrossStores={handleFindSlotAcrossStores}
+        onOpenShopSmart={() => {
+          setInspectedOutfitId(null);
+          setInspectedRemix(null);
+          navigateTo('shop');
+        }}
+        onFindSlotAcrossStores={(target) => {
+          setInspectedRemix(null);
+          handleFindSlotAcrossStores(target);
+        }}
+        onRemixOwnedItem={handleRemixOwnedItem}
       />
 
       {toast && (

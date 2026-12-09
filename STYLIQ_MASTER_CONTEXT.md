@@ -1,7 +1,7 @@
 # STYLIQ — Master Context & Canonical Handover
 
 - **Schema Version:** `1.0.0`
-- **Last Updated (UTC):** `2026-12-07T08:15:00Z`
+- **Last Updated (UTC):** `2026-12-07T09:56:00Z`
 - **Working Brand Name:** STYLIQ *(trademark & domain NOT yet cleared — `[FACT]`)*
 - **Tagline:** Your style. Your identity. Your confidence.
 - **Latest Verified Commit:** `unknown` *(run `git log -n 1` locally; founder controls commits/pushes)*
@@ -201,6 +201,7 @@ Pipeline (`[FACT]` implemented in `src/engine/stylingEngine.ts` + `server.ts`):
 | `2026-12-07` | Structured Discover Me `06. Face & Skin` into explicit **Face** (face shape, eyewear) and **Skin** (MST 1–10 tone, skin type, undertone, sun response, sensitivities) sub-classifications connected to Groom Me framing and care. | Keeps styling-relevant facial framing and non-medical skin care clearly organized, optional, and free of judgmental or diagnostic claims. | Active in preview |
 | `2026-12-07` | Added optional collapsible `05. Build & Proportions` (frame/build, shoulder-to-hip H/V/A/X/O balance, torso-to-leg balance, height bracket) to Discover Me and connected comfort-respecting drape/rise tips to Style Me detail views; kept `08. Basics & Budget` last. | Enables tailored silhouette and rise guidance across all gender presentations with zero fruit/food metaphors, zero attractiveness rankings, and zero main-card clutter. | Active in preview |
 | `2026-12-07` | Upgraded architecture to Hybrid Constrained AI Stylist (`/api/v1/ai/curate-outfits`), added dedicated **Color Match** page with optional ephemeral zero-retention photo harmony (`/api/v1/ai/photo-color-harmony`) and manual MST/undertone fallback, added **Beyond-Platform Cross-Store Finder** (`/api/v1/ai/discover-products` + budget-filtered links across Flipkart, Amazon, Meesho, Myntra, AJIO), added `party_night_out` occasion, and added dedicated **Privacy Policy & India DPDP Act 2023 Notice** page with unbundled unticked consent tick marks. | Delivers end-to-end AI personalization, multi-marketplace shopping beyond STYLIQ's catalog, and strict DPDP Act 2023 consent/zero-photo-retention safeguards while preserving 0% hard budget violations and zero fabricated live prices/URLs. | Active in preview |
+| `2026-12-07` | Shipped Gen Z & UX Upgrade Step 1: modern aesthetic taxonomy (`Clean Minimal`, `Smart Casual`, `Soft Tailored`, `Street & Utility`, `Indo-Modern`, `Festive Contemporary`), fluid Style Me **Vibe Blend** switcher, comfort-safe modern volume-contrast silhouette notes, **"One Piece, Multiple Vibes"** Wardrobe Remix engine (`generatePieceRemixes`) with Wardrobe & Outfit Detail entry points, calm AI loading skeletons, and hairline-border visual consistency pass. | Increases closet reuse and effortless everyday remixing without rigid style boxes or card clutter while preserving 0% budget and `no_tight_fits` violations. | Active in preview |
 
 ---
 
@@ -223,11 +224,12 @@ npm run build    # Production Vite bundle -> dist/
 npm run dev      # Local Express + Vite preview server on http://localhost:3000
 ```
 
-### Verified Checks (`2026-12-04T10:26Z` — `[VERIFIED]`)
+### Verified Checks (`2026-12-07T09:56Z` — `[VERIFIED]`)
 - `npm run lint` (`tsc --noEmit`): passed with 0 errors.
 - `npm run build` (`vite build`): succeeded.
-- `GET http://localhost:3000/` & `GET http://localhost:3000/api/v1/health`: HTTP 200 (`aiConfigured: false` in current sandbox; deterministic mode active).
-- Deterministic hard-budget invariant sweep (10 occasions × 6 caps `₹0–₹8,000` × wardrobe-first on/off): `240` recommendations checked, `0` hard budget violations.
+- Deterministic invariant sweep (11 occasions × 4 budgets `₹0–₹6,000` × 5 vibes with `no_tight_fits` enabled): `660` recommendations checked (`0` budget violations, `0` slim-fit violations).
+- `"One Piece, Multiple Vibes"` remix sweep (all starter wardrobe items × `₹0` and `₹3,500` caps): `30` remixes checked (`0` budget violations, `0` missing anchors, `0` slim-fit violations).
+- Live AI smoke test on sample portrait (`2026-12-07`): `/api/v1/ai/photo-color-harmony` HTTP 200 (`8.3s`, `photoRetained: false`), `/api/v1/ai/curate-outfits` HTTP 200 (`0` budget violations), `/api/v1/ai/discover-products` HTTP 200 (`4.3s`, honest guided-search fallback when Google Search grounding hit `429` quota).
 
 ---
 

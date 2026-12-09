@@ -8,7 +8,7 @@ import {
   ThumbsDown,
   ThumbsUp,
 } from 'lucide-react';
-import { CLIMATE_OPTIONS, OCCASION_OPTIONS } from '../data/catalog';
+import { CLIMATE_OPTIONS, OCCASION_OPTIONS, STYLE_ARCHETYPE_OPTIONS } from '../data/catalog';
 import { formatMoney } from '../lib/storage';
 import {
   ClimateZone,
@@ -19,6 +19,7 @@ import {
   OccasionId,
   OutfitRecommendation,
   ResolvedOutfitSlot,
+  StyleArchetype,
   StyleProfile,
   StylingRequest,
 } from '../types/styliq';
@@ -59,11 +60,21 @@ const ADJUST_REASONS: Array<{ code: FeedbackReason; label: string }> = [
 ];
 
 function formatArchetypeLabel(slug: string): string {
+  const match = STYLE_ARCHETYPE_OPTIONS.find((opt) => opt.id === slug);
+  if (match) return match.label;
   return slug
     .split('_')
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(' ');
 }
+
+const VIBE_MIXER_OPTIONS: Array<{ id: StyleArchetype | 'all'; label: string }> = [
+  { id: 'all', label: 'All your vibes' },
+  { id: 'minimalist', label: 'Clean Minimal' },
+  { id: 'smart_casual', label: 'Smart Casual' },
+  { id: 'streetwear', label: 'Street & Utility' },
+  { id: 'indo_western', label: 'Indo-Modern' },
+];
 
 const QUICK_INTENT_CHIPS = [
   'Party evening glow',
@@ -288,41 +299,70 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
           </div>
         </div>
 
-        {/* Quick Intent Chips + Color Match Shortcut */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {QUICK_INTENT_CHIPS.map((chip) => {
-              const active = request.contextNote.toLowerCase().includes(chip.toLowerCase());
-              return (
-                <button
-                  key={chip}
-                  type="button"
-                  onClick={() =>
-                    onChangeRequest({
-                      ...request,
-                      contextNote: active ? '' : chip,
-                    })
-                  }
-                  className={`px-2.5 py-1 text-[11px] rounded-xs border transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#1B3A4B] text-white border-[#1B3A4B]'
-                      : 'bg-[#F7F7F5] text-[#52524E] border-[#E2E2DC] hover:border-[#141413] hover:text-[#141413]'
-                  }`}
-                >
-                  {chip}
-                </button>
-              );
-            })}
+        {/* Fluid Vibe Blend + Color Match Shortcut */}
+        <div className="mt-4 pt-4 border-t border-[#EFEFEB] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs text-[#52524E] mr-1">Vibe blend:</span>
+            <div className="inline-flex flex-wrap bg-[#EFEFEB] p-0.5 rounded-sm gap-0.5">
+              {VIBE_MIXER_OPTIONS.map((v) => {
+                const active = (request.vibeFocus ?? 'all') === v.id;
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() =>
+                      onChangeRequest({
+                        ...request,
+                        vibeFocus: v.id === 'all' ? undefined : v.id,
+                      })
+                    }
+                    className={`px-2.5 py-1 text-xs rounded-xs transition-colors whitespace-nowrap cursor-pointer ${
+                      active
+                        ? 'bg-[#FFFFFF] text-[#141413] font-semibold'
+                        : 'text-[#52524E] hover:text-[#141413]'
+                    }`}
+                  >
+                    {v.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <button
             type="button"
             onClick={onOpenColorMatch}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1B3A4B] hover:underline underline-offset-4 cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1B3A4B] hover:underline underline-offset-4 cursor-pointer self-start lg:self-auto"
           >
             <Palette className="w-3.5 h-3.5" />
             <span>Match colors from photo / skin tone</span>
           </button>
+        </div>
+
+        {/* Quick Intent Cues */}
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          {QUICK_INTENT_CHIPS.map((chip) => {
+            const active = request.contextNote.toLowerCase().includes(chip.toLowerCase());
+            return (
+              <button
+                key={chip}
+                type="button"
+                onClick={() =>
+                  onChangeRequest({
+                    ...request,
+                    contextNote: active ? '' : chip,
+                  })
+                }
+                className={`px-2.5 py-1 text-[11px] rounded-xs border transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[#1B3A4B] text-white border-[#1B3A4B]'
+                    : 'bg-[#F7F7F5] text-[#52524E] border-[#E2E2DC] hover:border-[#141413] hover:text-[#141413]'
+                }`}
+              >
+                {chip}
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -411,16 +451,40 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
         </div>
       )}
 
-      {/* Empty state if strict budget blocks all combinations */}
-      {recommendations.length === 0 ? (
+      {/* Calm Loading Skeleton during AI Curation */}
+      {aiLoading ? (
+        <div
+          aria-live="polite"
+          aria-label="Curating your looks with AI"
+          className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7"
+        >
+          {[1, 2, 3].map((slot) => (
+            <div
+              key={slot}
+              className="bg-[#FFFFFF] border border-[#E2E2DC] rounded-sm overflow-hidden animate-pulse"
+            >
+              <div className="aspect-[3/4] w-full bg-[#EFEFEB]" />
+              <div className="p-6 space-y-4">
+                <div className="h-3 w-28 bg-[#EFEFEB] rounded-xs" />
+                <div className="h-6 w-48 bg-[#E2E2DC] rounded-xs" />
+                <div className="space-y-2">
+                  <div className="h-3 w-full bg-[#EFEFEB] rounded-xs" />
+                  <div className="h-3 w-4/5 bg-[#EFEFEB] rounded-xs" />
+                </div>
+                <div className="h-10 w-full bg-[#EFEFEB] rounded-xs pt-2" />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : recommendations.length === 0 ? (
         <div className="mt-10 bg-[#FFFFFF] border border-[#E2E2DC] rounded-sm p-10 text-center max-w-xl mx-auto">
           <h2 className="font-display text-2xl font-medium text-[#141413]">
             Let’s unlock a look within your budget
           </h2>
           <p className="mt-2 text-sm text-[#52524E] leading-relaxed">
             We kept your {formatMoney(request.hardBudgetInr, profile.currency)} cap protected and
-            didn’t show anything over budget. Try reusing your wardrobe or adjusting the cap
-            slightly.
+            didn’t show anything over budget. Try reusing your wardrobe, clearing a vibe filter, or
+            adjusting the cap slightly.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             {budgetRelaxationHintInr !== undefined && (
@@ -441,6 +505,15 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
                 className="px-4 py-2.5 text-xs font-medium border border-[#C9C9C0] bg-[#FFFFFF] text-[#141413] rounded-sm hover:border-[#141413] cursor-pointer"
               >
                 Use my wardrobe first
+              </button>
+            )}
+            {request.vibeFocus && (
+              <button
+                type="button"
+                onClick={() => onChangeRequest({ ...request, vibeFocus: undefined })}
+                className="px-4 py-2.5 text-xs font-medium border border-[#C9C9C0] bg-[#FFFFFF] text-[#141413] rounded-sm hover:border-[#141413] cursor-pointer"
+              >
+                Show all vibes
               </button>
             )}
           </div>

@@ -413,7 +413,7 @@ export const ShopSmartView: React.FC<ShopSmartViewProps> = ({
         {(storeBuyingGuide || filteredMatches.length > 0) && (
           <div className="pt-4 border-t border-[#EFEFEB] space-y-4">
             {storeBuyingGuide && (
-              <div className="p-4 bg-[#F7F7F5] border-l-2 border-[#1B3A4B] text-xs text-[#141413] leading-relaxed">
+              <div className="p-4 bg-[#F7F7F5] border border-[#E2E2DC] rounded-sm text-xs text-[#141413] leading-relaxed">
                 <span className="font-semibold text-[#1B3A4B]">AI shopping note: </span>
                 {storeBuyingGuide}
               </div>

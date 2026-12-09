@@ -117,12 +117,12 @@ export const CLIMATE_OPTIONS: Array<{ id: ClimateZone; label: string; hint: stri
 ];
 
 export const STYLE_ARCHETYPE_OPTIONS: Array<{ id: StyleArchetype; label: string; desc: string }> = [
-  { id: 'minimalist', label: 'Minimalist', desc: 'Clean lines, calm neutrals, quiet proportions' },
-  { id: 'smart_casual', label: 'Smart Casual', desc: 'Tailored ease bridging campus, work, and dinners' },
-  { id: 'classic_tailored', label: 'Classic Tailored', desc: 'Crisp collars, structured trousers, timeless balance' },
-  { id: 'streetwear', label: 'Relaxed Street', desc: 'Boxier cottons, overshirts, grounded sneakers' },
-  { id: 'indo_western', label: 'Indo-Western', desc: 'Kurtas & bandis remixed with modern tailoring' },
-  { id: 'ethnic_contemporary', label: 'Modern Ethnic', desc: 'Refined handloom sets for festive occasions' },
+  { id: 'minimalist', label: 'Clean Minimal', desc: 'Crisp lines, soft neutrals, quiet everyday proportions' },
+  { id: 'smart_casual', label: 'Smart Casual', desc: 'Relaxed tailoring bridging campus, internships, and dinners' },
+  { id: 'classic_tailored', label: 'Soft Tailored', desc: 'Structured collars, clean pleats, timeless ease' },
+  { id: 'streetwear', label: 'Street & Utility', desc: 'Intentional volume, boxy cottons, overshirts, grounded sneakers' },
+  { id: 'indo_western', label: 'Indo-Modern', desc: 'Kurtas & Nehru layers remixed with modern silhouettes' },
+  { id: 'ethnic_contemporary', label: 'Festive Contemporary', desc: 'Breathable handloom sets built to rewear beyond one event' },
 ];
 
 export const COMFORT_BOUNDARY_OPTIONS: Array<{ id: string; label: string }> = [

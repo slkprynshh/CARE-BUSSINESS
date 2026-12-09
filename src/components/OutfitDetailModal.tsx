@@ -20,6 +20,7 @@ interface OutfitDetailModalProps {
   onMarkItemOwned: (slotIndex: number, outfit: OutfitRecommendation) => void;
   onOpenShopSmart: () => void;
   onFindSlotAcrossStores: (target: CrossStoreSearchTarget) => void;
+  onRemixOwnedItem?: (itemId: string) => void;
 }
 
 export const OutfitDetailModal: React.FC<OutfitDetailModalProps> = ({
@@ -32,6 +33,7 @@ export const OutfitDetailModal: React.FC<OutfitDetailModalProps> = ({
   onMarkItemOwned,
   onOpenShopSmart,
   onFindSlotAcrossStores,
+  onRemixOwnedItem,
 }) => {
   const [matchOpen, setMatchOpen] = useState(false);
 
@@ -198,7 +200,21 @@ export const OutfitDetailModal: React.FC<OutfitDetailModalProps> = ({
                       </div>
                       <div className="text-right shrink-0">
                         {slot.isOwned ? (
-                          <span className="text-xs font-medium text-[#1E5631]">Owned</span>
+                          <div className="flex flex-col items-end gap-1">
+                            <span className="text-xs font-medium text-[#1E5631]">Owned</span>
+                            {onRemixOwnedItem && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onClose();
+                                  onRemixOwnedItem(slot.itemId);
+                                }}
+                                className="text-[11px] text-[#1B3A4B] hover:underline underline-offset-2 cursor-pointer"
+                              >
+                                Remix 3 ways
+                              </button>
+                            )}
+                          </div>
                         ) : (
                           <div>
                             <p className="font-mono text-xs text-[#8A5A00] tabular-nums">

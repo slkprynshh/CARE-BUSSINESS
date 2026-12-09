@@ -1,6 +1,7 @@
 import { CATALOG_ITEMS, GROOMING_PROTOCOLS, OUTFIT_TEMPLATES } from '../data/catalog';
 import {
   CatalogItem,
+  ClimateZone,
   ColorMatchResult,
   ColorPaletteSuggestion,
   FeedbackEntry,
@@ -10,6 +11,8 @@ import {
   OccasionId,
   OutfitRecommendation,
   OutfitTemplate,
+  PieceRemixOption,
+  PieceRemixResult,
   ResolvedOutfitSlot,
   ScoreBreakdown,
   SkinUndertone,
@@ -139,6 +142,41 @@ function buildProportionFitNote(profile: StyleProfile): string {
 
   // Keep concise: at most 2 complementary sentences inside the detail modal
   return tips.slice(0, 2).join(' ');
+}
+
+/**
+ * Generates modern, comfort-safe volume contrast guidance (e.g., boxy/relaxed top
+ * balanced with straight/tailored bottoms, or unstructured layer over clean base).
+ * Respects `no_tight_fits` strictly — never suggests body-hugging silhouettes when active.
+ */
+function buildVolumeContrastNote(slots: ResolvedOutfitSlot[], profile: StyleProfile): string {
+  const noTight = profile.comfortBoundaries.includes('no_tight_fits');
+  const top = slots.find((s) => s.slot === 'top');
+  const bottom = slots.find((s) => s.slot === 'bottom');
+  const layer = slots.find((s) => s.slot === 'layer');
+
+  if (layer && top) {
+    return noTight
+      ? 'Keep the outer layer unbuttoned over a relaxed base for clean vertical movement with zero cling.'
+      : 'An open structured layer over a clean base adds modern depth without feeling heavy.';
+  }
+
+  if (top && bottom) {
+    const topWide = top.fit === 'oversized' || top.fit === 'relaxed';
+    const bottomWide = bottom.fit === 'oversized' || bottom.fit === 'relaxed';
+    if (topWide && !bottomWide) {
+      return 'Relaxed upper volume paired with a cleaner leg line keeps proportions intentional and sharp.';
+    }
+    if (!topWide && bottomWide) {
+      return noTight
+        ? 'A clean-draping top over relaxed bottoms creates effortless modern balance with room to move.'
+        : 'A neater top tucked or hemmed at the hip balances relaxed trousers for a modern silhouette.';
+    }
+    if (topWide && bottomWide) {
+      return 'Intentional relaxed-on-relaxed volume looks sharpest with crisp cuffs, clean sneakers, or a light half-tuck.';
+    }
+  }
+  return '';
 }
 
 function matchesPresentation(tags: string[], presentation: StyleProfile['presentation']): boolean {
@@ -278,7 +316,8 @@ function assembleTemplateUnderBudget(
   template: OutfitTemplate,
   request: StylingRequest,
   profile: StyleProfile,
-  wardrobe: WardrobeItem[]
+  wardrobe: WardrobeItem[],
+  anchorItem?: WardrobeItem
 ): ResolvedOutfitSlot[] | null {
   const budgetCap = Math.max(0, request.hardBudgetInr);
 
@@ -289,7 +328,7 @@ function assembleTemplateUnderBudget(
     catalog: rankCatalogCandidates(slot, template, request, profile),
   }));
 
-  // First pass: pick best item per required slot (owned first if wardrobeFirst)
+  // First pass: pick best item per required slot (anchor item locked first, then owned if wardrobeFirst)
   const chosen: Array<{
     slot: GarmentSlot;
     owned?: WardrobeItem;
@@ -297,10 +336,20 @@ function assembleTemplateUnderBudget(
     cost: number;
     ownedPool: WardrobeItem[];
     catalogPool: CatalogItem[];
+    locked?: boolean;
   }> = [];
 
   for (const pool of requiredPools) {
-    if (pool.owned.length > 0) {
+    if (anchorItem && anchorItem.slot === pool.slot) {
+      chosen.push({
+        slot: pool.slot,
+        owned: anchorItem,
+        cost: 0,
+        ownedPool: [anchorItem, ...pool.owned.filter((w) => w.id !== anchorItem.id)],
+        catalogPool: pool.catalog,
+        locked: true,
+      });
+    } else if (pool.owned.length > 0) {
       chosen.push({
         slot: pool.slot,
         owned: pool.owned[0],
@@ -359,6 +408,19 @@ function assembleTemplateUnderBudget(
   const remaining = () => budgetCap - chosen.reduce((sum, c) => sum + c.cost, 0);
 
   for (const optSlot of template.optionalSlots) {
+    if (anchorItem && anchorItem.slot === optSlot) {
+      const ownedPool = matchWardrobeItem(optSlot, template, request, profile, wardrobe);
+      const catalogPool = rankCatalogCandidates(optSlot, template, request, profile);
+      chosen.push({
+        slot: optSlot,
+        owned: anchorItem,
+        cost: 0,
+        ownedPool: [anchorItem, ...ownedPool.filter((w) => w.id !== anchorItem.id)],
+        catalogPool,
+        locked: true,
+      });
+      continue;
+    }
     if (
       optSlot === 'layer' &&
       request.comfortPriority === 'maximum_breathability' &&
@@ -390,6 +452,18 @@ function assembleTemplateUnderBudget(
         });
       }
     }
+  }
+
+  // Ensure an optional-slot anchor item (layer/accessory) is always included even if template didn't list that optional slot
+  if (anchorItem && !chosen.some((c) => c.slot === anchorItem.slot)) {
+    chosen.push({
+      slot: anchorItem.slot,
+      owned: anchorItem,
+      cost: 0,
+      ownedPool: [anchorItem],
+      catalogPool: [],
+      locked: true,
+    });
   }
 
   const finalCost = chosen.reduce((sum, c) => sum + c.cost, 0);
@@ -443,9 +517,18 @@ function computeScoreBreakdown(
   profile: StyleProfile,
   feedbackHistory: FeedbackEntry[]
 ): ScoreBreakdown {
-  // 1. Style (30%)
+  // 1. Style (30%) — blends active Style Me vibeFocus smoothly with profile archetypes
+  const matchesFocus = request.vibeFocus ? template.styleArchetype === request.vibeFocus : false;
   const exactStyle = profile.styleArchetypes.includes(template.styleArchetype);
-  const style = exactStyle ? 94 : profile.styleArchetypes.length === 0 ? 78 : 68;
+  const style = matchesFocus
+    ? 100
+    : exactStyle
+    ? request.vibeFocus
+      ? 78
+      : 94
+    : profile.styleArchetypes.length === 0
+    ? 78
+    : 68;
 
   // 2. Occasion (25%)
   const occasion = template.occasionTags.includes(request.occasion) ? 95 : 58;
@@ -561,11 +644,13 @@ export function generateThreeOutfits(
     scored.push({ template, slots, breakdown });
   }
 
-  // Sort by occasion relevance bonus + weighted heuristic score
+  // Sort by active vibe focus (if toggled), occasion relevance, and weighted heuristic score
   scored.sort((a, b) => {
     const aOcc = a.template.occasionTags.includes(request.occasion) ? 1 : 0;
     const bOcc = b.template.occasionTags.includes(request.occasion) ? 1 : 0;
-    if (aOcc !== bOcc) return bOcc - aOcc;
+    const aVibe = request.vibeFocus && a.template.styleArchetype === request.vibeFocus ? 1 : 0;
+    const bVibe = request.vibeFocus && b.template.styleArchetype === request.vibeFocus ? 1 : 0;
+    if (aOcc + aVibe !== bOcc + bVibe) return bOcc + bVibe - (aOcc + aVibe);
     return b.breakdown.weightedTotal - a.breakdown.weightedTotal;
   });
 
@@ -605,9 +690,11 @@ export function generateThreeOutfits(
         : '';
 
     const proportionTip = buildProportionFitNote(profile);
-    const fitAndComfortNote = proportionTip
-      ? `${entry.template.baseFitNote} ${proportionTip}`
-      : entry.template.baseFitNote;
+    const volumeTip = buildVolumeContrastNote(entry.slots, profile);
+    const combinedFitNotes = [entry.template.baseFitNote, proportionTip || volumeTip]
+      .filter(Boolean)
+      .join(' ');
+    const fitAndComfortNote = combinedFitNotes;
 
     return {
       id: `rec-${entry.template.slug}-${Date.now()}-${idx + 1}`,
@@ -1231,6 +1318,146 @@ export function buildManualColorMatchResult(params: {
     lightingNote: 'Generated from your selected manual inputs — adjust anytime with zero photo needed.',
     palettes: palettesByUndertone[resolvedUndertone],
     analyzedAt: new Date().toISOString(),
+  };
+}
+
+/**
+ * "One Piece, Multiple Vibes" Remix Engine:
+ * Anchors a single owned WardrobeItem at ₹0 cost and generates up to 3 distinct
+ * everyday remixes (Day · Campus/Work, Evening · Hangout/Party, Festive · Indo-Modern)
+ * strictly enforcing the user's hard budget ceiling and comfort boundaries.
+ */
+export function generatePieceRemixes(params: {
+  anchorItem: WardrobeItem;
+  profile: StyleProfile;
+  wardrobe: WardrobeItem[];
+  hardBudgetInr: number;
+  climateZone: ClimateZone;
+  feedbackHistory: FeedbackEntry[];
+}): PieceRemixResult {
+  const { anchorItem, profile, wardrobe, hardBudgetInr, climateZone, feedbackHistory } = params;
+  const budgetCap = Math.max(0, hardBudgetInr);
+
+  const vibeTracks: Array<{
+    id: string;
+    vibeLabel: string;
+    occasionLabel: string;
+    occasion: OccasionId;
+    preferredStyles: Array<StyleProfile['styleArchetypes'][number]>;
+  }> = [
+    {
+      id: 'day-campus-work',
+      vibeLabel: 'Day · Campus or Work',
+      occasionLabel: 'Campus / Internship',
+      occasion: 'campus_presentation',
+      preferredStyles: ['smart_casual', 'minimalist', 'classic_tailored'],
+    },
+    {
+      id: 'evening-hangout-party',
+      vibeLabel: 'Evening · Hangout or Party',
+      occasionLabel: 'Party / Night Out',
+      occasion: 'party_night_out',
+      preferredStyles: ['streetwear', 'minimalist', 'smart_casual'],
+    },
+    {
+      id: 'festive-indo-modern',
+      vibeLabel: 'Festive · Indo-Modern',
+      occasionLabel: 'Festive / Smart Weekend',
+      occasion: 'festive_sangeet',
+      preferredStyles: ['indo_western', 'ethnic_contemporary', 'smart_casual'],
+    },
+  ];
+
+  const eligibleTemplates = OUTFIT_TEMPLATES.filter((tpl) =>
+    matchesPresentation(tpl.presentationTags, profile.presentation)
+  );
+  const usedTemplateIds = new Set<string>();
+  const remixes: PieceRemixOption[] = [];
+  const nowIso = new Date().toISOString();
+
+  for (let idx = 0; idx < vibeTracks.length; idx++) {
+    const track = vibeTracks[idx];
+    const req: StylingRequest = {
+      occasion: track.occasion,
+      climateZone,
+      hardBudgetInr: budgetCap,
+      wardrobeFirst: true,
+      comfortPriority: 'balanced',
+      contextNote: `Remixed around your ${anchorItem.name}`,
+    };
+
+    const ranked = [...eligibleTemplates].sort((a, b) => {
+      const aUsed = usedTemplateIds.has(a.id) ? -40 : 0;
+      const bUsed = usedTemplateIds.has(b.id) ? -40 : 0;
+      const aOcc = a.occasionTags.includes(track.occasion) ? 25 : 0;
+      const bOcc = b.occasionTags.includes(track.occasion) ? 25 : 0;
+      const aStyle = track.preferredStyles.includes(a.styleArchetype) ? 18 : 0;
+      const bStyle = track.preferredStyles.includes(b.styleArchetype) ? 18 : 0;
+      return bUsed + bOcc + bStyle - (aUsed + aOcc + aStyle);
+    });
+
+    for (const tpl of ranked) {
+      const slots = assembleTemplateUnderBudget(tpl, req, profile, wardrobe, anchorItem);
+      if (!slots) continue;
+
+      const incrementalCostInr = slots.reduce((sum, s) => sum + s.estimatedPriceInr, 0);
+      if (incrementalCostInr > budgetCap) continue; // Final strict budget invariant
+
+      usedTemplateIds.add(tpl.id);
+      const ownedCount = slots.filter((s) => s.isOwned).length;
+      const buyCount = slots.length - ownedCount;
+      const totalLookValueInr = slots.reduce((sum, s) => sum + s.displayValueInr, 0);
+      const breakdown = computeScoreBreakdown(tpl, slots, req, profile, feedbackHistory);
+      const proportionTip = buildProportionFitNote(profile);
+      const volumeTip = buildVolumeContrastNote(slots, profile);
+
+      const recommendation: OutfitRecommendation = {
+        id: `remix-${anchorItem.id}-${track.id}-${Date.now()}`,
+        templateId: tpl.id,
+        templateSlug: tpl.slug,
+        rank: (remixes.length + 1) as 1 | 2 | 3,
+        title: `${track.vibeLabel.split(' · ')[0]} Remix: ${tpl.title}`,
+        subtitle: `Built around your ${anchorItem.name}`,
+        occasion: track.occasion,
+        climate: climateZone,
+        styleArchetype: tpl.styleArchetype,
+        imageUrl: tpl.imageUrl,
+        imageAlt: tpl.imageAlt,
+        colorStory: Array.from(new Set(slots.map((s) => s.colorFamily))).slice(0, 3).join(' · '),
+        paletteHexes: Array.from(new Set(slots.map((s) => s.colorHex))).slice(0, 4),
+        slots,
+        ownedCount,
+        buyCount,
+        totalLookValueInr,
+        incrementalCostInr,
+        budgetCapInr: budgetCap,
+        scoreBreakdown: breakdown,
+        explanation: {
+          source: 'deterministic',
+          whyItWorks: `Centers your owned ${anchorItem.name} (${anchorItem.colorFamily}) for ${track.occasionLabel.toLowerCase()}, pairing ${ownedCount} closet pieces within your strict budget.`,
+          fitAndComfortNote: [tpl.baseFitNote, proportionTip || volumeTip].filter(Boolean).join(' '),
+          stylingTip: tpl.baseStylingTip,
+          groomingBridge: tpl.baseGroomingBridge,
+          confidenceNote: `One versatile staple, styled fresh for ${track.vibeLabel.toLowerCase()}.`,
+        },
+        groomingId: tpl.groomingId,
+        createdAt: nowIso,
+      };
+
+      remixes.push({
+        id: track.id,
+        vibeLabel: track.vibeLabel,
+        occasionLabel: track.occasionLabel,
+        recommendation,
+      });
+      break;
+    }
+  }
+
+  return {
+    anchorItem,
+    budgetCapInr: budgetCap,
+    remixes,
   };
 }
 

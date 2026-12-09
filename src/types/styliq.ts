@@ -359,6 +359,20 @@ export interface StylingRequest {
   wardrobeFirst: boolean;
   comfortPriority: ComfortPriority;
   contextNote: string;
+  vibeFocus?: StyleArchetype;
+}
+
+export interface PieceRemixOption {
+  id: string;
+  vibeLabel: string;
+  occasionLabel: string;
+  recommendation: OutfitRecommendation;
+}
+
+export interface PieceRemixResult {
+  anchorItem: WardrobeItem;
+  budgetCapInr: number;
+  remixes: PieceRemixOption[];
 }
 
 export interface UsageLedgerEntry {

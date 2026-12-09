@@ -1,18 +1,43 @@
 import React, { useMemo, useState } from 'react';
-import { Edit2, Plus, RotateCcw, Search, Trash2, X } from 'lucide-react';
+import {
+  Bookmark,
+  Edit2,
+  Plus,
+  Repeat2,
+  RotateCcw,
+  Search,
+  ShoppingBag,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { COLOR_PALETTE_OPTIONS, SAMPLE_STARTER_WARDROBE } from '../data/catalog';
+import { generatePieceRemixes } from '../engine/stylingEngine';
 import { formatMoney, SLOT_LABELS } from '../lib/storage';
 import {
   ClimateZone,
+  CrossStoreSearchTarget,
   CurrencyCode,
+  FeedbackEntry,
   FitPreference,
   GarmentSlot,
+  OutfitRecommendation,
+  StyleProfile,
   WardrobeItem,
 } from '../types/styliq';
 
 interface WardrobeViewProps {
   items: WardrobeItem[];
+  profile: StyleProfile;
+  hardBudgetInr: number;
+  climateZone: ClimateZone;
+  feedbackHistory: FeedbackEntry[];
   currency: CurrencyCode;
+  activeRemixItemId: string | null;
+  onSelectRemixItem: (id: string | null) => void;
+  savedIds: Set<string>;
+  onInspectOutfit: (rec: OutfitRecommendation) => void;
+  onToggleSave: (rec: OutfitRecommendation) => void;
+  onFindSlotAcrossStores: (target: CrossStoreSearchTarget) => void;
   onAddItem: (item: Omit<WardrobeItem, 'id' | 'createdAt'>) => void;
   onUpdateItem: (item: WardrobeItem) => void;
   onDeleteItem: (id: string) => void;
@@ -55,7 +80,17 @@ const EMPTY_FORM: {
 
 export const WardrobeView: React.FC<WardrobeViewProps> = ({
   items,
+  profile,
+  hardBudgetInr,
+  climateZone,
+  feedbackHistory,
   currency,
+  activeRemixItemId,
+  onSelectRemixItem,
+  savedIds,
+  onInspectOutfit,
+  onToggleSave,
+  onFindSlotAcrossStores,
   onAddItem,
   onUpdateItem,
   onDeleteItem,
@@ -68,8 +103,26 @@ export const WardrobeView: React.FC<WardrobeViewProps> = ({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [formError, setFormError] = useState('');
+  const [remixClosetOnly, setRemixClosetOnly] = useState(false);
 
   const hasSamples = items.some((i) => i.isSample);
+
+  const activeRemixAnchor = useMemo(
+    () => (activeRemixItemId ? items.find((i) => i.id === activeRemixItemId) ?? null : null),
+    [items, activeRemixItemId]
+  );
+
+  const remixResult = useMemo(() => {
+    if (!activeRemixAnchor) return null;
+    return generatePieceRemixes({
+      anchorItem: activeRemixAnchor,
+      profile,
+      wardrobe: items,
+      hardBudgetInr: remixClosetOnly ? 0 : hardBudgetInr,
+      climateZone,
+      feedbackHistory,
+    });
+  }, [activeRemixAnchor, profile, items, remixClosetOnly, hardBudgetInr, climateZone, feedbackHistory]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -227,6 +280,189 @@ export const WardrobeView: React.FC<WardrobeViewProps> = ({
           )}
         </div>
       </div>
+
+      {/* One Piece, Multiple Vibes Remix Panel */}
+      {remixResult && (
+        <section
+          id="wardrobe-remix-panel"
+          aria-label="One piece, multiple vibes remixes"
+          className="mt-6 bg-[#FFFFFF] border border-[#1B3A4B] rounded-sm p-5 sm:p-6 space-y-5"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-[#EFEFEB]">
+            <div className="flex items-start gap-3">
+              <span
+                className="w-6 h-6 mt-0.5 shrink-0 border border-[#C9C9C0] rounded-xs"
+                style={{ backgroundColor: remixResult.anchorItem.colorHex }}
+                aria-hidden="true"
+              />
+              <div>
+                <p className="text-xs text-[#1B3A4B] font-medium">
+                  One Piece, Multiple Vibes · Anchored at {formatMoney(0, currency)}
+                </p>
+                <h2 className="font-display text-2xl font-medium text-[#141413] mt-0.5">
+                  3 ways to wear your {remixResult.anchorItem.name}
+                </h2>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 self-start">
+              <div className="inline-flex bg-[#EFEFEB] p-0.5 rounded-sm text-xs">
+                <button
+                  type="button"
+                  onClick={() => setRemixClosetOnly(false)}
+                  className={`px-2.5 py-1 rounded-xs transition-colors whitespace-nowrap cursor-pointer ${
+                    !remixClosetOnly
+                      ? 'bg-[#FFFFFF] text-[#141413] font-semibold'
+                      : 'text-[#52524E] hover:text-[#141413]'
+                  }`}
+                >
+                  Cap {formatMoney(hardBudgetInr, currency)}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRemixClosetOnly(true)}
+                  className={`px-2.5 py-1 rounded-xs transition-colors whitespace-nowrap cursor-pointer ${
+                    remixClosetOnly
+                      ? 'bg-[#FFFFFF] text-[#141413] font-semibold'
+                      : 'text-[#52524E] hover:text-[#141413]'
+                  }`}
+                >
+                  Closet only ({formatMoney(0, currency)})
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => onSelectRemixItem(null)}
+                aria-label="Close remix panel"
+                className="p-1.5 text-[#52524E] hover:text-[#141413] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {remixResult.remixes.length === 0 ? (
+            <div className="py-6 text-center space-y-3">
+              <p className="text-sm text-[#52524E]">
+                No full outfits fit strictly under {formatMoney(remixResult.budgetCapInr, currency)}{' '}
+                with your current closet pieces.
+              </p>
+              {remixClosetOnly && hardBudgetInr > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setRemixClosetOnly(false)}
+                  className="px-4 py-2 text-xs font-semibold bg-[#1B3A4B] text-white rounded-sm hover:bg-[#132A36] cursor-pointer"
+                >
+                  Show remixes under {formatMoney(hardBudgetInr, currency)}
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {remixResult.remixes.map((rmx) => {
+                const rec = rmx.recommendation;
+                const isSaved = savedIds.has(rec.id);
+                const missing = rec.slots.find((s) => !s.isOwned);
+                return (
+                  <article
+                    key={rmx.id}
+                    className="bg-[#F7F7F5] border border-[#E2E2DC] rounded-sm p-4 flex flex-col justify-between gap-4"
+                  >
+                    <div>
+                      <p className="text-xs font-medium text-[#1B3A4B]">{rmx.vibeLabel}</p>
+                      <h3 className="font-display text-xl font-medium text-[#141413] mt-0.5">
+                        {rec.title.replace(/^[^:]+:\s*/, '')}
+                      </h3>
+                      <p className="text-xs text-[#52524E] mt-1">{rec.colorStory}</p>
+
+                      <ul className="mt-3 pt-3 border-t border-[#E2E2DC] space-y-1.5 text-xs">
+                        {rec.slots.map((s) => (
+                          <li key={s.slot} className="flex items-center justify-between gap-2">
+                            <span className="text-[#141413] truncate">
+                              {s.itemId === remixResult.anchorItem.id ? (
+                                <strong>{s.name}</strong>
+                              ) : (
+                                s.name
+                              )}
+                            </span>
+                            <span
+                              className={`shrink-0 font-mono tabular-nums text-[11px] ${
+                                s.isOwned ? 'text-[#1E5631]' : 'text-[#8A5A00]'
+                              }`}
+                            >
+                              {s.isOwned ? 'Owned' : `Est. ${formatMoney(s.estimatedPriceInr, currency)}`}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="pt-3 border-t border-[#E2E2DC] space-y-2.5">
+                      <div className="flex items-center justify-between text-xs font-mono tabular-nums">
+                        <span className={rec.incrementalCostInr === 0 ? 'text-[#1E5631] font-sans font-medium' : 'text-[#141413]'}>
+                          {rec.incrementalCostInr === 0
+                            ? 'Ready from closet'
+                            : `Est. ${formatMoney(rec.incrementalCostInr, currency)} new`}
+                        </span>
+                        <span className="text-[#6E6E68]">
+                          {rec.ownedCount}/{rec.slots.length} owned
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onInspectOutfit(rec)}
+                          className="flex-1 py-2 px-3 text-xs font-semibold bg-[#1B3A4B] text-white rounded-sm hover:bg-[#132A36] cursor-pointer whitespace-nowrap"
+                        >
+                          Inspect & swap
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onToggleSave(rec)}
+                          aria-label={isSaved ? 'Remove from saved' : 'Save remix'}
+                          className={`p-2 border rounded-sm cursor-pointer ${
+                            isSaved
+                              ? 'border-[#1B3A4B] text-[#1B3A4B] bg-[#FFFFFF]'
+                              : 'border-[#C9C9C0] text-[#52524E] bg-[#FFFFFF] hover:border-[#141413]'
+                          }`}
+                        >
+                          <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}`} />
+                        </button>
+                        {missing && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onFindSlotAcrossStores({
+                                itemId: missing.itemId,
+                                name: missing.name,
+                                slot: missing.slot,
+                                colorFamily: missing.colorFamily,
+                                colorHex: missing.colorHex,
+                                fabric: missing.fabric,
+                                fit: missing.fit,
+                                maxPriceInr: Math.max(500, missing.estimatedPriceInr),
+                                searchQuery:
+                                  missing.searchQueryHint || `${missing.colorFamily} ${missing.name}`,
+                                occasion: rec.occasion,
+                              })
+                            }
+                            aria-label={`Find ${missing.name} across stores`}
+                            title={`Find ${missing.name} across stores`}
+                            className="p-2 border border-[#C9C9C0] text-[#52524E] bg-[#FFFFFF] hover:border-[#141413] hover:text-[#141413] rounded-sm cursor-pointer"
+                          >
+                            <ShoppingBag className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Add / Edit Form Panel */}
       {formOpen && (
@@ -527,7 +763,25 @@ export const WardrobeView: React.FC<WardrobeViewProps> = ({
                   </button>
                 </div>
 
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextId = activeRemixItemId === item.id ? null : item.id;
+                      onSelectRemixItem(nextId);
+                      if (nextId) {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-sm border transition-colors cursor-pointer whitespace-nowrap ${
+                      activeRemixItemId === item.id
+                        ? 'bg-[#1B3A4B] text-white border-[#1B3A4B]'
+                        : 'bg-[#F7F7F5] text-[#1B3A4B] border-[#E2E2DC] hover:border-[#1B3A4B]'
+                    }`}
+                  >
+                    <Repeat2 className="w-3.5 h-3.5" />
+                    <span>Remix 3 ways</span>
+                  </button>
                   <button
                     type="button"
                     aria-label={`Edit ${item.name}`}
