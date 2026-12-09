@@ -29,16 +29,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Profile
             </button>
             <button type="button" onClick={() => go('style')} className="hover:text-[#141413] cursor-pointer">
-              Style Me
+              Fit Lab
             </button>
             <button type="button" onClick={() => go('color_match')} className="hover:text-[#141413] cursor-pointer">
-              Color Match
+              Color IQ
             </button>
             <button type="button" onClick={() => go('groom')} className="hover:text-[#141413] cursor-pointer">
-              Groom Me
+              Groom Lab
             </button>
             <button type="button" onClick={() => go('wardrobe')} className="hover:text-[#141413] cursor-pointer">
-              Wardrobe
+              Closet
             </button>
             <button type="button" onClick={() => go('shop')} className="hover:text-[#141413] cursor-pointer">
               Shop Smart

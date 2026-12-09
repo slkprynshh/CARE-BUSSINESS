@@ -151,7 +151,7 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-[#2563EB] text-[11px] font-semibold uppercase tracking-[0.14em] mb-3">
-              Style Me · {wardrobeCount} Closet Pieces
+              Fit Lab · {wardrobeCount} Closet Pieces
             </span>
             <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#09090B]">
               Three looks ready for today

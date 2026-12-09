@@ -59,7 +59,7 @@ export default function App() {
 
         {tab === 'style' && (
           <View style={styles.card}>
-            <Text style={styles.eyebrow}>STYLE ME · ZERO-TOKEN ENGINE</Text>
+            <Text style={styles.eyebrow}>FIT LAB · ZERO-TOKEN ENGINE</Text>
             <Text style={styles.title}>Your Closet First</Text>
             <Text style={styles.copy}>
               Build occasion-ready looks matched to your climate and strict budget ceiling—with
@@ -104,7 +104,7 @@ export default function App() {
         {tab !== 'style' && tab !== 'shop' && (
           <View style={styles.card}>
             <Text style={styles.eyebrow}>{tab.toUpperCase()}</Text>
-            <Text style={styles.title}>STYLIQ {tab === 'groom' ? 'Groom Me' : tab === 'wardrobe' ? 'Wardrobe' : 'Profile'}</Text>
+            <Text style={styles.title}>STYLIQ {tab === 'groom' ? 'Groom Lab' : tab === 'wardrobe' ? 'Closet' : 'Profile'}</Text>
             <Text style={styles.copy}>
               Synced with your Supabase profile and Render API once environment variables are
               configured.
@@ -116,8 +116,8 @@ export default function App() {
       <View style={styles.bottomNav}>
         {(
           [
-            { id: 'style', label: 'Style' },
-            { id: 'groom', label: 'Groom' },
+            { id: 'style', label: 'Fit Lab' },
+            { id: 'groom', label: 'Groom Lab' },
             { id: 'shop', label: 'Shop' },
             { id: 'wardrobe', label: 'Closet' },
             { id: 'profile', label: 'Profile' },

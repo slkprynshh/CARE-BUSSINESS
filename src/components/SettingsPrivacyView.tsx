@@ -59,7 +59,7 @@ export const SettingsPrivacyView: React.FC<SettingsPrivacyViewProps> = ({
               Your data, your control
             </h1>
             <p className="mt-2.5 text-sm text-[#52524E] max-w-[58ch]">
-              Stored locally in this browser. Optional Color Match photos are processed in temporary
+              Stored locally in this browser. Optional Color IQ photos are processed in temporary
               memory and never saved.
             </p>
           </header>

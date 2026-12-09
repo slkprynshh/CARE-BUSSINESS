@@ -201,14 +201,14 @@ export const ColorMatchView: React.FC<ColorMatchViewProps> = ({
           <header className="px-6 sm:px-10 pt-8 pb-6 border-b border-[#E2E2DC] flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <p className="text-xs text-[#52524E] mb-2">
-                Color Match · Optional photo or manual tone · Zero photo storage
+                Color IQ · Optional photo or manual tone · Zero photo storage
               </p>
               <h1 className="font-display text-4xl sm:text-5xl font-medium text-[#141413]">
                 Find your best color palette
               </h1>
               <p className="mt-2 text-sm text-[#52524E] max-w-[56ch]">
                 Discover harmonious outfit color combinations for your skin tone and occasion—then
-                send your favorite palette straight into Style Me or Cross-Store Shop Smart.
+                send your favorite palette straight into Fit Lab or Cross-Store Shop Smart.
               </p>
             </div>
 
@@ -466,7 +466,7 @@ export const ColorMatchView: React.FC<ColorMatchViewProps> = ({
                 </p>
                 <p className="mt-2 text-xs text-[#52524E] max-w-md mx-auto">
                   Use either Option A (temporary photo analysis) or Option B (instant manual tone)
-                  above to unlock 3 coordinated palettes you can apply straight to Style Me.
+                  above to unlock 3 coordinated palettes you can apply straight to Fit Lab.
                 </p>
               </div>
             ) : (
@@ -541,7 +541,7 @@ export const ColorMatchView: React.FC<ColorMatchViewProps> = ({
                               </>
                             ) : (
                               <>
-                                <span>Apply & open Style Me</span>
+                                <span>Apply &amp; open Fit Lab</span>
                                 <ArrowRight className="w-3.5 h-3.5" />
                               </>
                             )}

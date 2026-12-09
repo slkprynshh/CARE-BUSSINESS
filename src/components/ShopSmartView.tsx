@@ -937,7 +937,7 @@ export const ShopSmartView: React.FC<ShopSmartViewProps> = ({
                     onClick={onGoToStyle}
                     className="px-4 py-2 text-xs font-semibold bg-[#0B0B0D] text-white rounded-xl hover:bg-[#1E1E24] cursor-pointer"
                   >
-                    Open Style Me
+                    Open Fit Lab
                   </button>
                 </div>
               </div>

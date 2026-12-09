@@ -89,10 +89,10 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
                   </p>
                 </div>
                 <div className="p-4">
-                  <p className="font-semibold text-[#141413]">Optional Uploaded Photo (Color Match Page)</p>
+                  <p className="font-semibold text-[#141413]">Optional Uploaded Photo (Color IQ Page)</p>
                   <p className="mt-1">
                     100% optional. Processed only if you actively tick the separate DPDP photo
-                    consent box on the Color Match page.
+                    consent box on the Color IQ page.
                   </p>
                 </div>
               </div>
@@ -103,7 +103,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
                 03. Zero-Retention Photo Processing & Ethical Commitments
               </h2>
               <p>
-                When you opt in to upload a photo on the <strong className="text-[#141413]">Color Match</strong> page:
+                When you opt in to upload a photo on the <strong className="text-[#141413]">Color IQ</strong> page:
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
                 <li>Your image is compressed in your browser and sent over HTTPS solely for one-time server-side color and undertone harmony analysis.</li>

@@ -784,7 +784,7 @@ export const DiscoverMeView: React.FC<DiscoverMeViewProps> = ({
               onClick={onOpenColorMatch}
               className="mt-3 text-xs font-medium text-[#1B3A4B] hover:underline underline-offset-4 cursor-pointer text-left"
             >
-              Open Color Match studio →
+              Open Color IQ studio →
             </button>
           </div>
 

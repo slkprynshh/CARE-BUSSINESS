@@ -45,14 +45,14 @@ export const SavedLooksView: React.FC<SavedLooksViewProps> = ({
         <div className="mt-10 bg-[#FFFFFF] border border-[#E2E2DC] rounded-sm p-12 text-center max-w-lg mx-auto">
           <h2 className="font-display text-2xl font-medium text-[#141413]">Nothing saved yet</h2>
           <p className="mt-2 text-sm text-[#52524E]">
-            Save any look from Style Me to keep it ready for upcoming events.
+            Save any look from Fit Lab to keep it ready for upcoming events.
           </p>
           <button
             type="button"
             onClick={onGoToStyle}
             className="mt-6 px-5 py-2.5 text-sm font-semibold bg-[#1B3A4B] text-white rounded-sm hover:bg-[#132A36] cursor-pointer"
           >
-            Open Style Me
+            Open Fit Lab
           </button>
         </div>
       ) : (

@@ -234,7 +234,7 @@ export const WardrobeView: React.FC<WardrobeViewProps> = ({
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-12">
       <header className="pb-6 border-b border-[#E2E2DC] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs text-[#52524E] mb-2">My Wardrobe</p>
+          <p className="text-xs text-[#52524E] mb-2">Closet</p>
           <h1 className="font-display text-4xl sm:text-5xl font-medium text-[#141413]">
             Your closet
           </h1>
@@ -707,7 +707,7 @@ export const WardrobeView: React.FC<WardrobeViewProps> = ({
         <div className="mt-8 bg-[#FFFFFF] border border-[#E2E2DC] rounded-sm p-10 text-center">
           <p className="font-display text-2xl text-[#141413]">No matching items</p>
           <p className="text-sm text-[#52524E] mt-1">
-            Add a few pieces you already wear and Style Me will build around them.
+            Add a few pieces you already wear and Fit Lab will build around them.
           </p>
         </div>
       ) : (

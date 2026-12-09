@@ -134,7 +134,7 @@ export const GroomMeView: React.FC<GroomMeViewProps> = ({
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-12">
       <header className="pb-6 border-b border-[#E2E2DC]">
-        <p className="text-xs text-[#52524E] mb-2">Groom Me</p>
+        <p className="text-xs text-[#52524E] mb-2">Groom Lab</p>
         <h1 className="font-display text-4xl sm:text-5xl font-medium text-[#141413]">
           Grooming routines
         </h1>

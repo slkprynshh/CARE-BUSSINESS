@@ -21,10 +21,10 @@ interface HeaderProps {
 }
 
 const CENTER_NAV_ITEMS: Array<{ view: AppView; label: string }> = [
-  { view: 'style', label: 'Style Me' },
-  { view: 'groom', label: 'Groom Me' },
-  { view: 'color_match', label: 'Color Match' },
-  { view: 'wardrobe', label: 'Wardrobe' },
+  { view: 'style', label: 'Fit Lab' },
+  { view: 'groom', label: 'Groom Lab' },
+  { view: 'color_match', label: 'Color IQ' },
+  { view: 'wardrobe', label: 'Closet' },
 ];
 
 const MOBILE_BOTTOM_TABS: Array<{
@@ -33,11 +33,11 @@ const MOBILE_BOTTOM_TABS: Array<{
   icon: React.ComponentType<{ className?: string }>;
   highlighted?: boolean;
 }> = [
-  { view: 'style', label: 'Style Me', icon: Sparkles },
-  { view: 'groom', label: 'Groom Me', icon: Scissors },
+  { view: 'style', label: 'Fit Lab', icon: Sparkles },
+  { view: 'groom', label: 'Groom Lab', icon: Scissors },
   { view: 'shop', label: 'Shop Smart', icon: ShoppingBag, highlighted: true },
-  { view: 'color_match', label: 'Color Match', icon: Palette },
-  { view: 'wardrobe', label: 'Wardrobe', icon: Shirt },
+  { view: 'color_match', label: 'Color IQ', icon: Palette },
+  { view: 'wardrobe', label: 'Closet', icon: Shirt },
 ];
 
 export const Header: React.FC<HeaderProps> = ({
