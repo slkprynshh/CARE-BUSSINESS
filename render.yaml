@@ -3,7 +3,7 @@ services:
     name: styliq-api
     runtime: node
     plan: free
-    buildCommand: npm install --legacy-peer-deps && npm run lint
+    buildCommand: npm install --legacy-peer-deps --include=dev && npm run lint
     startCommand: npx tsx server.ts
     healthCheckPath: /api/v1/health
     envVars:

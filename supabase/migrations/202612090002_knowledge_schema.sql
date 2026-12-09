@@ -5,8 +5,13 @@
 -- review_status, confidence, version, effective/review dates, and locale.
 -- ==============================================================================
 
-create type public.kb_review_status as enum ('draft', 'reviewed', 'verified', 'deprecated');
-create type public.kb_evidence_type as enum ('editorial_spec', 'textile_ref', 'user_study', 'partner_verified');
+do $$ begin
+  create type public.kb_review_status as enum ('draft', 'reviewed', 'verified', 'deprecated');
+exception when duplicate_object then null; end $$;
+
+do $$ begin
+  create type public.kb_evidence_type as enum ('editorial_spec', 'textile_ref', 'user_study', 'partner_verified');
+exception when duplicate_object then null; end $$;
 
 -- Provenance & Versioning Metadata
 create table if not exists public.knowledge_sources (
@@ -92,8 +97,8 @@ create table if not exists public.garment_compatibility (
   check (garment_a_id <> garment_b_id)
 );
 
--- Outfit Templates & Items
-create table if not exists public.outfit_templates (
+-- Outfit Templates & Items (prefixed kb_ to avoid collision with 0001_initial_schema.sql)
+create table if not exists public.kb_outfit_templates (
   id uuid primary key default gen_random_uuid(),
   stable_id text not null unique,
   title text not null,
@@ -110,8 +115,8 @@ create table if not exists public.outfit_templates (
   review_by timestamptz
 );
 
-create table if not exists public.outfit_template_items (
-  template_id text not null references public.outfit_templates(stable_id) on delete cascade,
+create table if not exists public.kb_outfit_template_items (
+  template_id text not null references public.kb_outfit_templates(stable_id) on delete cascade,
   slot text not null check (slot in ('top', 'bottom', 'layer', 'footwear', 'accessory')),
   default_garment_id text not null references public.garment_archetypes(stable_id),
   required boolean not null default true,
@@ -236,13 +241,15 @@ create table if not exists public.cost_events (
 -- RLS: public knowledge tables are read-only for verified records; writes require service_role
 alter table public.style_families enable row level security;
 alter table public.garment_archetypes enable row level security;
-alter table public.outfit_templates enable row level security;
+alter table public.kb_outfit_templates enable row level security;
 alter table public.colour_palettes enable row level security;
 alter table public.fit_guidelines enable row level security;
 alter table public.grooming_guidelines enable row level security;
 
+drop policy if exists "kb_read_verified_archetypes" on public.garment_archetypes;
 create policy "kb_read_verified_archetypes" on public.garment_archetypes
   for select using (review_status = 'verified');
 
-create policy "kb_read_verified_templates" on public.outfit_templates
+drop policy if exists "kb_read_verified_templates" on public.kb_outfit_templates;
+create policy "kb_read_verified_templates" on public.kb_outfit_templates
   for select using (review_status = 'verified');
