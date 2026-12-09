@@ -15,12 +15,13 @@ import { StyleMeView } from './components/StyleMeView';
 import { WardrobeView } from './components/WardrobeView';
 import { CATALOG_ITEMS, SAMPLE_STARTER_WARDROBE } from './data/catalog';
 import { INITIAL_PHASE0_TASKS } from './data/phase0Data';
+import { routeStylingRequest } from './engine/knowledgeRouter';
 import {
   buildVerifiedCandidatePool,
-  generateThreeOutfits,
   hydrateAiCuratedOutfits,
   swapOutfitSlotItem,
 } from './engine/stylingEngine';
+import { apiUrl } from './lib/api';
 import {
   clearAllUserData,
   createDefaultConsents,
@@ -118,6 +119,20 @@ export function App() {
   const [storeError, setStoreError] = useState<string | null>(null);
 
   const [toast, setToast] = useState<string | null>(null);
+  const [isOffline, setIsOffline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? !navigator.onLine : false
+  );
+
+  useEffect(() => {
+    const goOffline = () => setIsOffline(true);
+    const goOnline = () => setIsOffline(false);
+    window.addEventListener('offline', goOffline);
+    window.addEventListener('online', goOnline);
+    return () => {
+      window.removeEventListener('offline', goOffline);
+      window.removeEventListener('online', goOnline);
+    };
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -145,7 +160,7 @@ export function App() {
   // Check Express preview server health once on mount (never exposes secrets)
   useEffect(() => {
     let active = true;
-    fetch('/api/v1/health')
+    fetch(apiUrl('/api/v1/health'))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (active && data && typeof data.aiConfigured === 'boolean') {
@@ -188,7 +203,12 @@ export function App() {
       const activeWard = wardOverride ?? wardrobe;
       const activeFb = fbOverride ?? feedback;
 
-      const result = generateThreeOutfits(activeReq, activeProf, activeWard, activeFb);
+      const result = routeStylingRequest({
+        request: activeReq,
+        profile: activeProf,
+        wardrobe: activeWard,
+        feedbackHistory: activeFb,
+      });
       setRecommendations(result.recommendations);
       setBudgetRelaxationHintInr(result.budgetRelaxationHintInr);
       setExcludedForBudgetCount(result.excludedForBudgetCount);
@@ -213,7 +233,12 @@ export function App() {
 
   // Instant guest recommendations on first load so Style Me & Shop Smart are immediately populated
   useEffect(() => {
-    const initial = generateThreeOutfits(request, profile, wardrobe, feedback);
+    const initial = routeStylingRequest({
+      request,
+      profile,
+      wardrobe,
+      feedbackHistory: feedback,
+    });
     setRecommendations(initial.recommendations);
     setBudgetRelaxationHintInr(initial.budgetRelaxationHintInr);
     setExcludedForBudgetCount(initial.excludedForBudgetCount);
@@ -430,7 +455,7 @@ export function App() {
     const started = performance.now();
 
     try {
-      const res = await fetch('/api/v1/ai/curate-outfits', {
+      const res = await fetch(apiUrl('/api/v1/ai/curate-outfits'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -570,7 +595,7 @@ export function App() {
     const started = performance.now();
 
     try {
-      const res = await fetch('/api/v1/ai/photo-color-harmony', {
+      const res = await fetch(apiUrl('/api/v1/ai/photo-color-harmony'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -712,7 +737,7 @@ export function App() {
     const started = performance.now();
 
     try {
-      const res = await fetch('/api/v1/ai/discover-products', {
+      const res = await fetch(apiUrl('/api/v1/ai/discover-products'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -847,7 +872,25 @@ export function App() {
   }, [inspectedRemix, inspectedOutfitId, recommendations, savedOutfits]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F7F5] text-[#141413]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#09090B] pb-20 md:pb-0">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#2563EB] focus:text-white focus:text-xs focus:font-bold"
+      >
+        Skip to main content
+      </a>
+
+      {isOffline && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="bg-[#8A5A00] text-white text-xs text-center px-4 py-2 font-medium"
+        >
+          Offline mode — deterministic styling &amp; your local wardrobe remain available; live AI
+          and store links require an internet connection.
+        </div>
+      )}
+
       <Header
         activeView={activeView}
         onNavigate={navigateTo}
@@ -855,7 +898,7 @@ export function App() {
         onboardingCompleted={profile.onboardingCompleted}
       />
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         {activeView === 'landing' && (
           <LandingView
             onNavigate={navigateTo}
@@ -1074,7 +1117,7 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 px-4 py-2.5 text-xs font-medium bg-[#141413] text-white rounded-sm shadow-md"
+          className="fixed bottom-20 md:bottom-5 right-5 z-50 px-4 py-2.5 text-xs font-medium bg-[#141413] text-white rounded-sm shadow-md"
         >
           {toast}
         </div>

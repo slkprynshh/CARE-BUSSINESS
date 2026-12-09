@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { ArrowRight, Check, Scissors, Shirt, Sparkles } from 'lucide-react';
 import { EDITORIAL_IMAGES } from '../data/catalog';
+import { DESIGN_BRANDS } from '../data/designBrands';
 import { AppView, OccasionId, WaitlistEntry } from '../types/styliq';
 import { EditorialImage } from './EditorialImage';
+import { PlatformButton, PlatformId } from './PlatformButton';
 
 interface LandingViewProps {
   onNavigate: (view: AppView) => void;
@@ -11,56 +13,75 @@ interface LandingViewProps {
   onJoinWaitlist: (entry: WaitlistEntry) => void;
 }
 
-const FEATURED_LOOKS: Array<{
-  title: string;
-  occasion: OccasionId;
-  meta: string;
-  image: string;
-  alt: string;
-  summary: string;
-}> = [
-  {
-    title: 'Tailored Linen Clarity',
-    occasion: 'tech_interview',
-    meta: 'Interview · Warm Weather',
-    image: EDITORIAL_IMAGES.menSmart,
-    alt: 'Breathable white linen shirt paired with charcoal pleated trousers and espresso loafers',
-    summary: 'Airy linen and crisp pleats built for warm commutes and composed rooms.',
-  },
-  {
-    title: 'Indigo Architectural Tailoring',
-    occasion: 'campus_presentation',
-    meta: 'Presentation · Smart Casual',
-    image: EDITORIAL_IMAGES.womenSmart,
-    alt: 'Unstructured deep indigo cotton blazer over ivory knit top with stone wide-leg trousers',
-    summary: 'Relaxed indigo tailoring over wide-leg stone trousers for all-day ease.',
-  },
-  {
-    title: 'Modern Handloom Edit',
-    occasion: 'festive_sangeet',
-    meta: 'Festive & Sangeet · Indo-Western',
-    image: EDITORIAL_IMAGES.indoWestern,
-    alt: 'Indigo handloom kurta, sand linen Nehru vest, ivory trousers, and minimal leather loafers flat-lay',
-    summary: 'Breathable handloom indigo paired with reusable ivory separates.',
-  },
-];
+type HeroVibeId = 'streetwear' | 'date_night' | 'everyday_clean';
 
-const PRINCIPLES: Array<{ number: string; title: string; body: string }> = [
+const HERO_VIBES: Record<
+  HeroVibeId,
   {
-    number: '01.',
-    title: 'Your closet first, strict budgets always',
-    body: 'Reuses pieces you already own and never pushes anything over your spend limit.',
+    label: string;
+    occasion: OccasionId;
+    image: string;
+    alt: string;
+    groomingTip: string;
+    outfit: string;
+    estTotalInr: number;
+    palette: Array<{ name: string; hex: string }>;
+  }
+> = {
+  streetwear: {
+    label: 'Streetwear',
+    occasion: 'weekend_smart',
+    image: EDITORIAL_IMAGES.hero,
+    alt: 'Relaxed street-ready indigo and linen smart-casual look',
+    groomingTip: 'Textured crop or natural volume + matte clay finish; fresh citrus-wood scent.',
+    outfit: 'Boxy heavy cotton tee + relaxed charcoal cargos + clean low-top sneakers',
+    estTotalInr: 2890,
+    palette: [
+      { name: 'Ink', hex: '#09090B' },
+      { name: 'Sapphire', hex: '#2563EB' },
+      { name: 'Ice', hex: '#F4F6FA' },
+    ],
   },
-  {
-    number: '02.',
-    title: 'Outfits paired with grooming',
-    body: 'Coordinates hair, accessories, scent direction, and quick daily care in one place.',
+  date_night: {
+    label: 'Date Night',
+    occasion: 'casual_date',
+    image: EDITORIAL_IMAGES.menSmart,
+    alt: 'Breathable crisp shirt paired with tailored dark trousers',
+    groomingTip: 'Clean side-part or soft waves + crisp neckline/beard trim + warm amber scent.',
+    outfit: 'Breathable linen-blend camp shirt + pleated relaxed trousers + minimal loafers',
+    estTotalInr: 3250,
+    palette: [
+      { name: 'White', hex: '#FFFFFF' },
+      { name: 'Slate', hex: '#525866' },
+      { name: 'Ink', hex: '#09090B' },
+    ],
   },
-  {
-    number: '03.',
-    title: 'Supportive, never judgmental',
-    body: 'Zero attractiveness ratings, zero body labels, and zero mandatory photos.',
+  everyday_clean: {
+    label: 'Everyday Clean',
+    occasion: 'campus_presentation',
+    image: EDITORIAL_IMAGES.womenSmart,
+    alt: 'Minimalist structured layer over neutral knit and wide-leg trousers',
+    groomingTip: 'Low-maintenance natural part + matte SPF 50 + subtle clean-musk mist.',
+    outfit: 'Unstructured cotton overshirt + breathable crew knit + wide-leg slate trousers',
+    estTotalInr: 2990,
+    palette: [
+      { name: 'Navy', hex: '#1E3A8A' },
+      { name: 'Silver', hex: '#E2E8F0' },
+      { name: 'White', hex: '#FFFFFF' },
+    ],
   },
+};
+
+type ImpactVibe = 'Oversized Street' | 'Smart Casual' | 'Minimalist Clean';
+type ImpactFocus = 'Upgrade Wardrobe' | 'Hair & Grooming' | 'Full Glow-Up';
+type ImpactBudget = 1500 | 3500 | 5000;
+
+const MARKETPLACE_PILLS: Array<{ id: PlatformId; label: string; subtitle: string }> = [
+  { id: 'flipkart', label: 'Flipkart', subtitle: 'Budget Picks' },
+  { id: 'amazon', label: 'Amazon.in', subtitle: 'Fast Basics' },
+  { id: 'myntra', label: 'Myntra', subtitle: 'Apparel & Drops' },
+  { id: 'ajio', label: 'AJIO', subtitle: 'Curated Street' },
+  { id: 'meesho', label: 'Meesho', subtitle: 'Value Finds' },
 ];
 
 export const LandingView: React.FC<LandingViewProps> = ({
@@ -69,11 +90,51 @@ export const LandingView: React.FC<LandingViewProps> = ({
   waitlist,
   onJoinWaitlist,
 }) => {
+  const [heroVibe, setHeroVibe] = useState<HeroVibeId>('streetwear');
+  const [impactVibe, setImpactVibe] = useState<ImpactVibe>('Smart Casual');
+  const [impactFocus, setImpactFocus] = useState<ImpactFocus>('Full Glow-Up');
+  const [impactBudget, setImpactBudget] = useState<ImpactBudget>(3500);
+  const [activeEngine, setActiveEngine] = useState<'grooming' | 'wardrobe'>('grooming');
+
   const [email, setEmail] = useState('');
   const [role, setRole] = useState('Student (18–24)');
   const [city, setCity] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  const activeHero = HERO_VIBES[heroVibe];
+
+  const liveImpactPlan = useMemo(() => {
+    const fit =
+      impactVibe === 'Oversized Street'
+        ? 'Drop-shoulder boxy tee + wide-leg relaxed bottoms'
+        : impactVibe === 'Minimalist Clean'
+        ? 'Crisp straight-cut poplin shirt + tailored neutral trousers'
+        : 'Breathable linen-blend overshirt + tapered smart chinos';
+
+    const colors =
+      impactVibe === 'Oversized Street'
+        ? 'Jet Ink, Cool Slate & Crisp White'
+        : impactVibe === 'Minimalist Clean'
+        ? 'Radiant White, Electric Navy & Charcoal'
+        : 'Slate, Ice Grey & Crisp White';
+
+    const grooming =
+      impactFocus === 'Hair & Grooming'
+        ? 'Ask for tapered sides with natural crown texture; pair with matte SPF & clean neckline.'
+        : impactFocus === 'Upgrade Wardrobe'
+        ? 'Anchor 2 reusable neutral bottoms first so every top multiplies your weekly outfits.'
+        : 'Sync a low-effort textured haircut + breathable fabric drape + 1 signature daytime scent.';
+
+    const budgetNote =
+      impactBudget === 1500
+        ? 'Reuse owned bottoms + add 1 high-impact top (Est. ≤ ₹1,500)'
+        : impactBudget === 3500
+        ? 'Complete 2-piece refresh paired with owned footwear (Est. ≤ ₹3,500)'
+        : 'Full head-to-toe capsule upgrade with D2C + marketplace options (Est. ≤ ₹5,000)';
+
+    return { fit, colors, grooming, budgetNote };
+  }, [impactVibe, impactFocus, impactBudget]);
 
   const handleWaitlist = (e: React.FormEvent) => {
     e.preventDefault();
@@ -99,242 +160,527 @@ export const LandingView: React.FC<LandingViewProps> = ({
   };
 
   return (
-    <div>
-      {/* 1. Split Editorial Hero */}
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 pb-14 lg:pt-14 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-between py-2 lg:py-6">
+    <div className="bg-[#FFFFFF] text-[#09090B]">
+      {/* Bright Luminous Hero (Pure Radiant White) */}
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 pb-16 lg:pt-14 lg:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+          <div className="lg:col-span-6 flex flex-col justify-between py-2">
             <div>
-              <p className="text-xs text-[#52524E] tracking-wide mb-5">
-                Personal style & grooming · Adults 18+
-              </p>
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4F6FA] border border-[#E2E8F0] text-[#2563EB] text-[11px] font-semibold uppercase tracking-[0.14em] mb-6">
+                <Sparkles className="w-3.5 h-3.5" /> Personal Style &amp; Grooming OS
+              </span>
               <h1
-                className="font-display font-medium text-[#141413] leading-[1.06] tracking-[-0.015em]"
-                style={{ fontSize: 'clamp(2.5rem, 4.4vw, 4rem)' }}
+                className="font-display font-extrabold text-[#09090B] leading-[1.02] tracking-[-0.025em]"
+                style={{ fontSize: 'clamp(2.5rem, 4.5vw, 4rem)' }}
               >
-                Your style. Your identity. Your confidence.
+                Look sharp. Dress smart. Stop guessing.
               </h1>
-              <p className="mt-5 text-base text-[#52524E] leading-relaxed max-w-[46ch]">
-                Complete outfits, everyday grooming, and smart wardrobe reuse—tailored to your
-                weather and budget.
+              <p className="mt-5 text-sm sm:text-base text-[#525866] leading-relaxed max-w-[46ch]">
+                Pair tailored grooming &amp; hairstyle guidance with build-matched outfits and
+                budget-filtered shopping across major marketplaces and original design houses.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
-                  onClick={() => onNavigate('style')}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-[#1B3A4B] text-white rounded-sm hover:bg-[#132A36] transition-colors cursor-pointer min-h-[44px] whitespace-nowrap"
+                  onClick={() => onNavigate('discover')}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-semibold bg-[#2563EB] text-white rounded-full hover:bg-[#1D4ED8] hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.4)] transition-all duration-200 cursor-pointer min-h-[44px] whitespace-nowrap active:scale-95"
                 >
-                  <span>Try your first look</span>
+                  <span>Build My Style Profile</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => onNavigate('discover')}
-                  className="inline-flex items-center px-5 py-3 text-sm font-medium text-[#141413] border border-[#C9C9C0] bg-[#FFFFFF] rounded-sm hover:border-[#141413] transition-colors cursor-pointer min-h-[44px] whitespace-nowrap"
+                  onClick={() => onNavigate('shop')}
+                  className="inline-flex items-center px-6 py-3.5 text-xs sm:text-sm font-semibold text-[#09090B] border border-[#E2E8F0] bg-[#FFFFFF] rounded-full hover:border-[#2563EB] hover:text-[#2563EB] transition-all duration-200 cursor-pointer min-h-[44px] whitespace-nowrap active:scale-95"
                 >
-                  Build profile
+                  Explore Shop Smart
                 </button>
               </div>
-              <p className="mt-4 text-xs text-[#6E6E68]">
-                No photos needed · Works from your existing closet
-              </p>
+            </div>
+
+            {/* 3-Metric Impact Strip */}
+            <div className="mt-10 pt-6 border-t border-[#E2E8F0] grid grid-cols-3 gap-6">
+              <div>
+                <p className="font-mono text-base sm:text-lg font-bold text-[#2563EB] tabular-nums">
+                  10-Sec
+                </p>
+                <p className="text-xs text-[#525866] mt-0.5">Style &amp; Groom Match</p>
+              </div>
+              <div>
+                <p className="font-mono text-base sm:text-lg font-bold text-[#09090B] tabular-nums">
+                  14+ Stores
+                </p>
+                <p className="text-xs text-[#525866] mt-0.5">Marketplaces &amp; D2C</p>
+              </div>
+              <div>
+                <p className="font-mono text-base sm:text-lg font-bold text-[#09090B] tabular-nums">
+                  100%
+                </p>
+                <p className="text-xs text-[#525866] mt-0.5">Budget-Filtered</p>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="aspect-[4/3] lg:aspect-auto lg:h-full min-h-[340px] bg-[#EFEFEB] overflow-hidden rounded-sm border border-[#E2E2DC]">
+          {/* Interactive Complete Look Breakdown Card (Luminous Ice Mist Frame) */}
+          <div className="lg:col-span-6 bg-[#F4F6FA] border border-[#E2E8F0] rounded-3xl overflow-hidden flex flex-col">
+            <div className="aspect-[16/10] bg-[#FFFFFF] overflow-hidden">
               <EditorialImage
-                src={EDITORIAL_IMAGES.hero}
-                alt="Two young Indian adults in minimalist tailored indigo and linen smart-casual outfits in a sunlit architectural courtyard"
-                className="w-full h-full object-cover object-center"
-                fallbackTitle="STYLIQ Lookbook"
-                fallbackSubtitle="Modern minimal tailoring for warm climates"
+                src={activeHero.image}
+                alt={activeHero.alt}
+                className="w-full h-full object-cover object-top transition-all duration-300"
+                fallbackTitle="STYLIQ Look Breakdown"
                 loading="eager"
               />
             </div>
-          </div>
-        </div>
 
-        {/* Clean 4-column summary strip */}
-        <div className="mt-12 pt-8 border-t border-[#E2E2DC] grid grid-cols-2 lg:grid-cols-4 gap-6">
-          <div>
-            <p className="font-mono text-lg font-medium text-[#141413] tabular-nums">3 looks</p>
-            <p className="text-xs text-[#52524E] mt-1">Ready for every occasion</p>
-          </div>
-          <div>
-            <p className="font-mono text-lg font-medium text-[#141413] tabular-nums">100%</p>
-            <p className="text-xs text-[#52524E] mt-1">Strictly within your budget</p>
-          </div>
-          <div>
-            <p className="font-mono text-lg font-medium text-[#141413] tabular-nums">Zero</p>
-            <p className="text-xs text-[#52524E] mt-1">Face or body scores</p>
-          </div>
-          <div>
-            <p className="font-mono text-lg font-medium text-[#141413] tabular-nums">10 moments</p>
-            <p className="text-xs text-[#52524E] mt-1">Interviews to Sangeet & rain</p>
+            <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Hero look vibes">
+                  {(Object.keys(HERO_VIBES) as HeroVibeId[]).map((vId) => {
+                    const active = heroVibe === vId;
+                    return (
+                      <button
+                        key={vId}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setHeroVibe(vId)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer active:scale-95 ${
+                          active
+                            ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                            : 'bg-white text-[#525866] border-[#E2E8F0] hover:border-[#2563EB] hover:text-[#09090B]'
+                        }`}
+                      >
+                        {HERO_VIBES[vId].label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="font-mono text-xs font-bold text-[#2563EB] tabular-nums">
+                  Est. ₹{activeHero.estTotalInr.toLocaleString('en-IN')}
+                </span>
+              </div>
+
+              <div className="space-y-2.5 text-xs">
+                <div className="p-3.5 rounded-xl bg-white border border-[#E2E8F0]">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
+                    Hair &amp; Grooming Pairing
+                  </p>
+                  <p className="text-[#09090B] mt-1 leading-relaxed">{activeHero.groomingTip}</p>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white border border-[#E2E8F0]">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#525866]">
+                    Complete Outfit
+                  </p>
+                  <p className="text-[#09090B] mt-1 leading-relaxed">{activeHero.outfit}</p>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-3 border-t border-[#E2E8F0]">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-medium text-[#525866]">Palette:</span>
+                  {activeHero.palette.map((swatch) => (
+                    <span
+                      key={swatch.name}
+                      title={swatch.name}
+                      className="w-4 h-4 rounded-full border border-[#E2E8F0]"
+                      style={{ backgroundColor: swatch.hex }}
+                    />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onQuickOccasion(activeHero.occasion)}
+                  className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline underline-offset-4 cursor-pointer"
+                >
+                  Open this look →
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Featured Occasions */}
-      <section className="bg-[#FFFFFF] border-y border-[#E2E2DC] py-14 lg:py-18">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+      {/* Interactive 10-Second Impact Preview (Cool Ice Mist Section) */}
+      <section className="bg-[#F4F6FA] border-y border-[#E2E8F0] py-16 px-4 sm:px-6">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
             <div>
-              <p className="text-xs text-[#52524E] mb-1.5">Occasions</p>
-              <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#141413]">
-                Start from an everyday moment
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
+                No Login Required · Instant Preview
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#09090B] mt-1">
+                See your impact in 10 seconds
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('style')}
-              className="text-sm font-medium text-[#1B3A4B] hover:underline underline-offset-4 whitespace-nowrap self-start sm:self-auto cursor-pointer"
-            >
-              Explore Style Me
-            </button>
+            <p className="text-xs text-[#525866]">Tap 3 options to preview your custom action card.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {FEATURED_LOOKS.map((look) => (
-              <article
-                key={look.title}
-                className="group flex flex-col bg-[#F7F7F5] border border-[#E2E2DC] rounded-sm overflow-hidden transition-transform duration-200 hover:-translate-y-0.5"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 space-y-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#525866] mb-2.5">
+                  01. Pick your vibe
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {(['Oversized Street', 'Smart Casual', 'Minimalist Clean'] as ImpactVibe[]).map(
+                    (v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        onClick={() => setImpactVibe(v)}
+                        className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer active:scale-95 ${
+                          impactVibe === v
+                            ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                            : 'bg-[#F4F6FA] text-[#525866] border-[#E2E8F0] hover:border-[#2563EB] hover:text-[#09090B]'
+                        }`}
+                      >
+                        {v}
+                      </button>
+                    )
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#525866] mb-2.5">
+                  02. Pick your focus
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {(['Upgrade Wardrobe', 'Hair & Grooming', 'Full Glow-Up'] as ImpactFocus[]).map(
+                    (f) => (
+                      <button
+                        key={f}
+                        type="button"
+                        onClick={() => setImpactFocus(f)}
+                        className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer active:scale-95 ${
+                          impactFocus === f
+                            ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                            : 'bg-[#F4F6FA] text-[#525866] border-[#E2E8F0] hover:border-[#2563EB] hover:text-[#09090B]'
+                        }`}
+                      >
+                        {f}
+                      </button>
+                    )
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#525866] mb-2.5">
+                  03. Pick your max budget
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {([1500, 3500, 5000] as ImpactBudget[]).map((b) => (
+                    <button
+                      key={b}
+                      type="button"
+                      onClick={() => setImpactBudget(b)}
+                      className={`px-4 py-2 rounded-full text-xs font-mono font-semibold border transition-all cursor-pointer active:scale-95 ${
+                        impactBudget === b
+                          ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                          : 'bg-[#F4F6FA] text-[#525866] border-[#E2E8F0] hover:border-[#2563EB] hover:text-[#09090B]'
+                      }`}
+                    >
+                      ≤ ₹{b.toLocaleString('en-IN')}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Instant Live Output Card (Pure Radiant White + Electric Sapphire Accent) */}
+            <div className="lg:col-span-5 bg-white border border-[#2563EB]/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-[0_12px_32px_-16px_rgba(37,99,235,0.25)]">
+              <div className="space-y-3.5">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#2563EB]/10 text-[#2563EB] text-[11px] font-semibold uppercase tracking-wider">
+                  10-Second Blueprint
+                </span>
+                <h3 className="font-display text-2xl font-bold text-[#09090B]">
+                  {impactVibe} · {impactFocus}
+                </h3>
+                <div className="space-y-2.5 text-xs text-[#525866] leading-relaxed">
+                  <p>
+                    <strong className="text-[#09090B]">Recommended Fit:</strong> {liveImpactPlan.fit}
+                  </p>
+                  <p>
+                    <strong className="text-[#09090B]">Color Pairing:</strong> {liveImpactPlan.colors}
+                  </p>
+                  <p>
+                    <strong className="text-[#09090B]">Grooming Action:</strong>{' '}
+                    {liveImpactPlan.grooming}
+                  </p>
+                  <p className="text-[#2563EB] font-mono font-semibold pt-1">
+                    {liveImpactPlan.budgetNote}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('shop')}
+                className="w-full h-11 rounded-full bg-[#2563EB] text-white hover:bg-[#1D4ED8] hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.4)] text-xs font-semibold inline-flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95"
               >
-                <div className="aspect-[3/4] overflow-hidden bg-[#EFEFEB]">
-                  <EditorialImage
-                    src={look.image}
-                    alt={look.alt}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                    fallbackTitle={look.title}
-                  />
-                </div>
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <p className="text-xs text-[#6E6E68]">{look.meta}</p>
-                    <h3 className="mt-1 text-base font-semibold text-[#141413]">{look.title}</h3>
-                    <p className="mt-1.5 text-sm text-[#52524E] leading-relaxed">{look.summary}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onQuickOccasion(look.occasion)}
-                    className="mt-5 pt-4 border-t border-[#E2E2DC] w-full flex items-center justify-between text-xs font-semibold text-[#1B3A4B] hover:text-[#141413] transition-colors cursor-pointer"
-                  >
-                    <span>Style this occasion</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </article>
+                <span>Shop This Look</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Fashion × Grooming Dual-Engine Split (Radiant White) */}
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16">
+        <div className="mb-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
+            Two Engines · One Cohesive Presence
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#09090B] mt-1">
+            Fashion × Grooming Dual Engine
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <button
+            type="button"
+            onClick={() => setActiveEngine('grooming')}
+            className={`text-left p-7 rounded-2xl border transition-all cursor-pointer ${
+              activeEngine === 'grooming'
+                ? 'bg-[#F4F6FA] border-[#2563EB]'
+                : 'bg-white border-[#E2E8F0] hover:border-[#2563EB]/50'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+                <Scissors className="w-4 h-4" />
+                Grooming &amp; Face Architecture
+              </span>
+              <span className="text-xs font-mono text-[#2563EB] font-semibold">01</span>
+            </div>
+            <p className="mt-3 text-sm text-[#525866] leading-relaxed">
+              Non-medical hair framing, neckline care, and scent direction matched to your face
+              shape and climate.
+            </p>
+            <ul className="mt-4 space-y-1.5 text-xs text-[#09090B]">
+              <li>• Hairstyles matched to face shape &amp; density</li>
+              <li>• Sweat-proof SPF &amp; daily presentation steps</li>
+              <li>• Occasion-paired fragrance families</li>
+            </ul>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveEngine('wardrobe')}
+            className={`text-left p-7 rounded-2xl border transition-all cursor-pointer ${
+              activeEngine === 'wardrobe'
+                ? 'bg-[#F4F6FA] border-[#2563EB]'
+                : 'bg-white border-[#E2E8F0] hover:border-[#2563EB]/50'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+                <Shirt className="w-4 h-4" />
+                Wardrobe &amp; Silhouette Lab
+              </span>
+              <span className="text-xs font-mono text-[#2563EB] font-semibold">02</span>
+            </div>
+            <p className="mt-3 text-sm text-[#525866] leading-relaxed">
+              Outfit proportions matched to your build, undertone color harmony, and existing
+              closet pieces.
+            </p>
+            <ul className="mt-4 space-y-1.5 text-xs text-[#09090B]">
+              <li>• Closet-first reuse before any new spend</li>
+              <li>• MST &amp; undertone color palette matching</li>
+              <li>• Strict deterministic budget ceilings</li>
+            </ul>
+          </button>
+        </div>
+      </section>
+
+      {/* 3-Step Visual Journey (Cool Ice Mist) */}
+      <section className="bg-[#F4F6FA] border-y border-[#E2E8F0] py-16 px-4 sm:px-6">
+        <div className="max-w-[1200px] mx-auto">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
+            Simple 3-Step Flow
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#09090B] mt-1 mb-8">
+            How it upgrades your daily routine
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                step: '01.',
+                title: 'Decode Your Blueprint',
+                body: 'Understand your build, face shape, and best colors in 60 seconds—with zero mandatory photos.',
+              },
+              {
+                step: '02.',
+                title: 'Pair Grooming + Fits',
+                body: 'Get cohesive head-to-toe looks so you never mismatch a great outfit with the wrong grooming.',
+              },
+              {
+                step: '03.',
+                title: 'Shop Smart, Pay Less',
+                body: 'Compare D2C drop houses (Bonkers Corner, Snitch) and major marketplaces filtered strictly to your budget.',
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="p-7 rounded-2xl bg-white border border-[#E2E8F0] space-y-2.5"
+              >
+                <span className="font-mono text-sm font-bold text-[#2563EB]">{item.step}</span>
+                <h3 className="text-base font-bold text-[#09090B]">{item.title}</h3>
+                <p className="text-sm text-[#525866] leading-relaxed">{item.body}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. Principles & Beta Waitlist */}
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 lg:py-22">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-5">
-            <p className="text-xs text-[#52524E] mb-1.5">Why STYLIQ</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#141413] leading-tight">
-              Built for real weather, real closets, real budgets
+      {/* Brand-Themed Multi-Platform & Drop Hub Preview (Radiant White) */}
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 space-y-7">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
+              Cross-Store + D2C Reach
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#09090B] mt-1">
+              Marketplaces &amp; Original Design Houses
             </h2>
-            <div className="mt-6 aspect-[4/3] rounded-sm overflow-hidden border border-[#E2E2DC] bg-[#EFEFEB]">
-              <EditorialImage
-                src={EDITORIAL_IMAGES.grooming}
-                alt="Minimalist grooming essentials flat-lay: smoked glass fragrance bottle, walnut wood comb, brushed steel watch, matte sunscreen, and white cotton handkerchief"
-                className="w-full h-full object-cover"
-                fallbackTitle="Groom Me Essentials"
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('shop')}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563EB] text-white hover:bg-[#1D4ED8] text-xs font-semibold cursor-pointer self-start sm:self-auto active:scale-95 transition-all"
+          >
+            <span>Open Full Shop Smart Comparator</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          {MARKETPLACE_PILLS.map((p) => (
+            <PlatformButton
+              key={p.id}
+              platform={p.id}
+              subtitle={p.subtitle}
+              onClick={() => onNavigate('shop')}
+              className="w-full"
+            >
+              {p.label}
+            </PlatformButton>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 pt-2">
+          <span className="text-xs font-medium text-[#525866] mr-1">Featured Drop Houses:</span>
+          {DESIGN_BRANDS.slice(0, 6).map((b) => (
+            <button
+              key={b.id}
+              type="button"
+              onClick={() => onNavigate('shop')}
+              className="px-3.5 py-1.5 rounded-full bg-[#F4F6FA] border border-[#E2E8F0] text-xs font-semibold text-[#09090B] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors cursor-pointer"
+            >
+              {b.name}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Final CTA Banner + Local Beta Waitlist */}
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pb-18 space-y-10">
+        <div className="bg-[#F4F6FA] border border-[#E2E8F0] rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
+              Adults 18+ · Zero Body Scores
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#09090B] mt-1">
+              Ready to upgrade how you show up?
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('style')}
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#2563EB] text-white hover:bg-[#1D4ED8] hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.4)] text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0 active:scale-95"
+          >
+            <span>Start Your Free Style Match</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        <form
+          onSubmit={handleWaitlist}
+          className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 space-y-4"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <h3 className="text-base font-bold text-[#09090B]">Join the early beta</h3>
+            <p className="text-xs text-[#525866]">
+              Adults 18–39 · Saved locally{waitlist.length > 0 ? ` · ${waitlist.length} joined` : ''}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div className="sm:col-span-5">
+              <label htmlFor="waitlist-email" className="sr-only">
+                Email address
+              </label>
+              <input
+                id="waitlist-email"
+                type="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setSubmitted(false);
+                }}
+                placeholder="you@example.com"
+                className="w-full h-11 px-3.5 text-sm bg-[#F4F6FA] border border-[#E2E8F0] rounded-xl text-[#09090B] placeholder:text-[#525866]"
+                required
               />
+            </div>
+            <div className="sm:col-span-4">
+              <label htmlFor="waitlist-role" className="sr-only">
+                Group
+              </label>
+              <select
+                id="waitlist-role"
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+                className="w-full h-11 px-3.5 text-sm bg-[#F4F6FA] border border-[#E2E8F0] rounded-xl text-[#09090B]"
+              >
+                <option>Student (18–24)</option>
+                <option>Early-Career (22–30)</option>
+                <option>Campus Ambassador</option>
+                <option>International</option>
+              </select>
+            </div>
+            <div className="sm:col-span-3">
+              <button
+                type="submit"
+                className="w-full h-11 px-4 text-xs font-semibold bg-[#09090B] text-white rounded-xl hover:bg-[#2563EB] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Join waitlist
+              </button>
             </div>
           </div>
 
-          <div className="lg:col-span-7 divide-y divide-[#E2E2DC] border-y border-[#E2E2DC]">
-            {PRINCIPLES.map((item) => (
-              <div key={item.number} className="py-7 flex flex-col sm:flex-row gap-2 sm:gap-8">
-                <span className="font-mono text-sm text-[#6E6E68] tabular-nums shrink-0 w-10">
-                  {item.number}
-                </span>
-                <div>
-                  <h3 className="text-base font-semibold text-[#141413]">{item.title}</h3>
-                  <p className="mt-1.5 text-sm text-[#52524E] leading-relaxed max-w-[50ch]">
-                    {item.body}
-                  </p>
-                </div>
-              </div>
-            ))}
-
-            <form onSubmit={handleWaitlist} className="py-7 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                <h3 className="text-base font-semibold text-[#141413]">Join the early beta</h3>
-                <p className="text-xs text-[#6E6E68]">
-                  Adults 18–30 · Saved locally{waitlist.length > 0 ? ` · ${waitlist.length} joined` : ''}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                <div className="sm:col-span-5">
-                  <label htmlFor="waitlist-email" className="sr-only">
-                    Email address
-                  </label>
-                  <input
-                    id="waitlist-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      setSubmitted(false);
-                    }}
-                    placeholder="you@example.com"
-                    className="w-full h-11 px-3 text-sm bg-[#FFFFFF] border border-[#C9C9C0] rounded-sm text-[#141413] placeholder:text-[#6E6E68]"
-                    required
-                  />
-                </div>
-                <div className="sm:col-span-4">
-                  <label htmlFor="waitlist-role" className="sr-only">
-                    Group
-                  </label>
-                  <select
-                    id="waitlist-role"
-                    value={role}
-                    onChange={(e) => setRole(e.target.value)}
-                    className="w-full h-11 px-3 text-sm bg-[#FFFFFF] border border-[#C9C9C0] rounded-sm text-[#141413]"
-                  >
-                    <option>Student (18–24)</option>
-                    <option>Early-Career (22–30)</option>
-                    <option>Campus Ambassador</option>
-                    <option>International</option>
-                  </select>
-                </div>
-                <div className="sm:col-span-3">
-                  <button
-                    type="submit"
-                    className="w-full h-11 px-4 text-sm font-semibold bg-[#1B3A4B] text-white rounded-sm hover:bg-[#132A36] transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    Join waitlist
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <input
-                  type="text"
-                  value={city}
-                  onChange={(e) => setCity(e.target.value)}
-                  placeholder="City (optional)"
-                  className="w-full sm:max-w-[220px] h-9 px-3 text-xs bg-[#FFFFFF] border border-[#E2E2DC] rounded-sm text-[#141413] placeholder:text-[#6E6E68]"
-                />
-                {error && <p className="text-xs text-[#8B2635]">{error}</p>}
-                {submitted && (
-                  <p className="inline-flex items-center gap-1.5 text-xs text-[#1E5631] font-medium">
-                    <Check className="w-3.5 h-3.5" />
-                    You’re on the local preview waitlist.
-                  </p>
-                )}
-              </div>
-            </form>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <input
+              type="text"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              placeholder="City (optional)"
+              className="w-full sm:max-w-[220px] h-9 px-3 text-xs bg-[#F4F6FA] border border-[#E2E8F0] rounded-xl text-[#09090B] placeholder:text-[#525866]"
+            />
+            {error && <p className="text-xs text-[#DC2626]">{error}</p>}
+            {submitted && (
+              <p className="inline-flex items-center gap-1.5 text-xs text-[#16A34A] font-medium">
+                <Check className="w-3.5 h-3.5" />
+                You’re on the local preview waitlist.
+              </p>
+            )}
           </div>
-        </div>
+        </form>
       </section>
     </div>
   );

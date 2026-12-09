@@ -286,10 +286,37 @@ async function startServer() {
   const app = express();
   app.disable('x-powered-by');
 
-  // Basic security headers for preview server
-  app.use((_req, res, next) => {
+  // Basic security headers & CORS allowlist (Cloudflare Pages + local dev + Expo)
+  const allowedOrigins = (process.env.ALLOWED_ORIGINS || process.env.APP_URL || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
+  app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+    const origin = req.headers.origin;
+    const isLocalOrigin =
+      typeof origin === 'string' &&
+      /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+    const isAllowed =
+      typeof origin === 'string' &&
+      (allowedOrigins.includes(origin) ||
+        (process.env.NODE_ENV !== 'production' && isLocalOrigin) ||
+        allowedOrigins.includes('*'));
+
+    if (isAllowed && origin) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
+    }
+
+    if (req.method === 'OPTIONS') {
+      res.status(204).end();
+      return;
+    }
     next();
   });
 
@@ -1327,14 +1354,19 @@ async function startServer() {
   });
 
   const isProd = process.env.NODE_ENV === 'production';
+  const isApiOnly = process.env.API_ONLY === 'true';
   const distPath = path.resolve(__dirname, 'dist');
 
-  if (isProd && fs.existsSync(distPath)) {
+  if (isApiOnly) {
+    app.use('/api/{*splat}', (_req, res) => {
+      res.status(404).json({ error: 'NOT_FOUND', message: 'Unknown API endpoint.' });
+    });
+  } else if (isProd && fs.existsSync(distPath)) {
     app.use(express.static(distPath));
     app.get('/{*splat}', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });
-  } else {
+  } else if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -1344,7 +1376,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`STYLIQ preview server running at http://localhost:${PORT}`);
+    console.log(`STYLIQ server listening on 0.0.0.0:${PORT}`);
   });
 }
 

@@ -24,7 +24,7 @@
 - **MVP Target Window:** 3–4 months starting December 2026 (target Mar–Apr 2027 web launch) `[FACT]`.
 - **Long-Term Horizon (Dec 2029):** Sustainable, profitable global fashion-tech company. Prioritize revenue, retention, and positive unit economics over valuation. ₹5–10 crore valuation is a planning ambition; ₹100 crore is a stretch ambition — **not forecasts** `[FACT]`.
 - **Geography Strategy:** India first, global by design (English-first with translation keys, currency/locale/unit/timezone architecture) `[FACT]`.
-- **Initial Audience:** Adults only (18+), initially students and early-career men and women aged 18–30 `[FACT]`.
+- **Initial Audience (V2 Addendum):** Adults **18–39** globally by design, with Indian students and early-career adults as the initial acquisition segment `[FACT]`.
 - **Safety & Ethics Non-Negotiables:** `[FACT]`
   - No attractiveness scores, numeric "rating" of faces/bodies, or body shaming.
   - No skin-lightening recommendations, pressure for cosmetic procedures, or sensitive-trait inference.
@@ -95,7 +95,7 @@ One editable personal profile coordinates clothing, grooming, wardrobe, shopping
 | ID | Priority | Task | Dependencies | Acceptance Criteria | Status |
 | --- | --- | --- | --- | --- | --- |
 | `P0-01` | P0 | Initialize canonical handover (`STYLIQ_MASTER_CONTEXT.md`), `AGENTS.md`, PRD, Architecture, Schema DDL, Research Template | None | All files exist, accurately label facts vs assumptions vs planned, contain zero secrets or invented data | `DONE (uncommitted)` |
-| `P0-02` | P0 | Verify 5+ closest competitors (Style DNA, Alta, StyleBuddy, Acloset, Whering, Cladwell, Indyx + general AI) from official pages & hands-on tests | `P0-01` | Table populated with verified capture dates, official URLs, actual prices, real UX strengths/gaps; zero guessed claims | `PENDING` |
+| `P0-02` | P0 | Verify 5+ closest competitors (Style DNA, Alta, StyleBuddy, Acloset, Whering, Cladwell, Indyx + general AI) from official pages & hands-on tests | `P0-01` | Table populated with verified capture dates, official URLs, actual prices, real UX strengths/gaps; zero guessed claims | `IN PROGRESS (Web verified 2026-12-09; hands-on pending)` |
 | `P0-03` | P0 | Conduct 30 consented user interviews (18–30 Indian students & early-career adults) using `docs/PHASE0_RESEARCH_TEMPLATE.md` | `P0-01` | 30 raw structured notes anonymized (no PII in repo), coded pain frequency, willingness-to-pay ranges, top 3 jobs-to-be-done | `PENDING` |
 | `P0-04` | P0 | Contact PIERC (Parul University) for written grant eligibility & allowable expense categories | None | Written email/PDF confirmation stored privately; grant-eligible vs personal-budget line items mapped | `PENDING` |
 | `P0-05` | P0 | Define primary launch segment & narrow MVP wedge from interview evidence | `P0-02`, `P0-03` | 1-page signed decision in `PRD.md` naming primary segment, top 3 occasions, and excluded scope | `PENDING` |
@@ -149,13 +149,15 @@ One editable personal profile coordinates clothing, grooming, wardrobe, shopping
 Pipeline (`[FACT]` implemented in `src/engine/stylingEngine.ts` + `server.ts`):
 `structured input → hard filters (budget ceiling, presentation/preferences, comfort boundaries, occasion viability, owned items) → candidate retrieval & heuristic ranking → optional LLM JSON explanation → schema & safety constraint validation → safe deterministic fallback → explicit feedback signal`
 
-- **Initial Experimental Heuristic Weights** (`[ASSUMPTION]` — never override hard constraints):
-  - Style affinity: **30%**
-  - Occasion appropriateness: **25%**
-  - Budget efficiency (incremental cost vs ceiling): **20%**
-  - Fit & climate comfort: **10%**
+- **Initial Experimental Heuristic Weights (V2 Aligned)** (`[ASSUMPTION]` — never override hard constraints):
+  - Style affinity: **25%**
+  - Fit & comfort: **20%**
+  - Occasion appropriateness: **15%**
   - Color harmony: **10%**
-  - Explicit feedback history: **5%**
+  - Wardrobe & budget efficiency: **10%**
+  - Explicit feedback history: **10%**
+  - Climate suitability: **5%**
+  - Optional trend relevance: **5%**
 - **Safety Gate:** Output validator rejects forbidden phrases related to numeric attractiveness ratings, body shaming, skin lightening, cosmetic-procedure pressure, or medical diagnoses.
 - **Cost Control:** Routine outfit assembly is deterministic ($0 LLM cost); Gemini is invoked only on explicit text explanation requests with low thinking/compact JSON output.
 
@@ -163,24 +165,22 @@ Pipeline (`[FACT]` implemented in `src/engine/stylingEngine.ts` + `server.ts`):
 
 ## 8. Business, Budget & Actual Metrics
 
-### Initial ₹25,000 Personal Budget Ceiling (Illustrative Plan — `[FACT]`)
+### Initial ₹25,000 Personal Budget Ceiling (V2 Product-First Envelope — `[FACT]`)
 | Category | Allocation (₹) | Actual Spent (₹) | Status |
 | --- | ---: | ---: | --- |
-| Domain | 1,000 | 0 | Unspent — pending name clearance |
-| Hosting | 3,000 | 0 | Unspent |
-| Storage | 2,000 | 0 | Unspent |
-| AI API | 5,000 | 0 | Unspent |
-| Tools | 3,000 | 0 | Unspent |
-| Automation | 2,000 | 0 | Unspent |
-| Android Registration Allowance | 2,500 | 0 | Deferred (web first) |
-| Branding | 1,000 | 0 | Unspent — pending trademark search |
-| Marketing | 3,000 | 0 | Unspent — organic first |
-| Reserve | 2,500 | 0 | Held |
-| **Total** | **25,000** | **0** | **Separate ledger from grant** |
+| AI / Evaluation | 8,000 | 0 | Unspent |
+| Hosting | 5,000 | 0 | Unspent |
+| Testing | 4,000 | 0 | Unspent |
+| UI / Tools | 3,000 | 0 | Unspent |
+| Marketing Tests | 1,000 | 0 | Unspent — organic first |
+| Reserve | 4,000 | 0 | Held |
+| **Total** | **25,000** | **0** | **Excludes incorporation, native store fees & founder salary; separate from grant** |
+
+- **Pricing Hypotheses (V2 Supersedes):** `₹99 / ₹199` per month (India) and `$2.99 / $4.99` per month (international) `[ASSUMPTION]` — unvalidated hypotheses, not commitments.
 
 ### Actual Product Metrics (`[FACT]`)
 - **Interviews completed:** `0 / 30` (unknown until conducted)
-- **Competitors verified hands-on:** `0 / 8`
+- **Competitors verified (web):** `7 / 8` (`2026-12-09` official/web pricing & positioning captured in `/docs/PHASE0_RESEARCH_TEMPLATE.md`; hands-on mobile app tests pending) `[VERIFIED]`
 - **Beta testers:** `0`
 - **Onboarding completion / Save rate / D7 / D30 retention:** `unknown (pre-beta)`
 - **MRR / Contribution margin / CAC / LTV:** `unknown (pre-launch)`
@@ -230,6 +230,27 @@ npm run dev      # Local Express + Vite preview server on http://localhost:3000
 - Deterministic invariant sweep (11 occasions × 4 budgets `₹0–₹6,000` × 5 vibes with `no_tight_fits` enabled): `660` recommendations checked (`0` budget violations, `0` slim-fit violations).
 - `"One Piece, Multiple Vibes"` remix sweep (all starter wardrobe items × `₹0` and `₹3,500` caps): `30` remixes checked (`0` budget violations, `0` missing anchors, `0` slim-fit violations).
 - Live AI smoke test on sample portrait (`2026-12-07`): `/api/v1/ai/photo-color-harmony` HTTP 200 (`8.3s`, `photoRetained: false`), `/api/v1/ai/curate-outfits` HTTP 200 (`0` budget violations), `/api/v1/ai/discover-products` HTTP 200 (`4.3s`, honest guided-search fallback when Google Search grounding hit `429` quota).
+
+### Verified Checks (`2026-12-09` — `[VERIFIED]`)
+- **Proprietary Fashion Intelligence & Token Optimization (`1.1.0-kb` / Dataset `2026.12.1`):**
+  - Added `/docs/FASHION_INTELLIGENCE_ARCHITECTURE.md` (10-step intelligent request routing, knowledge vs. private data separation, `₹99/₹199` subscription hypotheses `[ASSUMPTION]`, future Hermes governance).
+  - Added `/docs/KNOWLEDGE_SCHEMA.sql` (normalized, versioned PostgreSQL DDL with `stable_id`, `source_provenance`, `validation_status`, `confidence_level`, `version`, `last_verified_at`, cache, and AI cost ledger tables).
+  - Added `/src/engine/knowledgeRouter.ts` (`routeStylingRequest` with version-aware cache, deterministic hard constraints, safety validation, and `0`-token telemetry) wired into `/src/App.tsx`.
+  - **0-Token Routing Sweep (`npx tsx`):** `132` looks checked across `11` occasions × `4` budgets (`₹0`, `₹1,500`, `₹3,500`, `₹5,000`) → `0` budget violations, `0` external LLM tokens used, `cacheHitOnRepeat: true` (`0.01ms` repeat latency).
+- **Dual-Mode Editorial UI & Cross-Store Showcase (`[VERIFIED]`):**
+  - Updated `Header.tsx`, `KineticMarquee.tsx`, `LandingView.tsx` (7-section 3-second hero + 10-second interactive impact preview + Fashion × Grooming split + zero top-left image overlays), `ShopSmartView.tsx` (Tier 1 `PlatformButton` marketplaces + Tier 2 `designBrands.ts` 9-brand showcase + 3-brand comparison drawer + dynamic budget presets), `StyleMeView.tsx`, and `SavedLooksView.tsx`.
+  - `npm run lint` (`tsc --noEmit`) and `npm run build` (`vite build`) passed with `0` errors.
+- **V2 Portable Knowledge Schema & Seed Validator (`V2-04` — `[VERIFIED]`):**
+  - Expanded `/docs/KNOWLEDGE_SCHEMA.sql` with V2 normalized relations (`knowledge_sources`, `knowledge_versions`, `style_families`, `style_aliases`, `garment_archetypes`, `garment_style_edges`, `garment_compatibility`, `outfit_templates`, `outfit_template_items`, `colour_palettes`, `palette_rules`, `fit_guidelines`, `fabric_properties`, `occasion_rules`, `climate_rules`, `regional_variants`, `grooming_guidelines`, `explanation_templates`, `evaluation_cases`, `cost_events`).
+  - Added `/scripts/validate_seeds.ts` and generated `/datasets/styliq_seed_manifest.json` (`npx tsx scripts/validate_seeds.ts` → `VALID`: `6` style families, `35` garment archetypes, `8` outfit templates, `5` grooming protocols). *Known gap:* expand gradually to V2 Phase 2 target (`8` families, `100–200` archetypes, `30–50` reviewed templates).
+- **WCAG 2.2 AA & Offline/Retry State Completeness (`V2-05` — `[VERIFIED]`):**
+  - Added skip-to-content link (`#main-content`) and reactive `navigator.onLine` offline banner in `/src/App.tsx`.
+  - Added `role="dialog"`, `aria-modal="true"`, `aria-labelledby`, `aria-label` close controls, `Escape`-to-close keyboard support, and inline `Retry` action on `storeError` in `/src/components/ShopSmartView.tsx`.
+- **Beta Hosting & Expo APK Preparation (`[VERIFIED]`):**
+  - Removed hardcoded localhost assumptions in frontend API calls via `/src/lib/api.ts` (`VITE_API_BASE_URL`) in `/src/App.tsx`.
+  - Added CORS allowlist (`ALLOWED_ORIGINS`) and `API_ONLY=true` mode in `/server.ts`, plus `/render.yaml` for Render backend deployment and `/public/_redirects` for Cloudflare Pages SPA routing.
+  - Added `/supabase/migrations/202612090001_initial_schema.sql` and `202612090002_knowledge_schema.sql`.
+  - Scaffolded `/apps/mobile` (Expo React Native app runnable in Expo Go + `eas.json` `preview` profile for `.apk` generation) and `/docs/BETA_DEPLOY_GUIDE.md`.
 
 ---
 

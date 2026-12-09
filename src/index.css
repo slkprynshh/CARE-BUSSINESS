@@ -1,40 +1,51 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #f7f7f5;
-  --color-surface: #ffffff;
-  --color-chalk: #efefeb;
-  --color-rule: #e2e2dc;
-  --color-rule-strong: #c9c9c0;
-  --color-ink: #141413;
-  --color-ink-muted: #52524e;
-  --color-ink-subtle: #6e6e68;
-  --color-indigo-brand: #1b3a4b;
-  --color-indigo-hover: #132a36;
-  --color-owned: #1e5631;
-  --color-estimate: #8a5a00;
-  --color-danger: #8b2635;
+  /* Luminous Gallery Tokens */
+  --color-radiant-white: #ffffff;
+  --color-ice-mist: #f4f6fa;
+  --color-jet-ink: #09090b;
+  --color-cool-slate: #525866;
+  --color-liquid-silver: #e2e8f0;
+  --color-electric-sapphire: #2563eb;
+  --color-sapphire-hover: #1d4ed8;
+
+  /* Mapped Aliases */
+  --color-canvas: #ffffff;
+  --color-surface: #f4f6fa;
+  --color-chalk: #f4f6fa;
+  --color-rule: #e2e8f0;
+  --color-rule-strong: #cbd5e1;
+  --color-ink: #09090b;
+  --color-ink-muted: #525866;
+  --color-ink-subtle: #525866;
+  --color-indigo-brand: #2563eb;
+  --color-indigo-hover: #1d4ed8;
+  --color-owned: #16a34a;
+  --color-estimate: #2563eb;
+  --color-danger: #dc2626;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--color-radiant-white);
+    color: var(--color-jet-ink);
     scroll-behavior: smooth;
   }
 
   h1, h2, .font-display {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     text-wrap: balance;
   }
 
   *:focus-visible {
-    outline: 2px solid var(--color-indigo-brand);
+    outline: 2px solid var(--color-electric-sapphire);
     outline-offset: 2px;
   }
 
@@ -50,4 +61,28 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes styliq-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-styliq-marquee {
+  display: inline-flex;
+  width: max-content;
+  animation: styliq-marquee 28s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

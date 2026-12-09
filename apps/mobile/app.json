@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "STYLIQ",
+    "slug": "styliq",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.styliq.app",
+      "versionCode": 1
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.styliq.app"
+    }
+  }
+}

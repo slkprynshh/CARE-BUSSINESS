@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: styliq-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --legacy-peer-deps && npm run lint
+    startCommand: npx tsx server.ts
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_ONLY
+        value: "true"
+      - key: STYLIQ_AI_MODEL
+        value: gemini-4-hydrogen
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

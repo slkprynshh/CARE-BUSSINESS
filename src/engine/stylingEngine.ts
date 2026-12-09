@@ -26,20 +26,21 @@ import {
  * Pipeline:
  * 1. Structured input
  * 2. Hard filters (presentation, comfort boundaries, avoid colors, STRICT incremental budget ceiling)
- * 3. Candidate retrieval & heuristic ranking
- *    Experimental weights (NEVER override hard constraints):
- *    style 30% · occasion 25% · budget 20% · fit & climate 10% · color 10% · feedback 5%
- * 4. Diversity filter (3 distinct templates)
+ * 3. Candidate retrieval & heuristic ranking (V2 weights, NEVER override hard constraints):
+ *    style 25% · fit & comfort 20% · occasion 15% · colour 10% · wardrobe 10% · feedback 10% · climate 5% · trends 5%
+ * 4. Diversity filter (3 distinct templates) with reproducible tie-breaking
  * 5. Deterministic safe explanation ready immediately (optionally enriched via server-side Gemini JSON adapter)
  */
 
 const WEIGHTS = {
-  style: 0.3,
-  occasion: 0.25,
-  budget: 0.2,
-  fitAndClimate: 0.1,
+  style: 0.25,
+  fitComfort: 0.2,
+  occasion: 0.15,
   colorHarmony: 0.1,
-  feedback: 0.05,
+  wardrobeBudget: 0.1,
+  feedback: 0.1,
+  climate: 0.05,
+  trends: 0.05,
 } as const;
 
 const HARMONIOUS_NEUTRALS = new Set(['White', 'Ivory', 'Stone', 'Sand', 'Slate', 'Charcoal', 'Black', 'Navy']);
@@ -544,13 +545,16 @@ function computeScoreBreakdown(
     budget = Math.round(Math.min(100, Math.max(55, (1 - ratioUsed * 0.4) * 90 + ownedRatio * 18)));
   }
 
-  // 4. Fit & Climate (10%)
-  const climateHit = template.climateTags.includes(request.climateZone) ? 55 : 30;
+  // 4. Fit & Comfort (20%) + Climate (5%)
+  const climateHit = template.climateTags.includes(request.climateZone) ? 100 : 55;
   const fitMatchCount = slots.filter((s) => profile.preferredFits.includes(s.fit)).length;
-  const fitScore = Math.round((fitMatchCount / Math.max(1, slots.length)) * 45);
-  const fitAndClimate = Math.min(100, climateHit + fitScore);
+  const fitScore =
+    profile.preferredFits.length === 0
+      ? 80
+      : Math.round(50 + (fitMatchCount / Math.max(1, slots.length)) * 50);
+  const fitAndClimate = Math.min(100, Math.round(fitScore * 0.8 + climateHit * 0.2));
 
-  // 5. Color harmony (10%)
+  // 5. Color harmony (10%) — normalized if no color preferences or undertone selected
   const uniqueColors = new Set(slots.map((s) => s.colorFamily));
   const neutralCount = slots.filter((s) => HARMONIOUS_NEUTRALS.has(s.colorFamily)).length;
   const prefHits = slots.filter((s) =>
@@ -566,7 +570,7 @@ function computeScoreBreakdown(
   const colorHarmony = Math.min(
     100,
     Math.round(
-      60 +
+      62 +
         (neutralCount >= 2 ? 16 : 8) +
         (uniqueColors.size <= 4 ? 10 : 0) +
         Math.min(10, prefHits * 5) +
@@ -574,7 +578,7 @@ function computeScoreBreakdown(
     )
   );
 
-  // 6. Feedback (5%) — adjusts dynamically from explicit saved/helpful/adjust signals
+  // 6. Feedback (10%) — adjusts dynamically from explicit saved/helpful/adjust signals
   const relevant = feedbackHistory.filter(
     (f) => f.templateSlug === template.slug || f.styleArchetype === template.styleArchetype
   );
@@ -585,14 +589,19 @@ function computeScoreBreakdown(
   }
   feedback = Math.max(20, Math.min(100, feedback));
 
+  // 7. Optional evergreen/modern trend relevance (5%)
+  const trendScore = 80;
+
   const weightedTotal = Number(
     (
       style * WEIGHTS.style +
+      fitScore * WEIGHTS.fitComfort +
       occasion * WEIGHTS.occasion +
-      budget * WEIGHTS.budget +
-      fitAndClimate * WEIGHTS.fitAndClimate +
       colorHarmony * WEIGHTS.colorHarmony +
-      feedback * WEIGHTS.feedback
+      budget * WEIGHTS.wardrobeBudget +
+      feedback * WEIGHTS.feedback +
+      climateHit * WEIGHTS.climate +
+      trendScore * WEIGHTS.trends
     ).toFixed(1)
   );
 
@@ -644,14 +653,20 @@ export function generateThreeOutfits(
     scored.push({ template, slots, breakdown });
   }
 
-  // Sort by active vibe focus (if toggled), occasion relevance, and weighted heuristic score
+  // Sort by active vibe focus (if toggled), occasion relevance, weighted score, then reproducible tie-breaking
   scored.sort((a, b) => {
     const aOcc = a.template.occasionTags.includes(request.occasion) ? 1 : 0;
     const bOcc = b.template.occasionTags.includes(request.occasion) ? 1 : 0;
     const aVibe = request.vibeFocus && a.template.styleArchetype === request.vibeFocus ? 1 : 0;
     const bVibe = request.vibeFocus && b.template.styleArchetype === request.vibeFocus ? 1 : 0;
     if (aOcc + aVibe !== bOcc + bVibe) return bOcc + bVibe - (aOcc + aVibe);
-    return b.breakdown.weightedTotal - a.breakdown.weightedTotal;
+    if (b.breakdown.weightedTotal !== a.breakdown.weightedTotal) {
+      return b.breakdown.weightedTotal - a.breakdown.weightedTotal;
+    }
+    const aCost = a.slots.reduce((s, sl) => s + sl.estimatedPriceInr, 0);
+    const bCost = b.slots.reduce((s, sl) => s + sl.estimatedPriceInr, 0);
+    if (aCost !== bCost) return aCost - bCost;
+    return a.template.slug.localeCompare(b.template.slug);
   });
 
   // Diversity pick: prefer distinct titles/slugs (already unique templates), top 3

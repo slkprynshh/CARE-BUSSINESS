@@ -145,21 +145,26 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
     feedbackHistory.find((f) => f.recommendationId === recId);
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-12">
-      {/* Calm, Optimistic Header */}
-      <header className="pb-6 border-b border-[#E2E2DC] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div>
-          <p className="text-xs text-[#52524E] mb-2">
-            Style Me · Built around your {wardrobeCount} closet pieces
+    <div className="min-h-screen bg-[#FFFFFF] text-[#09090B]">
+      {/* Luminous Header */}
+      <header className="bg-[#F4F6FA] border-b border-[#E2E8F0]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-[#2563EB] text-[11px] font-semibold uppercase tracking-[0.14em] mb-3">
+              Style Me · {wardrobeCount} Closet Pieces
+            </span>
+            <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#09090B]">
+              Three looks ready for today
+            </h1>
+          </div>
+          <p className="text-xs sm:text-sm text-[#525866] max-w-sm leading-relaxed">
+            Starts with what you already own and always stays comfortably within your budget.
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-medium text-[#141413]">
-            Three looks ready for today
-          </h1>
         </div>
-        <p className="text-sm text-[#52524E] max-w-sm leading-relaxed">
-          Starts with what you already own and always stays comfortably within your budget.
-        </p>
       </header>
+
+      <div className="bg-[#FFFFFF] px-4 sm:px-6 pt-8 pb-16">
+        <div className="max-w-[1200px] mx-auto">
 
       {/* Clean Request Controls */}
       <section
@@ -781,6 +786,8 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
           })}
         </div>
       )}
+        </div>
+      </div>
     </div>
   );
 };

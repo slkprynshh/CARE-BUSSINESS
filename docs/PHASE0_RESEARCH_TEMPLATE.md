@@ -1,20 +1,20 @@
 # Phase 0 Research & Validation Template (Zero Invented Data)
 
-- **Status:** Blank structured evidence capture template (`0 / 30` interviews completed, `0 / 8` competitors verified).
+- **Status:** Competitor web matrix populated (`7 / 8` web-verified `2026-12-09`, hands-on app tests pending); `0 / 30` interviews completed.
 - **Rule:** Never populate pricing, feature ticks, or quotes from memory. Record official URL + capture date (UTC) + hands-on test notes.
 
 ## 1. Competitor Verification Matrix (`P0-02`)
 
-| Competitor | Official URL | Verified Date | Core Positioning | Actual Pricing (Official) | Grooming Included? | India Climate / Occasions? | Wardrobe-First Strict Budget? | Key UX Gaps (Hands-On) |
+| Competitor | Official URL | Verified Date | Core Positioning | Actual Pricing (Official / Web-Verified) | Grooming Included? | India Climate / Occasions? | Wardrobe-First Strict Budget? | Key UX Gaps (Web-Verified / Hands-On Pending) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Style DNA | *Pending* | — | *Verify* | *Verify* | *Verify* | *Verify* | *Verify* | *Pending hands-on test* |
-| Alta | *Pending* | — | *Verify* | *Verify* | *Verify* | *Verify* | *Verify* | *Pending hands-on test* |
-| StyleBuddy | *Pending* | — | *Verify* | *Verify* | *Verify* | *Verify* | *Verify* | *Pending hands-on test* |
-| Acloset | *Pending* | — | *Verify* | *Verify* | *Verify* | *Verify* | *Verify* | *Pending hands-on test* |
-| Whering | *Pending* | — | *Verify* | *Verify* | *Verify* | *Verify* | *Verify* | *Pending hands-on test* |
-| Cladwell | *Pending* | — | *Verify* | *Verify* | *Verify* | *Verify* | *Verify* | *Pending hands-on test* |
-| Indyx | *Pending* | — | *Verify* | *Verify* | *Verify* | *Verify* | *Verify* | *Pending hands-on test* |
-| General AI Assistants | *Pending* | — | *Verify* | *Verify* | *Verify* | *Verify* | *Verify* | *Pending hands-on test* |
+| Style DNA | `https://www.styledna.ai` | `2026-12-09` | AI personal stylist & color/body diagnostic app | Freemium; individual guides ~$14.99 ($19.99 combined); subs ~$7.99–$39.99 depending on tier/region | No (clothing/color focus) | Not India-first | No strict incremental closet budget | Paywalled diagnostics; *hands-on test pending* |
+| Alta (Alta Daily) | `https://altadaily.com` | `2026-12-09` | Digital closet, AI outfit generator, calendar & avatar try-on | Currently free core (terms note potential future paid upgrades) | No (outfit/avatar focus) | Global/US-oriented | No strict incremental closet budget | Requires closet digitization; *hands-on test pending* |
+| StyleBuddy | `https://stylebuddy.in` | `2026-12-09` | India-based AI stylist (Maya), Style Coins try-on & human stylists | Freemium app + Style Coins; human styling ~₹2,000 trial, ~₹5,000 consultation, ~₹15,000 makeover | Limited / consultation-based | Yes (India-focused) | Human/try-on focused, not deterministic closet-first | High-ticket human services; *hands-on test pending* |
+| Acloset | `https://www.acloset.app` | `2026-12-09` | AI digital closet, receipt/photo import & OOTD calendar | Free up to 100 items; Basic ~$3.99/mo ($27.99/yr), Premium ~$9.99/mo ($59.99/yr), Expert ~$24.99/mo ($147.99/yr) | No (wardrobe/OOTD focus) | Global | No strict incremental purchase filter | 100-item free cap pauses creation; *hands-on test pending* |
+| Whering | `https://www.whering.co.uk` | `2026-12-09` | Free unlimited digital wardrobe, social styling & cost-per-wear | Free core (unlimited items); optional IAP/credit packs for advanced AI try-ons | No | Global/UK-oriented | Cost-per-wear analytics, not strict budget-capped looks | Photo-heavy onboarding; *hands-on test pending* |
+| Cladwell | `https://cladwell.com` | `2026-12-09` | Capsule wardrobe planner & daily outfit tracker | Free closet/tracking; Web sub $9.99/mo or $79.99/yr (app ~$39.99/yr) | No | Global | Capsule-focused, not India budget-filtered | Web sub has no free trial; *hands-on test pending* |
+| Indyx | `https://www.myindyx.com` | `2026-12-09` | Analytical digital closet, drag-and-drop studio & human stylists | Free unlimited items/outfits; Insider $12.99/mo ($74.99/yr); human stylists $60–$150+ | No | Global | Analytics-focused, manual canvas | Manual outfit canvas; *hands-on test pending* |
+| General AI Assistants | Various | `2026-12-09` | Open-ended text/image chat | Free / $20/mo tiers | Ad-hoc only | Generic unless prompted | No persistent closet or deterministic budget math | Hallucinated prices/URLs, no structured wardrobe state |
 
 ## 2. 30-Interview Guide (`P0-03` — Adults 18–30 Only)
 

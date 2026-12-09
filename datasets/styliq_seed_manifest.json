@@ -1,0 +1,2053 @@
+{
+  "schemaVersion": "2.0.0",
+  "engineVersion": "1.1.0-kb",
+  "datasetVersion": "2026.12.1",
+  "generatedAt": "2026-12-09T08:53:33.203Z",
+  "sourceLicense": "STYLIQ Original Seed Specification (Internal / Non-Medical)",
+  "reviewStatus": "reviewed",
+  "counts": {
+    "styleFamilies": 6,
+    "garmentArchetypes": 35,
+    "outfitTemplates": 8,
+    "groomingProtocols": 5
+  },
+  "styleFamilies": [
+    {
+      "id": "minimalist",
+      "label": "Clean Minimal",
+      "desc": "Crisp lines, soft neutrals, quiet everyday proportions"
+    },
+    {
+      "id": "smart_casual",
+      "label": "Smart Casual",
+      "desc": "Relaxed tailoring bridging campus, internships, and dinners"
+    },
+    {
+      "id": "classic_tailored",
+      "label": "Soft Tailored",
+      "desc": "Structured collars, clean pleats, timeless ease"
+    },
+    {
+      "id": "streetwear",
+      "label": "Street & Utility",
+      "desc": "Intentional volume, boxy cottons, overshirts, grounded sneakers"
+    },
+    {
+      "id": "indo_western",
+      "label": "Indo-Modern",
+      "desc": "Kurtas & Nehru layers remixed with modern silhouettes"
+    },
+    {
+      "id": "ethnic_contemporary",
+      "label": "Festive Contemporary",
+      "desc": "Breathable handloom sets built to rewear beyond one event"
+    }
+  ],
+  "garmentArchetypes": [
+    {
+      "id": "cat-top-white-linen",
+      "name": "Breathable White Linen-Cotton Shirt",
+      "slot": "top",
+      "presentationTags": [
+        "menswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "smart_casual",
+        "classic_tailored"
+      ],
+      "occasionTags": [
+        "campus_presentation",
+        "tech_interview",
+        "first_internship",
+        "casual_date",
+        "weekend_smart",
+        "travel_airport"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate"
+      ],
+      "colorFamily": "White",
+      "colorHex": "#FFFFFF",
+      "fabric": "Linen-Cotton Blend",
+      "fit": "relaxed",
+      "formality": 3,
+      "estimatedPriceInr": 1499,
+      "estimatedRangeInr": [
+        1199,
+        1999
+      ],
+      "searchQueryHint": "white linen cotton blend relaxed shirt",
+      "careNote": "Cold gentle wash, steam while slightly damp."
+    },
+    {
+      "id": "cat-top-ivory-poplin-w",
+      "name": "Crisp Ivory Relaxed Cotton Poplin Shirt",
+      "slot": "top",
+      "presentationTags": [
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "smart_casual",
+        "classic_tailored"
+      ],
+      "occasionTags": [
+        "campus_presentation",
+        "tech_interview",
+        "first_internship",
+        "office_formal",
+        "casual_date",
+        "weekend_smart"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "monsoon"
+      ],
+      "colorFamily": "Ivory",
+      "colorHex": "#F3F1EB",
+      "fabric": "100% Cotton Poplin",
+      "fit": "relaxed",
+      "formality": 4,
+      "estimatedPriceInr": 1399,
+      "estimatedRangeInr": [
+        1099,
+        1899
+      ],
+      "searchQueryHint": "ivory cotton poplin relaxed button down shirt women",
+      "careNote": "Machine wash cold; dries fast indoors during monsoon."
+    },
+    {
+      "id": "cat-top-ivory-knit-tank",
+      "name": "Ivory Ribbed Cotton Knit Top",
+      "slot": "top",
+      "presentationTags": [
+        "womenswear",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "campus_presentation",
+        "first_internship",
+        "casual_date",
+        "weekend_smart",
+        "travel_airport"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate"
+      ],
+      "colorFamily": "Ivory",
+      "colorHex": "#F3F1EB",
+      "fabric": "Combed Cotton Knit",
+      "fit": "tailored",
+      "formality": 2,
+      "estimatedPriceInr": 699,
+      "estimatedRangeInr": [
+        499,
+        999
+      ],
+      "searchQueryHint": "ivory ribbed cotton knit crew top",
+      "careNote": "Wash inside out to preserve rib elasticity.",
+      "comfortFlags": [
+        "sleeveless"
+      ]
+    },
+    {
+      "id": "cat-top-white-heavy-tee",
+      "name": "Heavyweight White Combed Cotton Tee",
+      "slot": "top",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "streetwear",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "casual_date",
+        "weekend_smart",
+        "monsoon_commute",
+        "travel_airport",
+        "campus_presentation"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "monsoon",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "White",
+      "colorHex": "#FFFFFF",
+      "fabric": "220 GSM Supima Cotton",
+      "fit": "relaxed",
+      "formality": 1,
+      "estimatedPriceInr": 599,
+      "estimatedRangeInr": [
+        449,
+        899
+      ],
+      "searchQueryHint": "heavyweight white crew neck cotton t-shirt 220 gsm",
+      "careNote": "Flat dry to keep collar structure crisp."
+    },
+    {
+      "id": "cat-top-sky-oxford",
+      "name": "Pale Slate Cotton Oxford Button-Down",
+      "slot": "top",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "classic_tailored",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "tech_interview",
+        "office_formal",
+        "campus_presentation",
+        "first_internship"
+      ],
+      "climateTags": [
+        "moderate",
+        "cold",
+        "hot_humid",
+        "monsoon"
+      ],
+      "colorFamily": "Slate",
+      "colorHex": "#66717A",
+      "fabric": "Breathable Oxford Cotton",
+      "fit": "tailored",
+      "formality": 4,
+      "estimatedPriceInr": 1299,
+      "estimatedRangeInr": [
+        999,
+        1799
+      ],
+      "searchQueryHint": "slate grey blue oxford cotton button down shirt",
+      "careNote": "Button collar before washing; light iron."
+    },
+    {
+      "id": "cat-top-sage-camp",
+      "name": "Sage Textured Cotton Camp-Collar Shirt",
+      "slot": "top",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "streetwear",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "casual_date",
+        "weekend_smart",
+        "travel_airport",
+        "monsoon_commute"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "monsoon",
+        "moderate"
+      ],
+      "colorFamily": "Sage",
+      "colorHex": "#8A9889",
+      "fabric": "Slub Cotton",
+      "fit": "relaxed",
+      "formality": 2,
+      "estimatedPriceInr": 999,
+      "estimatedRangeInr": [
+        799,
+        1499
+      ],
+      "searchQueryHint": "sage green cotton camp collar relaxed shirt",
+      "careNote": "Natural slub hides travel creases well."
+    },
+    {
+      "id": "cat-top-indigo-kurta",
+      "name": "Deep Indigo Handloom Cotton Short Kurta",
+      "slot": "top",
+      "presentationTags": [
+        "menswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "indo_western",
+        "ethnic_contemporary",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "festive_sangeet",
+        "wedding_guest",
+        "campus_presentation",
+        "casual_date"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "monsoon"
+      ],
+      "colorFamily": "Indigo",
+      "colorHex": "#1B3A4B",
+      "fabric": "Handloom Cotton-Silk",
+      "fit": "tailored",
+      "formality": 4,
+      "estimatedPriceInr": 1599,
+      "estimatedRangeInr": [
+        1199,
+        2299
+      ],
+      "searchQueryHint": "deep indigo mandarin collar handloom cotton kurta",
+      "careNote": "Wash separately first two times to protect natural dye."
+    },
+    {
+      "id": "cat-top-indigo-kurta-w",
+      "name": "Indigo Straight Chanderi-Cotton Kurta",
+      "slot": "top",
+      "presentationTags": [
+        "womenswear",
+        "fluid"
+      ],
+      "styleTags": [
+        "indo_western",
+        "ethnic_contemporary",
+        "minimalist"
+      ],
+      "occasionTags": [
+        "festive_sangeet",
+        "wedding_guest",
+        "campus_presentation",
+        "first_internship",
+        "casual_date"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate"
+      ],
+      "colorFamily": "Indigo",
+      "colorHex": "#1B3A4B",
+      "fabric": "Chanderi Cotton with Mul Lining",
+      "fit": "relaxed",
+      "formality": 4,
+      "estimatedPriceInr": 1699,
+      "estimatedRangeInr": [
+        1299,
+        2499
+      ],
+      "searchQueryHint": "indigo straight chanderi cotton kurta breathable",
+      "careNote": "Dry clean or gentle cold hand wash."
+    },
+    {
+      "id": "cat-top-ivory-knit-polo",
+      "name": "Stone Breathable Knit Polo Shirt",
+      "slot": "top",
+      "presentationTags": [
+        "menswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "casual_date",
+        "first_internship",
+        "campus_presentation",
+        "weekend_smart",
+        "tech_interview"
+      ],
+      "climateTags": [
+        "moderate",
+        "hot_humid",
+        "dry_heat"
+      ],
+      "colorFamily": "Stone",
+      "colorHex": "#C6C2B8",
+      "fabric": "Fine Piqué Cotton",
+      "fit": "tailored",
+      "formality": 3,
+      "estimatedPriceInr": 1199,
+      "estimatedRangeInr": [
+        899,
+        1699
+      ],
+      "searchQueryHint": "stone beige breathable cotton knit polo shirt",
+      "careNote": "Fold instead of hanging to protect shoulder line."
+    },
+    {
+      "id": "cat-top-charcoal-tee",
+      "name": "Charcoal Relaxed Modal-Cotton Tee",
+      "slot": "top",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "streetwear"
+      ],
+      "occasionTags": [
+        "monsoon_commute",
+        "travel_airport",
+        "weekend_smart",
+        "casual_date"
+      ],
+      "climateTags": [
+        "monsoon",
+        "hot_humid",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "Charcoal",
+      "colorHex": "#343638",
+      "fabric": "Cotton-Modal Blend",
+      "fit": "relaxed",
+      "formality": 1,
+      "estimatedPriceInr": 549,
+      "estimatedRangeInr": [
+        399,
+        799
+      ],
+      "searchQueryHint": "charcoal cotton modal relaxed t-shirt quick dry",
+      "careNote": "Quick drying and hides light rain splashes."
+    },
+    {
+      "id": "cat-top-formal-white-crisp",
+      "name": "Crisp White Formal Twill Shirt",
+      "slot": "top",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "classic_tailored",
+        "minimalist"
+      ],
+      "occasionTags": [
+        "office_formal",
+        "tech_interview",
+        "campus_presentation"
+      ],
+      "climateTags": [
+        "moderate",
+        "cold",
+        "hot_humid",
+        "dry_heat"
+      ],
+      "colorFamily": "White",
+      "colorHex": "#FFFFFF",
+      "fabric": "Fine Cotton Twill",
+      "fit": "tailored",
+      "formality": 5,
+      "estimatedPriceInr": 1399,
+      "estimatedRangeInr": [
+        999,
+        1899
+      ],
+      "searchQueryHint": "white formal cotton twill shirt non-transparent",
+      "careNote": "Opaque weave suited for formal presentation rooms."
+    },
+    {
+      "id": "cat-top-sand-tunic-w",
+      "name": "Sand Mandarin-Collar Cotton Tunic",
+      "slot": "top",
+      "presentationTags": [
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "indo_western",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "first_internship",
+        "campus_presentation",
+        "weekend_smart",
+        "monsoon_commute",
+        "travel_airport"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "monsoon",
+        "moderate"
+      ],
+      "colorFamily": "Sand",
+      "colorHex": "#D6CCB8",
+      "fabric": "Handspun Cotton",
+      "fit": "relaxed",
+      "formality": 3,
+      "estimatedPriceInr": 949,
+      "estimatedRangeInr": [
+        699,
+        1399
+      ],
+      "searchQueryHint": "sand beige mandarin collar cotton tunic breathable",
+      "careNote": "Softens naturally after each wash."
+    },
+    {
+      "id": "cat-top-emerald-evening",
+      "name": "Deep Emerald Relaxed Satin-Cotton Shirt",
+      "slot": "top",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "smart_casual",
+        "minimalist",
+        "indo_western"
+      ],
+      "occasionTags": [
+        "party_night_out",
+        "casual_date",
+        "festive_sangeet",
+        "weekend_smart"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "Emerald",
+      "colorHex": "#1F4E46",
+      "fabric": "Breathable Cotton-Sateen",
+      "fit": "relaxed",
+      "formality": 3,
+      "estimatedPriceInr": 1299,
+      "estimatedRangeInr": [
+        899,
+        1799
+      ],
+      "searchQueryHint": "deep emerald green relaxed cotton shirt party",
+      "careNote": "Subtle sheen catches evening light without synthetic heat."
+    },
+    {
+      "id": "cat-top-burgundy-camp",
+      "name": "Burgundy Textured Viscose-Cotton Evening Shirt",
+      "slot": "top",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "smart_casual",
+        "streetwear",
+        "minimalist"
+      ],
+      "occasionTags": [
+        "party_night_out",
+        "casual_date",
+        "festive_sangeet"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "Burgundy",
+      "colorHex": "#5E2332",
+      "fabric": "Fluid Cotton-Modal",
+      "fit": "relaxed",
+      "formality": 3,
+      "estimatedPriceInr": 1149,
+      "estimatedRangeInr": [
+        799,
+        1699
+      ],
+      "searchQueryHint": "burgundy wine relaxed camp collar shirt evening",
+      "careNote": "Fluid drape moves comfortably through evening venues."
+    },
+    {
+      "id": "cat-top-black-knit-evening",
+      "name": "Midnight Black Fine-Knit Crew Top",
+      "slot": "top",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "smart_casual",
+        "classic_tailored"
+      ],
+      "occasionTags": [
+        "party_night_out",
+        "casual_date",
+        "weekend_smart",
+        "travel_airport"
+      ],
+      "climateTags": [
+        "moderate",
+        "cold",
+        "hot_humid"
+      ],
+      "colorFamily": "Black",
+      "colorHex": "#181818",
+      "fabric": "Breathable Mercerized Cotton",
+      "fit": "tailored",
+      "formality": 3,
+      "estimatedPriceInr": 999,
+      "estimatedRangeInr": [
+        699,
+        1499
+      ],
+      "searchQueryHint": "black mercerized cotton knit evening top",
+      "careNote": "Clean matte finish anchors jewel tones or light trousers."
+    },
+    {
+      "id": "cat-bot-charcoal-pleated",
+      "name": "Charcoal Pleated Tailored Trousers",
+      "slot": "bottom",
+      "presentationTags": [
+        "menswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "smart_casual",
+        "classic_tailored"
+      ],
+      "occasionTags": [
+        "campus_presentation",
+        "tech_interview",
+        "first_internship",
+        "office_formal",
+        "casual_date"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "monsoon",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "Charcoal",
+      "colorHex": "#343638",
+      "fabric": "Lightweight Cotton-Twill",
+      "fit": "tailored",
+      "formality": 4,
+      "estimatedPriceInr": 1699,
+      "estimatedRangeInr": [
+        1299,
+        2299
+      ],
+      "searchQueryHint": "charcoal grey pleated lightweight tailored trousers",
+      "careNote": "Single pleat gives airflow and seated comfort."
+    },
+    {
+      "id": "cat-bot-stone-wide-w",
+      "name": "Cool-Stone High-Waist Wide Trousers",
+      "slot": "bottom",
+      "presentationTags": [
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "smart_casual",
+        "classic_tailored"
+      ],
+      "occasionTags": [
+        "campus_presentation",
+        "tech_interview",
+        "first_internship",
+        "office_formal",
+        "casual_date",
+        "weekend_smart"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "Stone",
+      "colorHex": "#C6C2B8",
+      "fabric": "Linen-Viscose Blend",
+      "fit": "relaxed",
+      "formality": 4,
+      "estimatedPriceInr": 1599,
+      "estimatedRangeInr": [
+        1199,
+        2199
+      ],
+      "searchQueryHint": "stone grey beige high waist wide leg linen blend trousers",
+      "careNote": "Airy drape resists clinging in high humidity."
+    },
+    {
+      "id": "cat-bot-indigo-denim",
+      "name": "Dark Indigo Straight-Leg Denim",
+      "slot": "bottom",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "streetwear",
+        "minimalist",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "weekend_smart",
+        "casual_date",
+        "campus_presentation",
+        "travel_airport",
+        "first_internship"
+      ],
+      "climateTags": [
+        "moderate",
+        "cold",
+        "monsoon",
+        "dry_heat"
+      ],
+      "colorFamily": "Indigo",
+      "colorHex": "#1B3A4B",
+      "fabric": "11 oz Midweight Cotton Denim",
+      "fit": "relaxed",
+      "formality": 2,
+      "estimatedPriceInr": 1499,
+      "estimatedRangeInr": [
+        1099,
+        2199
+      ],
+      "searchQueryHint": "dark indigo straight fit non-distressed jeans",
+      "careNote": "Clean un-distressed wash dresses up effortlessly."
+    },
+    {
+      "id": "cat-bot-ivory-straight",
+      "name": "Ivory Tailored Straight Cotton Trousers",
+      "slot": "bottom",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "indo_western",
+        "ethnic_contemporary",
+        "minimalist"
+      ],
+      "occasionTags": [
+        "festive_sangeet",
+        "wedding_guest",
+        "casual_date",
+        "weekend_smart"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate"
+      ],
+      "colorFamily": "Ivory",
+      "colorHex": "#F3F1EB",
+      "fabric": "Structured Cotton Satin",
+      "fit": "tailored",
+      "formality": 4,
+      "estimatedPriceInr": 1199,
+      "estimatedRangeInr": [
+        899,
+        1699
+      ],
+      "searchQueryHint": "ivory straight cotton festive trousers unisex",
+      "careNote": "Double-works with both kurtas and linen shirts."
+    },
+    {
+      "id": "cat-bot-navy-chinos",
+      "name": "Navy Ankle-Length Stretch Chinos",
+      "slot": "bottom",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "smart_casual",
+        "classic_tailored"
+      ],
+      "occasionTags": [
+        "first_internship",
+        "tech_interview",
+        "office_formal",
+        "campus_presentation",
+        "monsoon_commute",
+        "travel_airport"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "monsoon",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "Navy",
+      "colorHex": "#1E293B",
+      "fabric": "Cotton-Elastane (98/2)",
+      "fit": "tailored",
+      "formality": 3,
+      "estimatedPriceInr": 1199,
+      "estimatedRangeInr": [
+        899,
+        1599
+      ],
+      "searchQueryHint": "navy blue ankle length cotton chinos",
+      "careNote": "Cropped hem stays clean during monsoon commutes."
+    },
+    {
+      "id": "cat-bot-olive-relaxed",
+      "name": "Olive Relaxed Cotton Utility Trousers",
+      "slot": "bottom",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "streetwear",
+        "minimalist"
+      ],
+      "occasionTags": [
+        "weekend_smart",
+        "monsoon_commute",
+        "travel_airport",
+        "casual_date"
+      ],
+      "climateTags": [
+        "monsoon",
+        "moderate",
+        "cold",
+        "dry_heat"
+      ],
+      "colorFamily": "Olive",
+      "colorHex": "#55604A",
+      "fabric": "Quick-Dry Cotton Ripstop",
+      "fit": "relaxed",
+      "formality": 1,
+      "estimatedPriceInr": 1099,
+      "estimatedRangeInr": [
+        799,
+        1499
+      ],
+      "searchQueryHint": "olive relaxed straight cotton ripstop trousers",
+      "careNote": "Durable and quick to dry after humid showers."
+    },
+    {
+      "id": "cat-bot-black-formal",
+      "name": "Deep Black Minimal Formal Trousers",
+      "slot": "bottom",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "classic_tailored",
+        "minimalist",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "office_formal",
+        "tech_interview",
+        "monsoon_commute",
+        "festive_sangeet",
+        "party_night_out",
+        "casual_date"
+      ],
+      "climateTags": [
+        "moderate",
+        "cold",
+        "monsoon",
+        "hot_humid"
+      ],
+      "colorFamily": "Black",
+      "colorHex": "#181818",
+      "fabric": "Tropical Weave Suiting",
+      "fit": "tailored",
+      "formality": 4,
+      "estimatedPriceInr": 1499,
+      "estimatedRangeInr": [
+        1199,
+        2099
+      ],
+      "searchQueryHint": "black breathable tailored evening trousers",
+      "careNote": "High-mileage interview, dinner, and party staple."
+    },
+    {
+      "id": "cat-lay-slate-overshirt",
+      "name": "Slate Cotton Twill Overshirt",
+      "slot": "layer",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "streetwear",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "campus_presentation",
+        "weekend_smart",
+        "casual_date",
+        "travel_airport",
+        "monsoon_commute"
+      ],
+      "climateTags": [
+        "moderate",
+        "cold",
+        "monsoon",
+        "hot_humid"
+      ],
+      "colorFamily": "Slate",
+      "colorHex": "#66717A",
+      "fabric": "Brushed Cotton Twill",
+      "fit": "relaxed",
+      "formality": 2,
+      "estimatedPriceInr": 1599,
+      "estimatedRangeInr": [
+        1199,
+        2199
+      ],
+      "searchQueryHint": "slate grey cotton twill overshirt shacket",
+      "careNote": "Unlined — easy to sling over AC lecture halls or flights."
+    },
+    {
+      "id": "cat-lay-indigo-blazer",
+      "name": "Unstructured Indigo Cotton-Linen Blazer",
+      "slot": "layer",
+      "presentationTags": [
+        "womenswear",
+        "menswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "classic_tailored",
+        "smart_casual",
+        "minimalist"
+      ],
+      "occasionTags": [
+        "tech_interview",
+        "office_formal",
+        "campus_presentation",
+        "first_internship",
+        "wedding_guest"
+      ],
+      "climateTags": [
+        "moderate",
+        "cold",
+        "hot_humid",
+        "dry_heat"
+      ],
+      "colorFamily": "Indigo",
+      "colorHex": "#1B3A4B",
+      "fabric": "Half-Lined Cotton-Linen",
+      "fit": "relaxed",
+      "formality": 5,
+      "estimatedPriceInr": 2499,
+      "estimatedRangeInr": [
+        1999,
+        3499
+      ],
+      "searchQueryHint": "unstructured navy indigo cotton linen blazer",
+      "careNote": "No heavy shoulder padding; breathes far better than polyester suits.",
+      "comfortFlags": [
+        "heavy_layer"
+      ]
+    },
+    {
+      "id": "cat-lay-sand-nehru",
+      "name": "Sand Textured Linen Nehru Vest",
+      "slot": "layer",
+      "presentationTags": [
+        "menswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "indo_western",
+        "ethnic_contemporary"
+      ],
+      "occasionTags": [
+        "festive_sangeet",
+        "wedding_guest"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "Sand",
+      "colorHex": "#D6CCB8",
+      "fabric": "Linen-Cotton Khadi",
+      "fit": "tailored",
+      "formality": 4,
+      "estimatedPriceInr": 1499,
+      "estimatedRangeInr": [
+        1199,
+        2199
+      ],
+      "searchQueryHint": "beige sand linen nehru jacket bundi vest",
+      "careNote": "Instant festive polish over plain kurtas or shirts."
+    },
+    {
+      "id": "cat-lay-ivory-dupatta",
+      "name": "Ivory Handloom Organza-Cotton Stole",
+      "slot": "layer",
+      "presentationTags": [
+        "womenswear",
+        "fluid"
+      ],
+      "styleTags": [
+        "indo_western",
+        "ethnic_contemporary",
+        "minimalist"
+      ],
+      "occasionTags": [
+        "festive_sangeet",
+        "wedding_guest",
+        "campus_presentation"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate"
+      ],
+      "colorFamily": "Ivory",
+      "colorHex": "#F3F1EB",
+      "fabric": "Handloom Cotton-Silk Stole",
+      "fit": "relaxed",
+      "formality": 4,
+      "estimatedPriceInr": 699,
+      "estimatedRangeInr": [
+        499,
+        1099
+      ],
+      "searchQueryHint": "ivory subtle zari border handloom cotton dupatta stole",
+      "careNote": "Featherlight festive lift under ₹1,000."
+    },
+    {
+      "id": "cat-foot-espresso-loafer",
+      "name": "Espresso Minimal Penny Loafers",
+      "slot": "footwear",
+      "presentationTags": [
+        "menswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "classic_tailored",
+        "smart_casual",
+        "minimalist"
+      ],
+      "occasionTags": [
+        "tech_interview",
+        "office_formal",
+        "campus_presentation",
+        "first_internship",
+        "casual_date",
+        "wedding_guest",
+        "festive_sangeet"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "Espresso",
+      "colorHex": "#4B362A",
+      "fabric": "Smooth Leather / Faux-Leather",
+      "fit": "tailored",
+      "formality": 4,
+      "estimatedPriceInr": 1599,
+      "estimatedRangeInr": [
+        1199,
+        2499
+      ],
+      "searchQueryHint": "dark brown minimal penny loafers cushioned sole",
+      "careNote": "Pair with no-show cotton socks for warm weather."
+    },
+    {
+      "id": "cat-foot-espresso-mule-w",
+      "name": "Espresso Flat Minimal Leather Mules",
+      "slot": "footwear",
+      "presentationTags": [
+        "womenswear",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "smart_casual",
+        "classic_tailored",
+        "indo_western"
+      ],
+      "occasionTags": [
+        "tech_interview",
+        "office_formal",
+        "campus_presentation",
+        "first_internship",
+        "casual_date",
+        "festive_sangeet",
+        "weekend_smart"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate"
+      ],
+      "colorFamily": "Espresso",
+      "colorHex": "#4B362A",
+      "fabric": "Cushioned Matte Leatherette",
+      "fit": "relaxed",
+      "formality": 4,
+      "estimatedPriceInr": 1199,
+      "estimatedRangeInr": [
+        899,
+        1699
+      ],
+      "searchQueryHint": "dark brown flat minimalist closed toe mules women",
+      "careNote": "Walk-friendly flat sole works with trousers and kurtas."
+    },
+    {
+      "id": "cat-foot-white-canvas",
+      "name": "Clean White Low-Top Canvas Sneakers",
+      "slot": "footwear",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "streetwear",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "campus_presentation",
+        "first_internship",
+        "casual_date",
+        "weekend_smart",
+        "travel_airport"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "White",
+      "colorHex": "#FFFFFF",
+      "fabric": "Breathable Organic Canvas",
+      "fit": "relaxed",
+      "formality": 2,
+      "estimatedPriceInr": 1199,
+      "estimatedRangeInr": [
+        899,
+        1799
+      ],
+      "searchQueryHint": "minimal white low top canvas sneakers rubber sole",
+      "careNote": "Quick wipe keeps them looking crisp for smart-casual days."
+    },
+    {
+      "id": "cat-foot-monsoon-slipon",
+      "name": "Charcoal Weather-Ready Matte Slip-Ons",
+      "slot": "footwear",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "streetwear",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "monsoon_commute",
+        "travel_airport",
+        "weekend_smart"
+      ],
+      "climateTags": [
+        "monsoon",
+        "hot_humid"
+      ],
+      "colorFamily": "Charcoal",
+      "colorHex": "#343638",
+      "fabric": "Water-Resistant EVA / Rubberized Knit",
+      "fit": "relaxed",
+      "formality": 2,
+      "estimatedPriceInr": 899,
+      "estimatedRangeInr": [
+        649,
+        1299
+      ],
+      "searchQueryHint": "water resistant matte charcoal slip on commuter shoes",
+      "careNote": "Rinse clean in 30 seconds after heavy rain."
+    },
+    {
+      "id": "cat-foot-mojari",
+      "name": "Handcrafted Dark Brown Minimal Juttis",
+      "slot": "footwear",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "indo_western",
+        "ethnic_contemporary"
+      ],
+      "occasionTags": [
+        "festive_sangeet",
+        "wedding_guest"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "Espresso",
+      "colorHex": "#4B362A",
+      "fabric": "Cushioned Artisan Leatherette",
+      "fit": "tailored",
+      "formality": 4,
+      "estimatedPriceInr": 1099,
+      "estimatedRangeInr": [
+        799,
+        1599
+      ],
+      "searchQueryHint": "minimal plain dark brown cushioned jutti mojari",
+      "careNote": "Skip heavy glitter so you can rewear across ceremonies."
+    },
+    {
+      "id": "cat-acc-steel-watch",
+      "name": "Slim Brushed-Steel Analog Watch",
+      "slot": "accessory",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "smart_casual",
+        "classic_tailored",
+        "indo_western"
+      ],
+      "occasionTags": [
+        "campus_presentation",
+        "tech_interview",
+        "office_formal",
+        "first_internship",
+        "casual_date",
+        "festive_sangeet",
+        "wedding_guest"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "monsoon",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "Slate",
+      "colorHex": "#66717A",
+      "fabric": "Stainless Steel",
+      "fit": "tailored",
+      "formality": 4,
+      "estimatedPriceInr": 999,
+      "estimatedRangeInr": [
+        799,
+        1899
+      ],
+      "searchQueryHint": "minimal slim analog watch clean dial stainless steel",
+      "careNote": "36–40mm clean dial pairs with both formal and ethnic looks."
+    },
+    {
+      "id": "cat-acc-canvas-tote",
+      "name": "Structured Charcoal Canvas Laptop Tote",
+      "slot": "accessory",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "streetwear",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "campus_presentation",
+        "first_internship",
+        "weekend_smart",
+        "travel_airport",
+        "monsoon_commute"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "monsoon",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "Charcoal",
+      "colorHex": "#343638",
+      "fabric": "Heavy Waxed Cotton Canvas",
+      "fit": "relaxed",
+      "formality": 2,
+      "estimatedPriceInr": 649,
+      "estimatedRangeInr": [
+        449,
+        999
+      ],
+      "searchQueryHint": "structured charcoal canvas laptop tote bag zip",
+      "careNote": "Fits a 14-inch laptop, bottle, and compact umbrella cleanly."
+    },
+    {
+      "id": "cat-acc-minimal-hoops",
+      "name": "Small Brushed-Gold Everyday Hoops",
+      "slot": "accessory",
+      "presentationTags": [
+        "womenswear",
+        "fluid"
+      ],
+      "styleTags": [
+        "minimalist",
+        "smart_casual",
+        "classic_tailored",
+        "indo_western",
+        "ethnic_contemporary"
+      ],
+      "occasionTags": [
+        "campus_presentation",
+        "tech_interview",
+        "first_internship",
+        "office_formal",
+        "casual_date",
+        "festive_sangeet",
+        "wedding_guest",
+        "weekend_smart"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "monsoon",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "Sand",
+      "colorHex": "#D6CCB8",
+      "fabric": "Anti-Tarnish Plated Brass",
+      "fit": "tailored",
+      "formality": 3,
+      "estimatedPriceInr": 399,
+      "estimatedRangeInr": [
+        249,
+        699
+      ],
+      "searchQueryHint": "small minimalist anti tarnish gold hoop earrings",
+      "careNote": "Light enough for all-day wear without snagging."
+    },
+    {
+      "id": "cat-acc-walnut-bracelet",
+      "name": "Minimal Matte Walnut Beaded Bracelet",
+      "slot": "accessory",
+      "presentationTags": [
+        "menswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleTags": [
+        "indo_western",
+        "ethnic_contemporary",
+        "streetwear",
+        "smart_casual"
+      ],
+      "occasionTags": [
+        "festive_sangeet",
+        "wedding_guest",
+        "casual_date",
+        "weekend_smart"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "colorFamily": "Espresso",
+      "colorHex": "#4B362A",
+      "fabric": "Natural Wood & Brass Bead",
+      "fit": "relaxed",
+      "formality": 2,
+      "estimatedPriceInr": 299,
+      "estimatedRangeInr": [
+        199,
+        499
+      ],
+      "searchQueryHint": "minimal dark wood beaded bracelet matte",
+      "careNote": "Adds quiet texture next to natural handloom fabrics."
+    }
+  ],
+  "outfitTemplates": [
+    {
+      "id": "tpl-linen-tailored-men",
+      "slug": "linen-tailored-clarity",
+      "title": "Tailored Linen Clarity",
+      "subtitle": "Crisp breathability anchored by pleated structure",
+      "imageUrl": "/src/assets/images/look_smart_casual_men_1796378908691.jpg",
+      "imageAlt": "Studio lookbook of breathable white linen shirt paired with charcoal pleated trousers and espresso loafers",
+      "presentationTags": [
+        "menswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleArchetype": "smart_casual",
+      "occasionTags": [
+        "campus_presentation",
+        "tech_interview",
+        "first_internship",
+        "casual_date",
+        "office_formal",
+        "weekend_smart"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate"
+      ],
+      "requiredSlots": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "optionalSlots": [
+        "accessory"
+      ],
+      "preferredColors": [
+        "White",
+        "Charcoal",
+        "Espresso",
+        "Slate"
+      ],
+      "colorStory": "Crisp White · Charcoal · Espresso",
+      "targetFormality": 4,
+      "baseWhyItWorks": "Light-reflecting linen on top keeps you cool in warm rooms, while charcoal pleated trousers supply quiet authority without requiring a suit jacket.",
+      "baseFitNote": "A relaxed shirt hem paired with clean high-or-mid-rise pleats balances movement and sharp proportions.",
+      "baseStylingTip": "Roll sleeves twice just below the elbow and leave the top button undone for composed ease.",
+      "baseGroomingBridge": "Keep the neckline tidy and pair with a clean analog dial so the simplicity looks deliberate.",
+      "baseConfidenceNote": "When fabric breathes effortlessly, your posture stays calm from arrival to the final question.",
+      "groomingId": "grm-sharp-minimal"
+    },
+    {
+      "id": "tpl-indigo-blazer-women",
+      "slug": "indigo-architectural-tailoring",
+      "title": "Indigo Architectural Tailoring",
+      "subtitle": "Softly structured layers with wide-leg movement",
+      "imageUrl": "/src/assets/images/look_smart_casual_women_1796378910072.jpg",
+      "imageAlt": "Studio lookbook of deep indigo unstructured blazer over ivory knit top with stone wide-leg trousers",
+      "presentationTags": [
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleArchetype": "classic_tailored",
+      "occasionTags": [
+        "tech_interview",
+        "office_formal",
+        "campus_presentation",
+        "first_internship",
+        "casual_date"
+      ],
+      "climateTags": [
+        "moderate",
+        "cold",
+        "hot_humid",
+        "dry_heat"
+      ],
+      "requiredSlots": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "optionalSlots": [
+        "layer",
+        "accessory"
+      ],
+      "preferredColors": [
+        "Ivory",
+        "Stone",
+        "Indigo",
+        "Espresso"
+      ],
+      "colorStory": "Deep Indigo · Ivory · Cool Stone",
+      "targetFormality": 4,
+      "baseWhyItWorks": "Cool-stone wide trousers paired with an ivory base keep the palette light and approachable; adding the indigo layer signals instant readiness in formal rooms.",
+      "baseFitNote": "Flowing leg volume offsets a softly structured shoulder for comfort across long standing or seated sessions.",
+      "baseStylingTip": "Push blazer sleeves gently to mid-forearm and choose a flat closed-toe mule for steady all-day walking.",
+      "baseGroomingBridge": "Natural, softly brushed hair and tiny brushed-gold hoops finish the frame cleanly.",
+      "baseConfidenceNote": "Quiet contrast and unhurried tailoring communicate clarity before you even introduce yourself.",
+      "groomingId": "grm-soft-polish"
+    },
+    {
+      "id": "tpl-indowestern-indigo",
+      "slug": "modern-handloom-indowestern",
+      "title": "Modern Handloom Edit",
+      "subtitle": "Breathable indigo craft remixed with crisp ivory tailoring",
+      "imageUrl": "/src/assets/images/look_indowestern_festive_1796378911387.jpg",
+      "imageAlt": "Overhead flat-lay of indigo handloom kurta, sand linen Nehru vest, ivory tailored trousers, and espresso loafers",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleArchetype": "indo_western",
+      "occasionTags": [
+        "festive_sangeet",
+        "wedding_guest",
+        "campus_presentation",
+        "casual_date"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "requiredSlots": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "optionalSlots": [
+        "layer",
+        "accessory"
+      ],
+      "preferredColors": [
+        "Indigo",
+        "Ivory",
+        "Sand",
+        "Espresso"
+      ],
+      "colorStory": "Handloom Indigo · Ivory · Warm Sand",
+      "targetFormality": 4,
+      "baseWhyItWorks": "Deep indigo cotton-silk reads unmistakably celebratory under evening lights without relying on heavy, heat-trapping synthetic embroidery.",
+      "baseFitNote": "Tailored straight ivory trousers keep the silhouette sharp and remain reusable with Western shirts all year.",
+      "baseStylingTip": "Let natural handloom texture be the focal point — limit accessories to one watch or a minimal bracelet/hoop pair.",
+      "baseGroomingBridge": "Choose a crisp vetiver or subtle sandalwood-citrus fragrance that holds cleanly in warm gatherings.",
+      "baseConfidenceNote": "Honoring cultural craft in fabrics you can actually move and laugh in always wears best.",
+      "groomingId": "grm-festive-fresh"
+    },
+    {
+      "id": "tpl-campus-capsule",
+      "slug": "structured-campus-capsule",
+      "title": "Everyday Architectural Capsule",
+      "subtitle": "Dependable heavyweight cottons built for repeat wear",
+      "imageUrl": "/src/assets/images/look_campus_minimal_1796378912470.jpg",
+      "imageAlt": "Flat-lay of slate cotton overshirt, white heavyweight tee, dark indigo straight denim, white canvas sneakers, and charcoal tote",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleArchetype": "minimalist",
+      "occasionTags": [
+        "campus_presentation",
+        "weekend_smart",
+        "casual_date",
+        "travel_airport",
+        "first_internship",
+        "monsoon_commute"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "monsoon",
+        "moderate",
+        "cold"
+      ],
+      "requiredSlots": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "optionalSlots": [
+        "layer",
+        "accessory"
+      ],
+      "preferredColors": [
+        "White",
+        "Slate",
+        "Indigo",
+        "Charcoal"
+      ],
+      "colorStory": "Chalk White · Slate · Dark Indigo",
+      "targetFormality": 2,
+      "baseWhyItWorks": "Opaque heavyweight cotton and clean dark denim elevate everyday staples well above generic graphic wear while staying completely wash-and-wear.",
+      "baseFitNote": "Relaxed straight proportions allow airflow outdoors and layer easily with a slate overshirt inside chilly AC rooms.",
+      "baseStylingTip": "Keep sneakers clean at the midsole and carry a structured tote instead of an overstuffed gym bag.",
+      "baseGroomingBridge": "Fresh face wash, broad-spectrum SPF, and light hold hair styling complete a crisp low-effort routine.",
+      "baseConfidenceNote": "Consistency beats complexity — a sharp three-piece uniform saves mental energy for what matters.",
+      "groomingId": "grm-everyday-campus"
+    },
+    {
+      "id": "tpl-monsoon-commuter",
+      "slug": "monsoon-ready-utility",
+      "title": "Weather-Ready Utility Edit",
+      "subtitle": "Quick-drying dark tones with splash-safe footwear",
+      "imageUrl": "/src/assets/images/look_campus_minimal_1796378912470.jpg",
+      "imageAlt": "Flat-lay of quick-dry slate and indigo everyday staples with structured carryall",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleArchetype": "streetwear",
+      "occasionTags": [
+        "monsoon_commute",
+        "travel_airport",
+        "weekend_smart",
+        "casual_date"
+      ],
+      "climateTags": [
+        "monsoon",
+        "moderate",
+        "hot_humid"
+      ],
+      "requiredSlots": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "optionalSlots": [
+        "accessory"
+      ],
+      "preferredColors": [
+        "Charcoal",
+        "Sage",
+        "Olive",
+        "Navy"
+      ],
+      "colorStory": "Sage · Charcoal · Matte Olive",
+      "targetFormality": 2,
+      "baseWhyItWorks": "Dark ankle-clearing bottoms and water-resistant slip-ons protect you from splashes, while slub cotton or modal tops dry fast indoors.",
+      "baseFitNote": "Slightly relaxed leg openings prevent damp fabric from sticking during humid commutes.",
+      "baseStylingTip": "Tuck a folded cotton handkerchief and compact umbrella inside your waxed canvas tote before heading out.",
+      "baseGroomingBridge": "Switch heavy oils for a lightweight gel moisturizer and keep hair controlled against humidity frizz.",
+      "baseConfidenceNote": "Arriving dry and unbothered on a rainy day is its own kind of quiet confidence.",
+      "groomingId": "grm-monsoon-light"
+    },
+    {
+      "id": "tpl-placement-formal",
+      "slug": "composed-panel-formal",
+      "title": "Composed Panel Formal",
+      "subtitle": "Classic opaque shirting and cool-weave trousers",
+      "imageUrl": "/src/assets/images/look_smart_casual_men_1796378908691.jpg",
+      "imageAlt": "Minimal tailored formal shirting and charcoal trousers in studio daylight",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleArchetype": "classic_tailored",
+      "occasionTags": [
+        "office_formal",
+        "tech_interview",
+        "campus_presentation",
+        "first_internship"
+      ],
+      "climateTags": [
+        "moderate",
+        "cold",
+        "hot_humid",
+        "dry_heat",
+        "monsoon"
+      ],
+      "requiredSlots": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "optionalSlots": [
+        "accessory",
+        "layer"
+      ],
+      "preferredColors": [
+        "White",
+        "Slate",
+        "Black",
+        "Navy",
+        "Charcoal"
+      ],
+      "colorStory": "Crisp White · Slate · Deep Charcoal",
+      "targetFormality": 5,
+      "baseWhyItWorks": "Zero-distraction neutral suiting hues keep the room focused on your conversation, and breathable cotton twill prevents overheating under nerves.",
+      "baseFitNote": "Ensure shoulder seams sit cleanly at the shoulder edge and collar leaves comfortable breathing space for one finger.",
+      "baseStylingTip": "Match belt and shoe tones quietly, and steam the collar/placket the evening before.",
+      "baseGroomingBridge": "Keep fragrance very light (1–2 sprays max) for enclosed interview rooms, and trim nails cleanly.",
+      "baseConfidenceNote": "Preparation shows in the calm details — lay your outfit out the night before to start clear-headed.",
+      "groomingId": "grm-sharp-minimal"
+    },
+    {
+      "id": "tpl-soft-minimal-date",
+      "slug": "warm-neutral-ease",
+      "title": "Tonal Neutral Ease",
+      "subtitle": "Relaxed stone and sand textures for unhurried settings",
+      "imageUrl": "/src/assets/images/look_smart_casual_women_1796378910072.jpg",
+      "imageAlt": "Calm minimalist look in ivory and stone wide trousers",
+      "presentationTags": [
+        "womenswear",
+        "menswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleArchetype": "minimalist",
+      "occasionTags": [
+        "casual_date",
+        "party_night_out",
+        "weekend_smart",
+        "first_internship",
+        "travel_airport",
+        "campus_presentation"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate"
+      ],
+      "requiredSlots": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "optionalSlots": [
+        "accessory"
+      ],
+      "preferredColors": [
+        "Sand",
+        "Stone",
+        "Ivory",
+        "Navy",
+        "Espresso"
+      ],
+      "colorStory": "Sand · Stone · Deep Espresso",
+      "targetFormality": 3,
+      "baseWhyItWorks": "Soft tonal dressing feels intentional and welcoming without heavy contrast, letting subtle knit or handspun weave carry visual interest.",
+      "baseFitNote": "Balanced ease around the torso and hips keeps you comfortable from coffee counter to long evening walk.",
+      "baseStylingTip": "Anchor light stone tones with one deeper grounding color in your footwear or watch strap.",
+      "baseGroomingBridge": "Lip balm, subtle fresh-woody scent on pulse points, and natural relaxed hair texture.",
+      "baseConfidenceNote": "The best presentation leaves room for you to feel genuinely yourself.",
+      "groomingId": "grm-soft-polish"
+    },
+    {
+      "id": "tpl-party-evening-edit",
+      "slug": "after-hours-editorial",
+      "title": "After-Hours Editorial Edit",
+      "subtitle": "Rich evening jewel tones grounded by sharp dark tailoring",
+      "imageUrl": "/src/assets/images/look_smart_casual_men_1796378908691.jpg",
+      "imageAlt": "Evening smart-casual look combining deep jewel-toned shirting with dark tailored trousers",
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "styleArchetype": "smart_casual",
+      "occasionTags": [
+        "party_night_out",
+        "casual_date",
+        "festive_sangeet",
+        "weekend_smart"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "requiredSlots": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "optionalSlots": [
+        "layer",
+        "accessory"
+      ],
+      "preferredColors": [
+        "Emerald",
+        "Burgundy",
+        "Black",
+        "Charcoal",
+        "Espresso"
+      ],
+      "colorStory": "Deep Emerald · Midnight Black · Espresso",
+      "targetFormality": 3,
+      "baseWhyItWorks": "Saturated evening hues like deep emerald or burgundy photograph richly under warm party lighting while breathable natural weaves keep you comfortable all night.",
+      "baseFitNote": "A softly draped top paired with clean straight or tailored dark trousers balances structure and movement effortlessly.",
+      "baseStylingTip": "Leave the collar relaxed or roll cuffs cleanly once, and anchor the outfit with one subtle metallic watch or hoop accent.",
+      "baseGroomingBridge": "A warm woody-citrus scent and matte skin finish keep you fresh under indoor venue lighting.",
+      "baseConfidenceNote": "Rich color harmony does all the talking—zero loud logos required.",
+      "groomingId": "grm-festive-fresh"
+    }
+  ],
+  "groomingProtocols": [
+    {
+      "id": "grm-sharp-minimal",
+      "title": "Sharp & Composed Presentation",
+      "occasionTags": [
+        "tech_interview",
+        "office_formal",
+        "campus_presentation",
+        "first_internship"
+      ],
+      "presentationTags": [
+        "menswear",
+        "androgynous",
+        "fluid"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "summary": "Clean lines, light climate-friendly fragrance, and low-shine comfort tailored for panels and rooms where focus stays on your voice.",
+      "hairGuidance": "Neatly combed along your natural growth pattern with a pea-sized matte cream or water-based leave-in — avoid heavy sticky gels under warm lights.",
+      "facialHairGuidance": "Define a clean cheek and neckline (~1 finger above the Adam’s apple) or keep a fresh even trim; apply 1–2 drops of light unscented oil if skin feels dry.",
+      "accessories": [
+        "Clean-dial analog watch (36–40mm) on leather or steel",
+        "Simple belt matching shoe tone (when tucking in)",
+        "Clean cotton handkerchief or blotting sheet in pocket"
+      ],
+      "fragranceFamily": "Crisp Citrus-Cedar or Clean Neroli (low projection)",
+      "fragranceTip": "1–2 light sprays max on wrists or collarbones so it stays polite in enclosed interview rooms.",
+      "basicCareChecklist": [
+        "Gentle face wash + lightweight non-greasy moisturizer",
+        "Broad-spectrum sunscreen (SPF 30–50) before daytime commute",
+        "Plain unflavored lip balm and breath check",
+        "Clean, neatly trimmed fingernails",
+        "Lint-check shoulders and wipe footwear edges"
+      ],
+      "prepTimeMinutes": 8
+    },
+    {
+      "id": "grm-soft-polish",
+      "title": "Effortless Studio Polish",
+      "occasionTags": [
+        "tech_interview",
+        "office_formal",
+        "campus_presentation",
+        "first_internship",
+        "casual_date",
+        "weekend_smart"
+      ],
+      "presentationTags": [
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "summary": "Breathable hydration, natural texture, and minimal hardware designed to feel comfortable all day — celebrating your natural complexion.",
+      "hairGuidance": "Embrace natural wave, curl, or straight texture: use a lightweight anti-humidity serum on damp ends, or gather cleanly in a low claw-clip / soft ponytail for warm commutes.",
+      "facialHairGuidance": "Keep routine simple and personal — optional gentle brow brushing with a clear spoolie frames the face effortlessly.",
+      "accessories": [
+        "Small anti-tarnish hoops or stud earrings",
+        "Slim minimalist watch or single fine chain",
+        "Structured tote holding laptop, bottle, and comb"
+      ],
+      "fragranceFamily": "Soft White Tea, Bergamot, or Subtle Musk",
+      "fragranceTip": "Apply lightly after moisturizing so the scent stays subtle and close through humid hours.",
+      "basicCareChecklist": [
+        "Gentle cleanser + water-based gel moisturizer",
+        "Broad-spectrum SPF (sheer/no-white-cast finish suited to your skin tone)",
+        "Hydrating lip balm (clear or comfortable natural tint if you enjoy it)",
+        "Clean nails & quick sleeve/collar steam check",
+        "Carry hair tie or wooden comb for quick mid-day reset"
+      ],
+      "prepTimeMinutes": 10
+    },
+    {
+      "id": "grm-festive-fresh",
+      "title": "Festive & Evening Presence",
+      "occasionTags": [
+        "party_night_out",
+        "festive_sangeet",
+        "wedding_guest"
+      ],
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "summary": "Warm evening aromatics and humidity-proof grooming built to last through family photos, dancing, and long celebratory dinners.",
+      "hairGuidance": "Style with flexible hold that survives movement and outdoor humidity; refresh crown volume before leaving instead of overloading spray.",
+      "facialHairGuidance": "Trim or shave the evening before or morning of the event so skin stays calm and comfortable under warm lights.",
+      "accessories": [
+        "One intentional focal piece (watch, minimal jhumkas/hoops, or matte wood bracelet)",
+        "Pocket square or textured handloom stole — never compete for attention",
+        "Cushioned footwear broke in beforehand for standing hours"
+      ],
+      "fragranceFamily": "Vetiver (Khus), Cardamom-Wood, or Warm Sandalwood",
+      "fragranceTip": "2–3 sprays for open-air evening venues; avoid spraying directly onto delicate silk or light handloom weaves.",
+      "basicCareChecklist": [
+        "Hydrate well during the day before evening wear",
+        "Wash & moisturize face + optional matte tissue for photo comfort",
+        "Apply deodorant on dry skin before dressing in handloom fabrics",
+        "Pack small safety pin, blotting tissue, and mints",
+        "Double-check footwear cushions for long dances"
+      ],
+      "prepTimeMinutes": 12
+    },
+    {
+      "id": "grm-everyday-campus",
+      "title": "5-Minute Everyday Reset",
+      "occasionTags": [
+        "weekend_smart",
+        "casual_date",
+        "travel_airport",
+        "campus_presentation"
+      ],
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "climateTags": [
+        "hot_humid",
+        "dry_heat",
+        "moderate",
+        "cold"
+      ],
+      "summary": "Low-effort daily hygiene and sun protection that makes simple tees and cotton shirts look crisp and deliberate.",
+      "hairGuidance": "Quick wooden-comb pass or damp-hand scrunch for wavy/curly hair to refresh shape between wash days.",
+      "facialHairGuidance": "Quick trim check around lip line and edges every 3–4 days keeps stubble looking intentional.",
+      "accessories": [
+        "Everyday watch or clean bare wrists",
+        "UV-protective sunglasses for bright afternoon walks",
+        "Clean canvas tote or minimalist backpack"
+      ],
+      "fragranceFamily": "Fresh Aqua, Green Vetiver, or Light Citrus",
+      "fragranceTip": "Reapply fresh deodorant before long afternoon labs or transit.",
+      "basicCareChecklist": [
+        "Morning rinse / mild cleanser",
+        "Broad-spectrum SPF 30+ (reapply if outdoors for hours)",
+        "Breathable cotton socks changed daily",
+        "Quick midsole wipe on white sneakers"
+      ],
+      "prepTimeMinutes": 5
+    },
+    {
+      "id": "grm-monsoon-light",
+      "title": "Humidity & Monsoon Control",
+      "occasionTags": [
+        "monsoon_commute",
+        "travel_airport"
+      ],
+      "presentationTags": [
+        "menswear",
+        "womenswear",
+        "androgynous",
+        "fluid"
+      ],
+      "climateTags": [
+        "monsoon",
+        "hot_humid"
+      ],
+      "summary": "Lightweight, non-sticky care engineered for damp air, sudden showers, and keeping fresh after commuting.",
+      "hairGuidance": "Pat dry gently with microfiber or cotton cloth if caught in rain; avoid heavy waxes or thick oils that trap humidity.",
+      "facialHairGuidance": "Keep edges slightly shorter in peak monsoon for easier drying and comfort.",
+      "accessories": [
+        "Water-resistant watch strap (steel, silicone, or nylon — rest leather)",
+        "Compact wind-resistant umbrella + zip pouch inside tote",
+        "Spare pair of thin cotton socks on heavy rain days"
+      ],
+      "fragranceFamily": "Crisp Green Mint, Vetiver, or Ozonic Citrus",
+      "fragranceTip": "Fresh aromatic notes stay clean in damp weather where heavy sweet scents turn cloying.",
+      "basicCareChecklist": [
+        "Swap heavy creams for a breathable gel moisturizer",
+        "Still wear SPF — UV penetrates overcast monsoon clouds",
+        "Keep feet dry promptly after walking through rain",
+        "Pack small cotton handkerchief in outer bag pocket"
+      ],
+      "prepTimeMinutes": 6
+    }
+  ]
+}

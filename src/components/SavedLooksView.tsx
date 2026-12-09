@@ -26,13 +26,20 @@ export const SavedLooksView: React.FC<SavedLooksViewProps> = ({
     OCCASION_OPTIONS.find((o) => o.id === id)?.label ?? id.replace('_', ' ');
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-12">
-      <header className="pb-6 border-b border-[#E2E2DC]">
-        <p className="text-xs text-[#52524E] mb-2">Saved Looks</p>
-        <h1 className="font-display text-4xl sm:text-5xl font-medium text-[#141413]">
-          Your saved archive
-        </h1>
+    <div className="min-h-screen bg-[#FFFFFF] text-[#09090B]">
+      <header className="bg-[#F4F6FA] border-b border-[#E2E8F0]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 pb-10">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-[#2563EB] text-[11px] font-semibold uppercase tracking-[0.14em] mb-3">
+            Saved Looks · {savedOutfits.length} Archived
+          </span>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#09090B]">
+            Your saved archive
+          </h1>
+        </div>
       </header>
+
+      <div className="bg-[#FFFFFF] px-4 sm:px-6 pt-9 pb-20 min-h-[60vh]">
+        <div className="max-w-[1200px] mx-auto">
 
       {savedOutfits.length === 0 ? (
         <div className="mt-10 bg-[#FFFFFF] border border-[#E2E2DC] rounded-sm p-12 text-center max-w-lg mx-auto">
@@ -55,7 +62,7 @@ export const SavedLooksView: React.FC<SavedLooksViewProps> = ({
             return (
               <article
                 key={entry.id}
-                className="bg-[#FFFFFF] border border-[#E2E2DC] rounded-sm overflow-hidden flex flex-col"
+                className="bg-[#FFFFFF] border border-[#E2E2DC] rounded-2xl overflow-hidden flex flex-col"
               >
                 <button
                   type="button"
@@ -129,6 +136,8 @@ export const SavedLooksView: React.FC<SavedLooksViewProps> = ({
           })}
         </div>
       )}
+        </div>
+      </div>
     </div>
   );
 };
