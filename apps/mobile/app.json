@@ -12,6 +12,9 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.styliq.app"
-    }
+    },
+    "plugins": [
+      "expo-asset"
+    ]
   }
 }
