@@ -1,6 +1,23 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "strict": true
-  }
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["../../src/*"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../../src/types/styliq.ts",
+    "../../src/data/catalog.ts",
+    "../../src/data/designBrands.ts",
+    "../../src/engine/stylingEngine.ts",
+    "../../src/lib/marketplaces.ts",
+    "../../src/lib/retention.ts",
+    "../../src/lib/analytics.ts",
+    "../../src/lib/authValidation.ts",
+    "../../src/lib/storage.ts"
+  ]
 }

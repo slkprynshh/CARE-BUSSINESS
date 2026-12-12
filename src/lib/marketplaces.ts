@@ -23,6 +23,41 @@ function presentationKeyword(presentation: PresentationStyle): string {
   return 'unisex';
 }
 
+const QUERY_TYPO_MAP: Record<string, string> = {
+  bloack: 'black',
+  blak: 'black',
+  whtie: 'white',
+  whiet: 'white',
+  overszied: 'oversized',
+  ovrsized: 'oversized',
+  snekaers: 'sneakers',
+  snikers: 'sneakers',
+  trouserz: 'trousers',
+  tousers: 'trousers',
+  chinos: 'chinos',
+  cagro: 'cargo',
+  jcket: 'jacket',
+  jackte: 'jacket',
+  lini: 'linen',
+  coton: 'cotton',
+  navvy: 'navy',
+};
+
+/**
+ * Normalizes common retail search typos before building pre-filtered store URLs.
+ */
+export function normalizeSearchQuery(raw: string): string {
+  return raw
+    .trim()
+    .replace(/\s+/g, ' ')
+    .split(' ')
+    .map((token) => {
+      const lower = token.toLowerCase();
+      return QUERY_TYPO_MAP[lower] ?? token;
+    })
+    .join(' ');
+}
+
 /**
  * Generates safe, budget-scoped external search URLs across major Indian & global marketplaces.
  * Never fabricates individual product IDs, live prices, or stock availability.
@@ -33,7 +68,7 @@ export function buildMultiStoreSearchLinks(params: {
   presentation: PresentationStyle;
   currency: CurrencyCode;
 }): StoreDeepLink[] {
-  const cleanBase = params.query.trim().replace(/\s+/g, ' ');
+  const cleanBase = normalizeSearchQuery(params.query);
   const genderTerm = presentationKeyword(params.presentation);
   const fullQuery = cleanBase.toLowerCase().includes(genderTerm)
     ? cleanBase

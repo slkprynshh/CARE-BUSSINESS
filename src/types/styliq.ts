@@ -1,5 +1,6 @@
 export type AppView =
   | 'landing'
+  | 'today'
   | 'discover'
   | 'color_match'
   | 'style'
@@ -9,7 +10,12 @@ export type AppView =
   | 'saved'
   | 'settings'
   | 'privacy_policy'
-  | 'plan';
+  | 'plan'
+  | 'login'
+  | 'register'
+  | 'verify_email'
+  | 'forgot_password'
+  | 'reset_password';
 
 export type CurrencyCode = 'INR' | 'USD' | 'GBP' | 'AED';
 export type UnitSystem = 'metric' | 'imperial';
@@ -205,6 +211,7 @@ export interface WardrobeItem {
   climateTags: ClimateZone[];
   estimatedValueInr?: number;
   wearCount: number;
+  lastWornAt?: string;
   notes?: string;
   isSample?: boolean;
   createdAt: string;
@@ -454,4 +461,32 @@ export interface WaitlistEntry {
   role: string;
   city: string;
   joinedAt: string;
+}
+
+export type TimeOfDayContext = 'daytime' | 'evening';
+export type WeatherContext = 'warm_humid' | 'cool_indoor';
+
+export interface DailyBriefContext {
+  timeOfDay: TimeOfDayContext;
+  weather: WeatherContext;
+}
+
+export interface WornHistoryEntry {
+  templateId: string;
+  wornAt: string;
+  itemIds: string[];
+}
+
+export interface LinkMismatchReport {
+  id: string;
+  storeName: string;
+  itemName: string;
+  targetBand: string;
+  reportedAt: string;
+}
+
+export interface StarterCapsulePreset {
+  id: string;
+  label: string;
+  item: Omit<WardrobeItem, 'id' | 'createdAt'>;
 }

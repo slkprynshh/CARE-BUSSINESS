@@ -222,7 +222,8 @@ function rankCatalogCandidates(
   slot: GarmentSlot,
   template: OutfitTemplate,
   request: StylingRequest,
-  profile: StyleProfile
+  profile: StyleProfile,
+  excludeCatalogIds?: Set<string>
 ): CatalogItem[] {
   const avoid = new Set(profile.avoidColors.map((c) => c.toLowerCase()));
   const prefColors = new Set(profile.preferredColors.map((c) => c.toLowerCase()));
@@ -230,12 +231,23 @@ function rankCatalogCandidates(
     profile.skinUndertone && profile.skinUndertone !== 'prefer_not_to_say'
       ? UNDERTONE_PALETTES[profile.skinUndertone]
       : undefined;
+  const isEthnicOccasion =
+    request.occasion === 'festive_sangeet' ||
+    request.occasion === 'wedding_guest' ||
+    template.styleArchetype === 'indo_western' ||
+    template.styleArchetype === 'ethnic_contemporary';
 
   let candidates = CATALOG_ITEMS.filter((item) => {
     if (item.slot !== slot) return false;
     if (!matchesPresentation(item.presentationTags, profile.presentation)) return false;
     if (!passesComfortBoundaries(item, profile)) return false;
     if (avoid.has(item.colorFamily.toLowerCase())) return false;
+    // Prevent festive/ethnic accessories (e.g., organza stole) from leaking into non-ethnic casual/work/party looks
+    const looksEthnic =
+      /stole|dupatta|kurta|juttis|mojari/i.test(item.name) ||
+      (item.styleTags.length > 0 &&
+        item.styleTags.every((t) => t === 'indo_western' || t === 'ethnic_contemporary'));
+    if (looksEthnic && !isEthnicOccasion) return false;
     return true;
   });
 
@@ -259,6 +271,7 @@ function rankCatalogCandidates(
       if (prefColors.has(item.colorFamily.toLowerCase())) s += 8;
       if (undertoneSet?.has(item.colorFamily)) s += 6;
       if (profile.preferredFits.includes(item.fit)) s += 10;
+      if (excludeCatalogIds?.has(item.id)) s -= 65;
       s -= Math.abs(item.formality - template.targetFormality) * 6;
       // Slight boost for lower cost when budget is tight
       if (request.hardBudgetInr <= 2500) {
@@ -318,7 +331,8 @@ function assembleTemplateUnderBudget(
   request: StylingRequest,
   profile: StyleProfile,
   wardrobe: WardrobeItem[],
-  anchorItem?: WardrobeItem
+  anchorItem?: WardrobeItem,
+  excludeCatalogIds?: Set<string>
 ): ResolvedOutfitSlot[] | null {
   const budgetCap = Math.max(0, request.hardBudgetInr);
 
@@ -326,7 +340,7 @@ function assembleTemplateUnderBudget(
   const requiredPools = template.requiredSlots.map((slot) => ({
     slot,
     owned: matchWardrobeItem(slot, template, request, profile, wardrobe),
-    catalog: rankCatalogCandidates(slot, template, request, profile),
+    catalog: rankCatalogCandidates(slot, template, request, profile, excludeCatalogIds),
   }));
 
   // First pass: pick best item per required slot (anchor item locked first, then owned if wardrobeFirst)
@@ -430,7 +444,7 @@ function assembleTemplateUnderBudget(
       continue;
     }
     const ownedPool = matchWardrobeItem(optSlot, template, request, profile, wardrobe);
-    const catalogPool = rankCatalogCandidates(optSlot, template, request, profile);
+    const catalogPool = rankCatalogCandidates(optSlot, template, request, profile, excludeCatalogIds);
 
     if (ownedPool.length > 0) {
       chosen.push({
@@ -669,8 +683,53 @@ export function generateThreeOutfits(
     return a.template.slug.localeCompare(b.template.slug);
   });
 
-  // Diversity pick: prefer distinct titles/slugs (already unique templates), top 3
-  const topThree = scored.slice(0, 3);
+  // Diversity pick: prefer distinct core combos (top+bottom+layer) & distinct gap items across the 3 looks
+  const getCoreSig = (slots: ResolvedOutfitSlot[]) =>
+    slots
+      .filter((s) => s.slot === 'top' || s.slot === 'bottom' || s.slot === 'layer')
+      .map((s) => `${s.slot}:${s.itemId}`)
+      .sort()
+      .join('|');
+
+  const topThree: typeof scored = [];
+  const usedCoreSigs = new Set<string>();
+  const usedGapIds = new Set<string>();
+
+  for (const candidate of scored) {
+    if (topThree.length >= 3) break;
+    const sig = getCoreSig(candidate.slots);
+    if (usedCoreSigs.has(sig)) continue;
+
+    // Re-assemble with excludeCatalogIds if its gap items duplicate an earlier look
+    let finalSlots = candidate.slots;
+    const hasDupGap = finalSlots.some((s) => !s.isOwned && usedGapIds.has(s.itemId));
+    if (hasDupGap && usedGapIds.size > 0) {
+      const diversified = assembleTemplateUnderBudget(
+        candidate.template,
+        request,
+        profile,
+        wardrobe,
+        undefined,
+        usedGapIds
+      );
+      if (diversified) {
+        finalSlots = diversified;
+      }
+    }
+
+    usedCoreSigs.add(getCoreSig(finalSlots));
+    finalSlots.filter((s) => !s.isOwned).forEach((s) => usedGapIds.add(s.itemId));
+    topThree.push({ ...candidate, slots: finalSlots });
+  }
+
+  // Fallback fill if fewer than 3 distinct core signatures exist
+  if (topThree.length < 3) {
+    for (const candidate of scored) {
+      if (topThree.length >= 3) break;
+      if (topThree.some((t) => t.template.id === candidate.template.id)) continue;
+      topThree.push(candidate);
+    }
+  }
   const nowIso = new Date().toISOString();
 
   const recommendations: OutfitRecommendation[] = topThree.map((entry, idx) => {

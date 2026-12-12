@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ChevronDown, Download, Trash2 } from 'lucide-react';
 import { EDITORIAL_IMAGES } from '../data/catalog';
+import { getBetaFunnelSummary } from '../lib/analytics';
+import { loadMismatchReports, saveMismatchReports } from '../lib/retention';
 import { formatHeight } from '../lib/storage';
 import {
   ConsentRecord,
@@ -37,6 +39,8 @@ export const SettingsPrivacyView: React.FC<SettingsPrivacyViewProps> = ({
   onDeleteAllData,
 }) => {
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [mismatchReports, setMismatchReports] = useState(() => loadMismatchReports());
+  const funnel = getBetaFunnelSummary();
   const [showLog, setShowLog] = useState(false);
 
   return (
@@ -184,6 +188,76 @@ export const SettingsPrivacyView: React.FC<SettingsPrivacyViewProps> = ({
               </div>
             )}
           </div>
+        </section>
+
+        {/* Beta Funnel & Link-Trust Summary (Local Preview Telemetry — Zero PII) */}
+        <section className="py-8 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 className="font-sans text-base font-semibold text-[#141413]">
+                04. Beta Funnel &amp; Link-Trust Summary
+              </h2>
+              <p className="text-xs text-[#52524E] mt-1">
+                Local preview counts only — no emails, photos, or sensitive traits are logged.
+              </p>
+            </div>
+            {mismatchReports.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  saveMismatchReports([]);
+                  setMismatchReports([]);
+                }}
+                className="text-xs font-medium text-[#2563EB] hover:underline cursor-pointer self-start sm:self-auto"
+              >
+                Clear flagged reports ({mismatchReports.length})
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {[
+              { label: 'Onboarding Done', value: funnel.onboardingCompleted },
+              { label: 'Worn Today', value: funnel.wornTodayCount },
+              {
+                label: 'Useful Rate',
+                value: funnel.checkinTotal > 0 ? `${funnel.usefulRatePct}%` : '—',
+              },
+              { label: 'Gap-Fill Clicks', value: funnel.gapFillClicks },
+              { label: 'Starter Presets', value: funnel.starterPresetsAdded },
+              { label: 'WTP Signals', value: funnel.wtpSelections },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="p-3.5 rounded-xl bg-[#F4F6FA] border border-[#E2E8F0]"
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#525866]">
+                  {stat.label}
+                </p>
+                <p className="font-mono text-lg font-bold text-[#09090B] mt-1 tabular-nums">
+                  {stat.value}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {mismatchReports.length > 0 && (
+            <div className="p-4 rounded-xl bg-white border border-[#E2E8F0] space-y-2">
+              <p className="text-xs font-semibold text-[#09090B]">
+                Recent Price / Stock Mismatch Flags
+              </p>
+              <ul className="space-y-1.5 text-xs text-[#525866]">
+                {mismatchReports.slice(0, 5).map((r) => (
+                  <li key={r.id} className="flex flex-wrap items-center justify-between gap-2">
+                    <span>
+                      <strong className="text-[#09090B]">{r.storeName}</strong> · {r.itemName}
+                    </span>
+                    <span className="font-mono text-[11px]">{r.targetBand}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
 
         {/* Optional Activity Log (Collapsed by default) */}

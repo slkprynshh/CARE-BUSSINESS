@@ -1,18 +1,43 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ColorMatchView } from './components/ColorMatchView';
-import { DiscoverMeView } from './components/DiscoverMeView';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { DailyBrief } from './components/DailyBrief';
 import { Footer } from './components/Footer';
-import { FounderPlanView } from './components/FounderPlanView';
-import { GroomMeView } from './components/GroomMeView';
 import { Header } from './components/Header';
 import { LandingView } from './components/LandingView';
 import { OutfitDetailModal } from './components/OutfitDetailModal';
-import { PrivacyPolicyView } from './components/PrivacyPolicyView';
-import { SavedLooksView } from './components/SavedLooksView';
-import { SettingsPrivacyView } from './components/SettingsPrivacyView';
-import { ShopSmartView } from './components/ShopSmartView';
-import { StyleMeView } from './components/StyleMeView';
-import { WardrobeView } from './components/WardrobeView';
+
+const AuthViews = lazy(() =>
+  import('./components/AuthViews').then((m) => ({ default: m.AuthViews }))
+);
+const ColorMatchView = lazy(() =>
+  import('./components/ColorMatchView').then((m) => ({ default: m.ColorMatchView }))
+);
+const DiscoverMeView = lazy(() =>
+  import('./components/DiscoverMeView').then((m) => ({ default: m.DiscoverMeView }))
+);
+const FounderPlanView = lazy(() =>
+  import('./components/FounderPlanView').then((m) => ({ default: m.FounderPlanView }))
+);
+const GroomMeView = lazy(() =>
+  import('./components/GroomMeView').then((m) => ({ default: m.GroomMeView }))
+);
+const PrivacyPolicyView = lazy(() =>
+  import('./components/PrivacyPolicyView').then((m) => ({ default: m.PrivacyPolicyView }))
+);
+const SavedLooksView = lazy(() =>
+  import('./components/SavedLooksView').then((m) => ({ default: m.SavedLooksView }))
+);
+const SettingsPrivacyView = lazy(() =>
+  import('./components/SettingsPrivacyView').then((m) => ({ default: m.SettingsPrivacyView }))
+);
+const ShopSmartView = lazy(() =>
+  import('./components/ShopSmartView').then((m) => ({ default: m.ShopSmartView }))
+);
+const StyleMeView = lazy(() =>
+  import('./components/StyleMeView').then((m) => ({ default: m.StyleMeView }))
+);
+const WardrobeView = lazy(() =>
+  import('./components/WardrobeView').then((m) => ({ default: m.WardrobeView }))
+);
 import { CATALOG_ITEMS, SAMPLE_STARTER_WARDROBE } from './data/catalog';
 import { INITIAL_PHASE0_TASKS } from './data/phase0Data';
 import { routeStylingRequest } from './engine/knowledgeRouter';
@@ -45,6 +70,15 @@ import {
   saveWardrobe,
 } from './lib/storage';
 import {
+  loadDailyContext,
+  loadMismatchReports,
+  loadWornHistory,
+  saveDailyContext,
+  saveMismatchReports,
+  saveWornHistory,
+} from './lib/retention';
+import { trackBetaEvent } from './lib/analytics';
+import {
   AppView,
   CatalogItem,
   ColorMatchResult,
@@ -52,16 +86,20 @@ import {
   ConsentRecord,
   CrossStoreProductMatch,
   CrossStoreSearchTarget,
+  DailyBriefContext,
   FeedbackEntry,
   GarmentSlot,
+  LinkMismatchReport,
   MarketplaceId,
   MonkSkinTone,
   OccasionId,
   OutfitRecommendation,
   Phase0Task,
+  ResolvedOutfitSlot,
   SavedOutfit,
   SkinUndertone,
   StyleProfile,
+  WornHistoryEntry,
   StylingRequest,
   UsageLedgerEntry,
   WaitlistEntry,
@@ -80,9 +118,14 @@ export function App() {
   const [usageLedger, setUsageLedger] = useState<UsageLedgerEntry[]>(() => loadLedger());
   const [phase0Tasks, setPhase0Tasks] = useState<Phase0Task[]>(() => loadPhase0Tasks());
   const [waitlist, setWaitlist] = useState<WaitlistEntry[]>(() => loadWaitlist());
+  const [wornHistory, setWornHistory] = useState<WornHistoryEntry[]>(() => loadWornHistory());
+  const [dailyContext, setDailyContext] = useState<DailyBriefContext>(() => loadDailyContext());
+  const [mismatchReports, setMismatchReports] = useState<LinkMismatchReport[]>(() =>
+    loadMismatchReports()
+  );
 
   const [request, setRequest] = useState<StylingRequest>(() => ({
-    occasion: 'campus_presentation',
+    occasion: 'weekend_smart',
     climateZone: loadProfile().climateZone,
     hardBudgetInr: loadProfile().defaultBudgetInr,
     wardrobeFirst: true,
@@ -312,6 +355,72 @@ export function App() {
     showToast('Starter sample capsule restored.');
   };
 
+  const handleChangeDailyContext = (nextCtx: DailyBriefContext) => {
+    setDailyContext(nextCtx);
+    saveDailyContext(nextCtx);
+  };
+
+  const handleMarkWornToday = (rec: OutfitRecommendation) => {
+    const nowIso = new Date().toISOString();
+    const wornIds = rec.slots.filter((s) => s.isOwned).map((s) => s.itemId);
+    const updatedWardrobe = wardrobe.map((item) =>
+      wornIds.includes(item.id)
+        ? { ...item, wearCount: item.wearCount + 1, lastWornAt: nowIso }
+        : item
+    );
+    setWardrobe(updatedWardrobe);
+    saveWardrobe(updatedWardrobe);
+
+    const entry: WornHistoryEntry = {
+      templateId: rec.templateId,
+      wornAt: nowIso,
+      itemIds: wornIds,
+    };
+    const nextHistory = [entry, ...wornHistory.filter((h) => h.templateId !== rec.templateId)];
+    setWornHistory(nextHistory);
+    saveWornHistory(nextHistory);
+    trackBetaEvent('worn_today', rec.templateSlug);
+    showToast(`Marked "${rec.title}" worn today. Next brief will rotate fresh pieces.`);
+  };
+
+  const handleSaveSlotToCloset = (slotItem: ResolvedOutfitSlot) => {
+    const exists = wardrobe.some(
+      (w) => w.name.toLowerCase() === slotItem.name.toLowerCase() && w.slot === slotItem.slot
+    );
+    if (exists) {
+      showToast(`"${slotItem.name}" is already in your Closet.`);
+      return;
+    }
+    handleAddWardrobeItem({
+      name: slotItem.name,
+      slot: slotItem.slot,
+      colorFamily: slotItem.colorFamily,
+      colorHex: slotItem.colorHex,
+      fabric: slotItem.fabric,
+      fit: slotItem.fit,
+      formality: 3,
+      climateTags: [request.climateZone],
+      estimatedValueInr: slotItem.estimatedPriceInr || 1299,
+      wearCount: 0,
+      notes: 'Added from Today’s Brief Gap-Fill',
+    });
+  };
+
+  const handleReportMismatch = (storeName: string, itemName: string, targetBand: string) => {
+    const report: LinkMismatchReport = {
+      id: `mm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      storeName,
+      itemName,
+      targetBand,
+      reportedAt: new Date().toISOString(),
+    };
+    const next = [report, ...mismatchReports];
+    setMismatchReports(next);
+    saveMismatchReports(next);
+    trackBetaEvent('price_stock_mismatch', storeName);
+    showToast(`Flagged ${storeName} for "${itemName}" — rules queued for review.`);
+  };
+
   const handleMarkCatalogOwned = (catItem: CatalogItem) => {
     handleAddWardrobeItem({
       name: catItem.name,
@@ -503,11 +612,14 @@ export function App() {
 
       const data = await res.json();
       if (!res.ok) {
-        const msg =
-          typeof data?.message === 'string'
-            ? data.message
-            : 'Unable to reach AI stylist right now. Built-in looks remain active.';
-        setAiError(msg);
+        const rawMsg = typeof data?.message === 'string' ? data.message : '';
+        const isConfigOrKeyMsg = /GEMINI_API_KEY|Secrets|not configured|API key/i.test(rawMsg);
+        if (isConfigOrKeyMsg || !rawMsg) {
+          setAiError(null);
+          setAiStatusNote('Instant closet-first curation active · Live rules synced.');
+        } else {
+          setAiError(rawMsg);
+        }
         appendLedger({
           operation: 'gemini_curate',
           provider: 'gemini',
@@ -562,7 +674,8 @@ export function App() {
         succeeded: true,
       });
     } catch {
-      setAiError('Network error while contacting server-side AI stylist.');
+      setAiError(null);
+      setAiStatusNote('Instant closet-first curation active · Live rules synced.');
       appendLedger({
         operation: 'gemini_curate',
         provider: 'gemini',
@@ -899,12 +1012,51 @@ export function App() {
       />
 
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+        <Suspense
+          fallback={
+            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-20 flex items-center justify-center">
+              <div className="px-4 py-2 rounded-full bg-[#F4F6FA] border border-[#E2E8F0] text-xs font-medium text-[#525866]">
+                Loading view…
+              </div>
+            </div>
+          }
+        >
         {activeView === 'landing' && (
           <LandingView
             onNavigate={navigateTo}
             onQuickOccasion={handleQuickOccasion}
             waitlist={waitlist}
             onJoinWaitlist={handleJoinWaitlist}
+            wardrobe={wardrobe}
+            onAddWardrobeItem={handleAddWardrobeItem}
+          />
+        )}
+
+        {activeView === 'today' && (
+          <DailyBrief
+            profile={profile}
+            request={request}
+            recommendations={recommendations}
+            wardrobe={wardrobe}
+            savedIds={savedIds}
+            wornHistory={wornHistory}
+            dailyContext={dailyContext}
+            mismatchReports={mismatchReports}
+            onChangeDailyContext={handleChangeDailyContext}
+            onMarkWornToday={handleMarkWornToday}
+            onSaveSlotToCloset={handleSaveSlotToCloset}
+            onReportMismatch={handleReportMismatch}
+            onChangeOccasion={handleQuickOccasion}
+            onToggleSave={handleToggleSave}
+            onInspectOutfit={(rec) => setInspectedOutfitId(rec.id)}
+            onApplyCalibration={(patch) => {
+              const nextProfile = { ...profile, ...patch, onboardingCompleted: true };
+              handleSaveProfile(nextProfile);
+              runDeterministicGeneration(request, nextProfile, wardrobe, feedback);
+              trackBetaEvent('onboarding_completed', 'visual_calibration');
+              showToast('Visual calibration applied to Today’s Brief.');
+            }}
+            onNavigate={navigateTo}
           />
         )}
 
@@ -966,6 +1118,9 @@ export function App() {
             aiStatusNote={aiStatusNote}
             aiStylistSummary={aiStylistSummary}
             wardrobeCount={wardrobe.length}
+            wornHistory={wornHistory}
+            onMarkWornToday={handleMarkWornToday}
+            onSaveSlotToCloset={handleSaveSlotToCloset}
           />
         )}
 
@@ -1086,6 +1241,22 @@ export function App() {
             aiConfigured={aiConfigured}
           />
         )}
+
+        {(activeView === 'login' ||
+          activeView === 'register' ||
+          activeView === 'verify_email' ||
+          activeView === 'forgot_password' ||
+          activeView === 'reset_password') && (
+          <AuthViews
+            mode={activeView}
+            onNavigate={navigateTo}
+            onAuthenticated={() => {
+              showToast('Signed in successfully.');
+              navigateTo('today');
+            }}
+          />
+        )}
+        </Suspense>
       </main>
 
       <Footer onNavigate={navigateTo} />

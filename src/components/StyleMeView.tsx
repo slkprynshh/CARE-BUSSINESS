@@ -1,14 +1,20 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Bookmark,
+  Check,
+  ChevronDown,
+  ChevronUp,
   Palette,
+  Plus,
   RefreshCw,
   ShoppingBag,
+  SlidersHorizontal,
   Sparkles,
   ThumbsDown,
   ThumbsUp,
 } from 'lucide-react';
 import { CLIMATE_OPTIONS, OCCASION_OPTIONS, STYLE_ARCHETYPE_OPTIONS } from '../data/catalog';
+import { getRotationBadgeText, sortRecommendationsByRotation } from '../lib/retention';
 import { formatMoney } from '../lib/storage';
 import {
   ClimateZone,
@@ -22,7 +28,9 @@ import {
   StyleArchetype,
   StyleProfile,
   StylingRequest,
+  WornHistoryEntry,
 } from '../types/styliq';
+import { ColorSwatch } from './ColorSwatch';
 import { EditorialImage } from './EditorialImage';
 
 interface StyleMeViewProps {
@@ -50,6 +58,9 @@ interface StyleMeViewProps {
   aiStatusNote: string | null;
   aiStylistSummary: string | null;
   wardrobeCount: number;
+  wornHistory: WornHistoryEntry[];
+  onMarkWornToday: (rec: OutfitRecommendation) => void;
+  onSaveSlotToCloset: (slot: ResolvedOutfitSlot) => void;
 }
 
 const ADJUST_REASONS: Array<{ code: FeedbackReason; label: string }> = [
@@ -108,9 +119,21 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
   aiStatusNote,
   aiStylistSummary,
   wardrobeCount,
+  wornHistory,
+  onMarkWornToday,
+  onSaveSlotToCloset,
 }) => {
   const [adjustOpenFor, setAdjustOpenFor] = useState<string | null>(null);
   const [showConsentPrompt, setShowConsentPrompt] = useState(false);
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
+
+  const rotatedRecommendations = useMemo(
+    () => sortRecommendationsByRotation(recommendations, wornHistory),
+    [recommendations, wornHistory]
+  );
+
+  const sanitizedAiError =
+    aiError && !/GEMINI_API_KEY|Secrets|not configured|API key/i.test(aiError) ? aiError : null;
 
   const selectedOccasion = OCCASION_OPTIONS.find((o) => o.id === request.occasion);
   const selectedClimate = CLIMATE_OPTIONS.find((c) => c.id === request.climateZone);
@@ -186,7 +209,7 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
             >
               {OCCASION_OPTIONS.map((o) => (
                 <option key={o.id} value={o.id}>
-                  {o.label}
+                  {o.id === 'weekend_smart' ? 'Everyday Casual (Default)' : o.label}
                 </option>
               ))}
             </select>
@@ -247,128 +270,155 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
           </div>
         </div>
 
-        <div className="mt-5 pt-4 border-t border-[#EFEFEB] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <label className="inline-flex items-center gap-2.5 text-xs font-medium text-[#141413] cursor-pointer">
-              <input
-                type="checkbox"
-                checked={request.wardrobeFirst}
-                onChange={(e) =>
-                  onChangeRequest({ ...request, wardrobeFirst: e.target.checked })
-                }
-                className="w-4 h-4 accent-[#1B3A4B]"
-              />
-              <span>Use my wardrobe first</span>
-            </label>
+        <div className="mt-4 pt-3 border-t border-[#EFEFEB] flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => setShowMoreFilters((v) => !v)}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B3A4B] hover:text-[#141413] cursor-pointer"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span>More filters &amp; vibe</span>
+            {showMoreFilters ? (
+              <ChevronUp className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5" />
+            )}
+          </button>
 
-            <div className="flex items-center gap-2 text-xs">
-              <span className="text-[#52524E]">Feel:</span>
-              <div className="inline-flex bg-[#EFEFEB] p-0.5 rounded-sm">
-                {(
-                  [
-                    { id: 'maximum_breathability', label: 'Airy' },
-                    { id: 'balanced', label: 'Balanced' },
-                    { id: 'sharp_structure', label: 'Structured' },
-                  ] as Array<{ id: ComfortPriority; label: string }>
-                ).map((mode) => (
-                  <button
-                    key={mode.id}
-                    type="button"
-                    onClick={() => onChangeRequest({ ...request, comfortPriority: mode.id })}
-                    className={`px-2.5 py-1 text-xs rounded-xs transition-colors whitespace-nowrap cursor-pointer ${
-                      request.comfortPriority === mode.id
-                        ? 'bg-[#FFFFFF] text-[#141413] font-semibold'
-                        : 'text-[#52524E] hover:text-[#141413]'
-                    }`}
-                  >
-                    {mode.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="w-full lg:w-80">
-            <label htmlFor="req-note" className="sr-only">
-              Optional occasion note
-            </label>
-            <input
-              id="req-note"
-              type="text"
-              maxLength={140}
-              value={request.contextNote}
-              onChange={(e) => onChangeRequest({ ...request, contextNote: e.target.value })}
-              placeholder="Tell AI the vibe (e.g. rooftop party, earth tones)"
-              className="w-full h-9 px-3 text-xs bg-[#F7F7F5] border border-[#E2E2DC] rounded-sm text-[#141413] placeholder:text-[#6E6E68]"
-            />
+          <div className="flex items-center gap-3 text-[11px] text-[#52524E]">
+            <span>{request.wardrobeFirst ? 'Closet-first active' : 'Open catalog'}</span>
+            {request.vibeFocus && (
+              <span className="px-2 py-0.5 rounded-full bg-[#F4F6FA] border border-[#E2E8F0] font-semibold text-[#2563EB]">
+                {VIBE_MIXER_OPTIONS.find((v) => v.id === request.vibeFocus)?.label}
+              </span>
+            )}
           </div>
         </div>
 
-        {/* Fluid Vibe Blend + Color Match Shortcut */}
-        <div className="mt-4 pt-4 border-t border-[#EFEFEB] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-[#52524E] mr-1">Vibe blend:</span>
-            <div className="inline-flex flex-wrap bg-[#EFEFEB] p-0.5 rounded-sm gap-0.5">
-              {VIBE_MIXER_OPTIONS.map((v) => {
-                const active = (request.vibeFocus ?? 'all') === v.id;
+        {showMoreFilters && (
+          <div className="mt-4 pt-4 border-t border-[#EFEFEB] space-y-4">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <label className="inline-flex items-center gap-2.5 text-xs font-medium text-[#141413] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={request.wardrobeFirst}
+                    onChange={(e) =>
+                      onChangeRequest({ ...request, wardrobeFirst: e.target.checked })
+                    }
+                    className="w-4 h-4 accent-[#1B3A4B]"
+                  />
+                  <span>Use my wardrobe first</span>
+                </label>
+
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="text-[#52524E]">Feel:</span>
+                  <div className="inline-flex bg-[#EFEFEB] p-0.5 rounded-sm">
+                    {(
+                      [
+                        { id: 'maximum_breathability', label: 'Airy' },
+                        { id: 'balanced', label: 'Balanced' },
+                        { id: 'sharp_structure', label: 'Structured' },
+                      ] as Array<{ id: ComfortPriority; label: string }>
+                    ).map((mode) => (
+                      <button
+                        key={mode.id}
+                        type="button"
+                        onClick={() => onChangeRequest({ ...request, comfortPriority: mode.id })}
+                        className={`px-2.5 py-1 text-xs rounded-xs transition-colors whitespace-nowrap cursor-pointer ${
+                          request.comfortPriority === mode.id
+                            ? 'bg-[#FFFFFF] text-[#141413] font-semibold'
+                            : 'text-[#52524E] hover:text-[#141413]'
+                        }`}
+                      >
+                        {mode.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="w-full lg:w-80">
+                <label htmlFor="req-note" className="sr-only">
+                  Optional occasion note
+                </label>
+                <input
+                  id="req-note"
+                  type="text"
+                  maxLength={140}
+                  value={request.contextNote}
+                  onChange={(e) => onChangeRequest({ ...request, contextNote: e.target.value })}
+                  placeholder="Optional vibe note (e.g. earth tones, rooftop)"
+                  className="w-full h-9 px-3 text-xs bg-[#F7F7F5] border border-[#E2E2DC] rounded-sm text-[#141413] placeholder:text-[#6E6E68]"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs text-[#52524E] mr-1">Vibe blend:</span>
+                <div className="inline-flex flex-wrap bg-[#EFEFEB] p-0.5 rounded-sm gap-0.5">
+                  {VIBE_MIXER_OPTIONS.map((v) => {
+                    const active = (request.vibeFocus ?? 'all') === v.id;
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        onClick={() =>
+                          onChangeRequest({
+                            ...request,
+                            vibeFocus: v.id === 'all' ? undefined : v.id,
+                          })
+                        }
+                        className={`px-2.5 py-1 text-xs rounded-xs transition-colors whitespace-nowrap cursor-pointer ${
+                          active
+                            ? 'bg-[#FFFFFF] text-[#141413] font-semibold'
+                            : 'text-[#52524E] hover:text-[#141413]'
+                        }`}
+                      >
+                        {v.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={onOpenColorMatch}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1B3A4B] hover:underline underline-offset-4 cursor-pointer self-start lg:self-auto"
+              >
+                <Palette className="w-3.5 h-3.5" />
+                <span>Match colors from photo / skin tone</span>
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {QUICK_INTENT_CHIPS.map((chip) => {
+                const active = request.contextNote.toLowerCase().includes(chip.toLowerCase());
                 return (
                   <button
-                    key={v.id}
+                    key={chip}
                     type="button"
                     onClick={() =>
                       onChangeRequest({
                         ...request,
-                        vibeFocus: v.id === 'all' ? undefined : v.id,
+                        contextNote: active ? '' : chip,
                       })
                     }
-                    className={`px-2.5 py-1 text-xs rounded-xs transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`px-2.5 py-1 text-[11px] rounded-xs border transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#FFFFFF] text-[#141413] font-semibold'
-                        : 'text-[#52524E] hover:text-[#141413]'
+                        ? 'bg-[#1B3A4B] text-white border-[#1B3A4B]'
+                        : 'bg-[#F7F7F5] text-[#52524E] border-[#E2E2DC] hover:border-[#141413] hover:text-[#141413]'
                     }`}
                   >
-                    {v.label}
+                    {chip}
                   </button>
                 );
               })}
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={onOpenColorMatch}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1B3A4B] hover:underline underline-offset-4 cursor-pointer self-start lg:self-auto"
-          >
-            <Palette className="w-3.5 h-3.5" />
-            <span>Match colors from photo / skin tone</span>
-          </button>
-        </div>
-
-        {/* Quick Intent Cues */}
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          {QUICK_INTENT_CHIPS.map((chip) => {
-            const active = request.contextNote.toLowerCase().includes(chip.toLowerCase());
-            return (
-              <button
-                key={chip}
-                type="button"
-                onClick={() =>
-                  onChangeRequest({
-                    ...request,
-                    contextNote: active ? '' : chip,
-                  })
-                }
-                className={`px-2.5 py-1 text-[11px] rounded-xs border transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-[#1B3A4B] text-white border-[#1B3A4B]'
-                    : 'bg-[#F7F7F5] text-[#52524E] border-[#E2E2DC] hover:border-[#141413] hover:text-[#141413]'
-                }`}
-              >
-                {chip}
-              </button>
-            );
-          })}
-        </div>
+        )}
       </section>
 
       {/* Subtle Context Strip + Primary AI Outfit Curator Trigger */}
@@ -434,13 +484,13 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
         </div>
       )}
 
-      {/* Honest AI Status / Stylist Summary / Error feedback */}
-      {aiError && (
-        <div role="alert" className="mt-4 p-3.5 bg-[#FFFFFF] border border-[#8B2635]/40 rounded-sm text-xs text-[#8B2635]">
-          {aiError}
+      {/* Honest AI Status / Stylist Summary (Never expose raw backend/secret setup errors) */}
+      {sanitizedAiError && (
+        <div role="alert" className="mt-4 p-3.5 bg-[#FFFFFF] border border-[#E2E8F0] rounded-sm text-xs text-[#525866]">
+          {sanitizedAiError}
         </div>
       )}
-      {aiStylistSummary && !aiError && (
+      {aiStylistSummary && !sanitizedAiError && (
         <div className="mt-4 p-4 bg-[#FFFFFF] border border-[#1B3A4B]/30 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <p className="text-xs text-[#141413] leading-relaxed">
             <span className="font-semibold text-[#1B3A4B]">AI Stylist Note:</span> {aiStylistSummary}
@@ -450,9 +500,9 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
           )}
         </div>
       )}
-      {!aiStylistSummary && aiStatusNote && !aiError && (
-        <div className="mt-4 p-3.5 bg-[#FFFFFF] border border-[#1E5631]/40 rounded-sm text-xs text-[#1E5631]">
-          {aiStatusNote}
+      {!aiStylistSummary && (aiStatusNote || (aiError && !sanitizedAiError)) && (
+        <div className="mt-4 p-3.5 bg-[#F4F6FA] border border-[#E2E8F0] rounded-sm text-xs text-[#525866]">
+          {aiStatusNote || 'Instant closet-first curation active · Live rules synced.'}
         </div>
       )}
 
@@ -526,12 +576,14 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
       ) : (
         /* 3 Airy, Scannable, Optimistic Outfit Cards */
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
-          {recommendations.map((rec) => {
+          {rotatedRecommendations.map((rec, idx) => {
             const isSaved = savedIds.has(rec.id);
             const fb = latestFeedbackFor(rec.id);
             const adjustOpen = adjustOpenFor === rec.id;
             const readyFromCloset = rec.incrementalCostInr === 0;
             const swappableCount = rec.slots.filter((s) => s.alternatives.length > 0).length;
+            const rotationBadge = getRotationBadgeText(rec.templateId, wornHistory);
+            const firstMissing = rec.slots.find((s) => !s.isOwned);
 
             return (
               <article
@@ -561,7 +613,7 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-xs text-[#6E6E68]">
-                        Look 0{rec.rank} · {formatArchetypeLabel(rec.styleArchetype)}
+                        Look 0{idx + 1} · {formatArchetypeLabel(rec.styleArchetype)}
                       </p>
                       {rec.explanation.source === 'ai_curated' && (
                         <span className="text-[11px] font-medium text-[#1B3A4B]">
@@ -609,11 +661,7 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
                       aria-label={`Color palette: ${rec.colorStory}`}
                     >
                       {rec.paletteHexes.map((hex, idx) => (
-                        <span
-                          key={`${hex}-${idx}`}
-                          className="w-4 h-4 border border-[#C9C9C0] rounded-xs"
-                          style={{ backgroundColor: hex }}
-                        />
+                        <ColorSwatch key={`${hex}-${idx}`} hex={hex} label={hex} size="sm" />
                       ))}
                     </div>
                   </div>
@@ -627,11 +675,7 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
                           className="flex items-center justify-between gap-3"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <span
-                              className="w-2.5 h-2.5 shrink-0 border border-[#C9C9C0] rounded-xs"
-                              style={{ backgroundColor: slot.colorHex }}
-                              aria-hidden="true"
-                            />
+                            <ColorSwatch hex={slot.colorHex} label={slot.colorFamily} size="xs" />
                             <span className="text-[#141413] font-medium truncate">
                               {slot.name}
                             </span>
@@ -659,21 +703,51 @@ export const StyleMeView: React.FC<StyleMeViewProps> = ({
                           Swap pieces & tips
                         </button>
                       )}
-                      {rec.buyCount > 0 && (
-                        <button
-                          type="button"
-                          onClick={() => openStoreFinderForFirstMissing(rec)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#8A5A00] hover:underline underline-offset-4 cursor-pointer"
-                        >
-                          <ShoppingBag className="w-3 h-3" />
-                          <span>Find across stores</span>
-                        </button>
+                      {rec.buyCount > 0 && firstMissing && (
+                        <div className="flex flex-wrap items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => openStoreFinderForFirstMissing(rec)}
+                            className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] hover:underline underline-offset-4 cursor-pointer"
+                          >
+                            <ShoppingBag className="w-3 h-3" />
+                            <span>Find across stores</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onSaveSlotToCloset(firstMissing)}
+                            className="inline-flex items-center gap-1 text-xs font-medium text-[#16A34A] hover:underline underline-offset-4 cursor-pointer"
+                          >
+                            <Plus className="w-3 h-3" />
+                            <span>Add to Closet</span>
+                          </button>
+                        </div>
                       )}
                     </div>
+                    {rec.buyCount > 0 && (
+                      <p className="text-[10px] text-[#6E6E68]">
+                        Live stock &amp; final checkout price verified directly on partner store.
+                      </p>
+                    )}
                   </div>
 
                   {/* 4. Focused Bottom Action Bar */}
                   <div className="mt-auto pt-4 border-t border-[#E2E2DC] space-y-3">
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-[#525866]">
+                      <span>{rotationBadge.text}</span>
+                      <button
+                        type="button"
+                        onClick={() => onMarkWornToday(rec)}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold border transition-colors cursor-pointer ${
+                          rotationBadge.wornToday
+                            ? 'bg-[#16A34A]/10 text-[#16A34A] border-[#16A34A]/40'
+                            : 'bg-[#F4F6FA] text-[#09090B] border-[#E2E8F0] hover:border-[#2563EB]'
+                        }`}
+                      >
+                        <Check className="w-3 h-3" />
+                        <span>{rotationBadge.wornToday ? 'Worn Today' : 'Mark Worn Today'}</span>
+                      </button>
+                    </div>
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <button

@@ -251,6 +251,19 @@ npm run dev      # Local Express + Vite preview server on http://localhost:3000
   - Added CORS allowlist (`ALLOWED_ORIGINS`) and `API_ONLY=true` mode in `/server.ts`, plus `/render.yaml` for Render backend deployment and `/public/_redirects` for Cloudflare Pages SPA routing.
   - Added `/supabase/migrations/202612090001_initial_schema.sql` and `202612090002_knowledge_schema.sql`.
   - Scaffolded `/apps/mobile` (Expo React Native app runnable in Expo Go + `eas.json` `preview` profile for `.apk` generation) and `/docs/BETA_DEPLOY_GUIDE.md`.
+- **5-Bottleneck Product & UX Refactor (`2026-12-12` — `[VERIFIED]`):**
+  - Simplified `Header.tsx` (removed scrolling ticker, added static micro-trust bar + 3 links `How It Works`, `Shop Smart`, `Closet` + primary CTA `Get Your Daily Look →` + 4-tab mobile bottom bar).
+  - Refactored `LandingView.tsx` to a single primary hero CTA (`Build My 10-Second Blueprint` + subtle `Explore Shop Smart` link) and Target Budget Bands.
+  - Added `/src/components/DailyBrief.tsx` (unified Today's Brief Command Center consolidating Outfit Formula, Color IQ, 2-min Groom Lab sync, `+ Occasion Mode` toggle, and Gap-Fill Commerce "Upgrade Piece" deep links), `/src/components/StyleCalibration.tsx` (visual MST tiles, Silver vs. Gold undertone cards, 5 SVG face silhouettes, optional on-device `<canvas>` tone sampler), and `/src/components/ProUpgradeBanner.tsx` (testing ₹99/₹199 India & $2.99/$4.99 Global WTP hypotheses `[ASSUMPTION]`).
+- **Retention, Link-Trust, Code-Splitting & Auth Stages B–D (`2026-12-12` — `[VERIFIED]`):**
+  - Added `/src/components/ColorSwatch.tsx` (luminance-aware `1px` contrast borders across Hero, Blueprint, `DailyBrief`, `StyleCalibration`, `ColorMatchView`, and `ShopSmartView`).
+  - Added `/src/lib/retention.ts`, `/src/lib/analytics.ts`, typo-safe `normalizeSearchQuery()` in `/src/lib/marketplaces.ts`, combo diversity + ethnic/casual coherence guards in `/src/engine/stylingEngine.ts`, and `04. Beta Funnel & Link-Trust Summary` in `/src/components/SettingsPrivacyView.tsx`.
+  - Code-split secondary views in `/src/App.tsx` via `React.lazy` + `Suspense` (`index-*.js` reduced from `613.56 kB` to `447.97 kB`, zero Vite chunk warnings).
+  - Added `/supabase/migrations/202612120001_retention_and_telemetry.sql` (`worn_history`, `daily_contexts`, `link_mismatch_reports`, `beta_events` with RLS).
+  - Added `/supabase/migrations/202612120002_auth_legal_security.sql` (`legal_documents`, `legal_acceptances`, `security_events`, `data_export_requests`, `account_deletion_requests`, idempotent `handle_new_user()` trigger, and RLS policies).
+  - Installed `@supabase/supabase-js` (`--legacy-peer-deps`, `0 vulnerabilities`) and added `/src/lib/authValidation.ts` (NIST 15–128 char passphrase validator, common-password blocklist, open-redirect guard), `/src/lib/supabase.ts` (PKCE client adapter; hides unconfigured OAuth buttons), and lazy-loaded `/src/components/AuthViews.tsx` (`login`, `register`, `verify_email`, `forgot_password`, `reset_password`) wired into `/src/App.tsx` and `/src/components/Footer.tsx`.
+  - Updated `.env.example` with non-secret Supabase/OAuth/email/legal placeholders.
+  - **Verification:** `npm run lint` (`tsc --noEmit`) and `npm run build` (`vite build`) passed with exit code `0`. *Known gap:* live Supabase auth/OAuth/SMTP flows require founder-configured env vars and migration deployment; `/auth/callback` server route, full Stage F onboarding route, and automated E2E tests are pending.
 
 ---
 
@@ -258,5 +271,5 @@ npm run dev      # Local Express + Vite preview server on http://localhost:3000
 
 1. Read `/STYLIQ_MASTER_CONTEXT.md` and `/AGENTS.md`.
 2. Inspect `git status` and reconcile any file changes.
-3. **Next exact task:** Execute **`P0-02`** (Competitor Research Matrix verification using official websites & hands-on checks — zero fabricated data) and **`P0-04`** (send PIERC eligibility inquiry email, founder-approved).
+3. **Next exact task:** Founder answers Section 3 auth config questionnaire (legal entity name, domain, support/privacy emails, Supabase project/region, SMTP provider, OAuth flags), deploys `202612120001` & `202612120002` migrations in Supabase, and tests live Stage C/D auth flows + Stage F/G (`account_deletion` public route & legal pages). In parallel, continue **`P0-02`** (Competitor Research Matrix verification) and **`P0-04`** (PIERC inquiry).
 4. **Founder approvals needed before advancing past Phase 0:** Primary target niche selection, STYLIQ trademark/backup names, interview script sign-off, and confirmation of personal ₹25k ceiling vs PIERC grant category rules.

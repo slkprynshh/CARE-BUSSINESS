@@ -15,6 +15,7 @@ import {
   OCCASION_OPTIONS,
 } from '../data/catalog';
 import { buildManualColorMatchResult } from '../engine/stylingEngine';
+import { ColorSwatch } from './ColorSwatch';
 import {
   ColorMatchResult,
   ColorPaletteSuggestion,
@@ -498,11 +499,12 @@ export const ColorMatchView: React.FC<ColorMatchViewProps> = ({
                             ? pal.hexSwatches
                             : ['#1F4E46', '#343638', '#F3F1EB']
                           ).map((hex, i) => (
-                            <span
+                            <ColorSwatch
                               key={`${hex}-${i}`}
-                              className="h-9 flex-1 rounded-xs border border-[#C9C9C0]"
-                              style={{ backgroundColor: hex }}
-                              title={pal.colorFamilies[i] || hex}
+                              hex={hex}
+                              label={pal.colorFamilies[i] || hex}
+                              shape="tile"
+                              className="h-9 flex-1"
                             />
                           ))}
                         </div>

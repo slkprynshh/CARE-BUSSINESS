@@ -1,6 +1,7 @@
 import React, { Component, ErrorInfo, ReactNode, useEffect, useMemo, useState } from 'react';
 import {
   Linking,
+  Modal,
   Platform,
   ScrollView,
   StatusBar as RNStatusBar,
@@ -12,19 +13,89 @@ import {
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import {
-  COLOR_PALETTES,
-  INITIAL_CLOSET,
-  MOBILE_DESIGN_BRANDS,
-  MOBILE_LOOKS,
-  MOBILE_MARKETPLACES,
-  MOBILE_OCCASIONS,
-  MobileGarment,
-} from './src/data';
+  CATALOG_ITEMS,
+  GROOMING_PROTOCOLS,
+  OCCASION_OPTIONS,
+  SAMPLE_STARTER_WARDROBE,
+} from '@shared/data/catalog';
+import { BrandVibe, DESIGN_BRANDS } from '@shared/data/designBrands';
+import {
+  generatePieceRemixes,
+  generateThreeOutfits,
+  swapOutfitSlotItem,
+} from '@shared/engine/stylingEngine';
+import { getBetaFunnelSummary, trackBetaEvent } from '@shared/lib/analytics';
+import { buildMultiStoreSearchLinks, normalizeSearchQuery } from '@shared/lib/marketplaces';
+import {
+  buildBackupArchetypeOptions,
+  getRotationBadgeText,
+  sortRecommendationsByRotation,
+  STARTER_CAPSULE_PRESETS,
+} from '@shared/lib/retention';
+import { DEFAULT_PROFILE, formatMoney, SLOT_LABELS } from '@shared/lib/storage';
+import {
+  DailyBriefContext,
+  FitPreference,
+  GarmentSlot,
+  LinkMismatchReport,
+  OccasionId,
+  OutfitRecommendation,
+  PresentationStyle,
+  ResolvedOutfitSlot,
+  StyleProfile,
+  WaitlistEntry,
+  WardrobeItem,
+  WornHistoryEntry,
+} from '@shared/types/styliq';
+import {
+  ExportJsonModal,
+  HowItWorksModal,
+  OutfitDetailModal,
+  ProUpgradeModal,
+  SwatchDot,
+  VisualCalibrationCard,
+} from './src/components/MobileModals';
+import { MobileAuthUser, NativeAuthPanel } from './src/components/NativeAuthPanel';
+import { LG } from './src/theme';
 
-type MobileTab = 'style' | 'groom' | 'shop' | 'color' | 'wardrobe';
+type MobileTab = 'today' | 'shop' | 'closet' | 'account';
+type MobileBrandFilter = BrandVibe | 'All' | 'Under ₹2,000';
 
 const API_BASE = (process.env.EXPO_PUBLIC_API_BASE_URL || '').replace(/\/+$/, '');
 const TOP_INSET = Platform.OS === 'android' ? RNStatusBar.currentHeight ?? 28 : 44;
+
+const OCCASION_MODES: Array<{ id: OccasionId; label: string }> = [
+  { id: 'campus_presentation', label: 'Campus' },
+  { id: 'casual_date', label: 'Date Night' },
+  { id: 'tech_interview', label: 'Interview' },
+  { id: 'party_night_out', label: 'Party' },
+  { id: 'festive_sangeet', label: 'Festive' },
+];
+
+const VIBE_FILTERS: MobileBrandFilter[] = [
+  'All',
+  'Streetwear & Prints',
+  'Smart Casual',
+  'Global High-Street',
+  'Under ₹2,000',
+];
+
+const CLOSET_SLOTS: Array<{ id: GarmentSlot | 'all'; label: string }> = [
+  { id: 'all', label: 'All' },
+  { id: 'top', label: 'Tops' },
+  { id: 'bottom', label: 'Bottoms' },
+  { id: 'layer', label: 'Layers' },
+  { id: 'footwear', label: 'Footwear' },
+  { id: 'accessory', label: 'Accessories' },
+];
+
+const MARKETPLACE_STYLES: Record<string, { bg: string; accent: string }> = {
+  flipkart: { bg: '#EFF6FF', accent: '#2874F0' },
+  amazon: { bg: '#FFFBEB', accent: '#B45309' },
+  meesho: { bg: '#FDF2F8', accent: '#9D174D' },
+  myntra: { bg: '#FFF1F2', accent: '#E11D48' },
+  ajio: { bg: '#F1F5F9', accent: '#0F766E' },
+};
 
 class AppErrorBoundary extends Component<
   { children: ReactNode },
@@ -64,20 +135,51 @@ class AppErrorBoundary extends Component<
 }
 
 function StyliqMobileApp() {
-  const [tab, setTab] = useState<MobileTab>('style');
+  const [tab, setTab] = useState<MobileTab>('today');
+  const [profile, setProfile] = useState<StyleProfile>(DEFAULT_PROFILE);
+  const [occasionMode, setOccasionMode] = useState(false);
+  const [occasion, setOccasion] = useState<OccasionId>('weekend_smart');
   const [budget, setBudget] = useState<number>(3500);
-  const [occasion, setOccasion] = useState<string>(MOBILE_OCCASIONS[0]);
-  const [closet, setCloset] = useState<MobileGarment[]>(INITIAL_CLOSET);
-  const [savedIds, setSavedIds] = useState<string[]>([]);
-  const [comparedBrands, setComparedBrands] = useState<string[]>([]);
-  const [showCompareModal, setShowCompareModal] = useState(false);
-  const [newPieceName, setNewPieceName] = useState('');
+  const [wardrobe, setWardrobe] = useState<WardrobeItem[]>(SAMPLE_STARTER_WARDROBE);
+  const [savedLooks, setSavedLooks] = useState<OutfitRecommendation[]>([]);
+  const [wornHistory, setWornHistory] = useState<WornHistoryEntry[]>([]);
+  const [dailyContext, setDailyContext] = useState<DailyBriefContext>({
+    timeOfDay: 'daytime',
+    weather: 'warm_humid',
+  });
+  const [selectedLookIdx, setSelectedLookIdx] = useState(0);
+  const [slotOverrides, setSlotOverrides] = useState<Record<string, OutfitRecommendation>>({});
+  const [backupIdx, setBackupIdx] = useState(0);
+  const [calibrationOpen, setCalibrationOpen] = useState(false);
+  const [inspectedLookId, setInspectedLookId] = useState<string | null>(null);
+  const [proModalOpen, setProModalOpen] = useState(false);
+  const [infoModal, setInfoModal] = useState<'how' | 'privacy' | null>(null);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [confirmDeleteAll, setConfirmDeleteAll] = useState(false);
 
-  const openExternalUrl = (url: string) => {
-    Linking.openURL(url).catch((err) => {
-      console.warn('Could not open link:', err);
-    });
-  };
+  const [usefulnessReply, setUsefulnessReply] = useState<
+    Record<string, 'useful' | 'needs_tweak' | 'not_for_me'>
+  >({});
+  const [mismatchReports, setMismatchReports] = useState<LinkMismatchReport[]>([]);
+
+  // Shop Smart controls
+  const [brandVibe, setBrandVibe] = useState<MobileBrandFilter>('All');
+  const [comparedBrandIds, setComparedBrandIds] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+  const [shopSearch, setShopSearch] = useState('Relaxed cotton shirt');
+  const [shopColor, setShopColor] = useState('');
+
+  // Closet controls
+  const [closetSlotFilter, setClosetSlotFilter] = useState<GarmentSlot | 'all'>('all');
+  const [closetSearch, setClosetSearch] = useState('');
+  const [newPieceName, setNewPieceName] = useState('');
+  const [remixItemId, setRemixItemId] = useState<string | null>(null);
+
+  // Account & Waitlist
+  const [authUser, setAuthUser] = useState<MobileAuthUser | null>(null);
+  const [waitlist, setWaitlist] = useState<WaitlistEntry[]>([]);
+  const [waitEmail, setWaitEmail] = useState('');
+  const [waitMsg, setWaitMsg] = useState('');
   const [apiStatus, setApiStatus] = useState<string>(
     API_BASE ? 'Connecting to STYLIQ API…' : 'Offline · 0-Token Deterministic Engine'
   );
@@ -87,74 +189,344 @@ function StyliqMobileApp() {
     fetch(`${API_BASE}/api/v1/health`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data?.status === 'ok') {
-          setApiStatus('Connected · Render API + 0-Token Engine');
-        } else {
-          setApiStatus('Deterministic Engine Active (API standby)');
-        }
+        setApiStatus(
+          data?.status === 'ok'
+            ? 'Connected · 0-Token Engine Synced'
+            : 'Deterministic Engine Active'
+        );
       })
-      .catch(() => setApiStatus('Deterministic Engine Active (Offline mode)'));
+      .catch(() => setApiStatus('Deterministic Engine Active (Offline Ready)'));
   }, []);
 
-  const ownedNames = useMemo(
-    () => new Set(closet.map((c) => c.name.toLowerCase())),
-    [closet]
+  const openExternalUrl = (url: string, label?: string) => {
+    if (label) trackBetaEvent('gap_fill_click', label);
+    Linking.openURL(url).catch((err) => {
+      console.warn('Could not open link:', err);
+    });
+  };
+
+  const requestObj = useMemo(
+    () => ({
+      occasion,
+      climateZone: (dailyContext.weather === 'warm_humid' ? 'hot_humid' : 'moderate') as
+        | 'hot_humid'
+        | 'moderate',
+      hardBudgetInr: budget,
+      wardrobeFirst: true,
+      comfortPriority: (dailyContext.weather === 'warm_humid'
+        ? 'maximum_breathability'
+        : 'balanced') as 'maximum_breathability' | 'balanced',
+      contextNote: '',
+    }),
+    [occasion, dailyContext.weather, budget]
   );
 
-  const computedLooks = useMemo(() => {
-    return MOBILE_LOOKS.map((look) => {
-      const incrementalCost = look.items.reduce((sum, item) => {
-        const isOwned = ownedNames.has(item.name.toLowerCase());
-        return sum + (isOwned ? 0 : item.estPriceInr);
-      }, 0);
-      return { ...look, incrementalCost };
-    })
-      .filter((look) => look.incrementalCost <= budget)
-      .sort((a, b) => {
-        const aHit = a.occasion === occasion ? 0 : 1;
-        const bHit = b.occasion === occasion ? 0 : 1;
-        return aHit - bHit || a.incrementalCost - b.incrementalCost;
-      });
-  }, [ownedNames, budget, occasion]);
+  // Exact shared deterministic styling engine
+  const engineResult = useMemo(
+    () => generateThreeOutfits(requestObj, profile, wardrobe, []),
+    [requestObj, profile, wardrobe]
+  );
 
-  const toggleSave = (id: string) => {
-    setSavedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
-  };
+  const rotatedLooks = useMemo(() => {
+    const merged = engineResult.recommendations.map((r) => slotOverrides[r.templateId] ?? r);
+    return sortRecommendationsByRotation(merged, wornHistory);
+  }, [engineResult.recommendations, slotOverrides, wornHistory]);
 
-  const toggleCompareBrand = (id: string) => {
-    setComparedBrands((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : prev.length >= 3 ? [...prev.slice(1), id] : [...prev, id]
-    );
-  };
+  const safeIdx = selectedLookIdx < rotatedLooks.length ? selectedLookIdx : 0;
+  const primaryLook = rotatedLooks[safeIdx] ?? rotatedLooks[0] ?? null;
+  const inspectedLook = rotatedLooks.find((r) => r.id === inspectedLookId) ?? null;
 
-  const handleAddClosetPiece = () => {
-    const clean = newPieceName.trim();
-    if (!clean) return;
-    setCloset((prev) => [
+  const gapLookIdx = useMemo(
+    () => rotatedLooks.findIndex((r) => r.slots.some((s) => !s.isOwned)),
+    [rotatedLooks]
+  );
+
+  const grooming =
+    GROOMING_PROTOCOLS.find((g) => g.id === primaryLook?.groomingId) ?? GROOMING_PROTOCOLS[0];
+
+  const upgradeSlot = useMemo(
+    () => primaryLook?.slots.find((s) => !s.isOwned) ?? null,
+    [primaryLook]
+  );
+  const gapCount = primaryLook ? primaryLook.slots.filter((s) => !s.isOwned).length : 0;
+
+  const upgradeBand = useMemo(() => {
+    if (!upgradeSlot) return null;
+    const min = Math.max(300, Math.round((upgradeSlot.estimatedPriceInr * 0.85) / 100) * 100);
+    const max = Math.max(min, Math.round((upgradeSlot.estimatedPriceInr * 1.15) / 100) * 100);
+    return { min, max };
+  }, [upgradeSlot]);
+
+  const backupArchetypes = useMemo(
+    () => (upgradeSlot ? buildBackupArchetypeOptions(upgradeSlot.name, upgradeSlot.slot) : []),
+    [upgradeSlot]
+  );
+
+  const activeUpgradeQuery = normalizeSearchQuery(
+    backupArchetypes[backupIdx] ?? upgradeSlot?.name ?? ''
+  );
+
+  const upgradeLinks = useMemo(() => {
+    if (!upgradeSlot) return [];
+    const maxCap = Math.max(500, Math.round(upgradeSlot.estimatedPriceInr * 1.15));
+    const q = encodeURIComponent(activeUpgradeQuery);
+    const links = buildMultiStoreSearchLinks({
+      query: activeUpgradeQuery,
+      maxPriceInr: maxCap,
+      presentation: profile.presentation,
+      currency: profile.currency,
+    });
+    return [
+      ...links.filter((l) => ['myntra', 'ajio', 'flipkart', 'amazon'].includes(l.id)),
+      { id: 'snitch', name: 'Snitch', url: `https://www.snitch.co.in/search?q=${q}` },
       {
-        id: `w-${Date.now()}`,
-        name: clean,
-        slot: 'top',
-        color: 'Custom',
-        colorHex: '#2563EB',
-        fabric: 'Cotton',
-        estPriceInr: 0,
+        id: 'bonkers',
+        name: 'Bonkers Corner',
+        url: `https://www.bonkerscorner.com/?s=${q}&post_type=product`,
+      },
+    ];
+  }, [upgradeSlot, activeUpgradeQuery, profile.presentation, profile.currency]);
+
+  const rotationBadge = useMemo(
+    () =>
+      primaryLook
+        ? getRotationBadgeText(primaryLook.templateId, wornHistory)
+        : { text: 'Fresh rotation · Ready today', wornToday: false },
+    [primaryLook, wornHistory]
+  );
+
+  const handleSwapSlot = (lookId: string, slot: GarmentSlot, nextItemId: string) => {
+    const target = rotatedLooks.find((r) => r.id === lookId);
+    if (!target) return;
+    const updated = swapOutfitSlotItem(target, slot, nextItemId);
+    setSlotOverrides((prev) => ({ ...prev, [target.templateId]: updated }));
+  };
+
+  const handleMarkWornToday = (rec: OutfitRecommendation) => {
+    const nowIso = new Date().toISOString();
+    const wornIds = rec.slots.filter((s) => s.isOwned).map((s) => s.itemId);
+    setWardrobe((prev) =>
+      prev.map((w) =>
+        wornIds.includes(w.id) ? { ...w, wearCount: w.wearCount + 1, lastWornAt: nowIso } : w
+      )
+    );
+    setWornHistory((prev) => [
+      { templateId: rec.templateId, wornAt: nowIso, itemIds: wornIds },
+      ...prev.filter((h) => h.templateId !== rec.templateId),
+    ]);
+    trackBetaEvent('worn_today', rec.templateSlug);
+  };
+
+  const handleSaveSlotToCloset = (slotItem: {
+    name: string;
+    slot: GarmentSlot;
+    colorFamily: string;
+    colorHex: string;
+    fabric: string;
+    fit: FitPreference;
+    estimatedPriceInr?: number;
+  }) => {
+    const exists = wardrobe.some(
+      (w) => w.name.toLowerCase() === slotItem.name.toLowerCase() && w.slot === slotItem.slot
+    );
+    if (exists) return;
+    const newItem: WardrobeItem = {
+      id: `wd-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      name: slotItem.name,
+      slot: slotItem.slot,
+      colorFamily: slotItem.colorFamily,
+      colorHex: slotItem.colorHex,
+      fabric: slotItem.fabric,
+      fit: slotItem.fit,
+      formality: 3,
+      climateTags: ['hot_humid', 'moderate'],
+      estimatedValueInr: slotItem.estimatedPriceInr || 1299,
+      wearCount: 0,
+      createdAt: new Date().toISOString(),
+    };
+    setWardrobe((prev) => [newItem, ...prev]);
+    setSlotOverrides({});
+    setBackupIdx(0);
+    trackBetaEvent('starter_preset_added', 'mobile_add_owned');
+  };
+
+  const handleAddPreset = (preset: (typeof STARTER_CAPSULE_PRESETS)[number]) => {
+    const exists = wardrobe.some((w) => w.name.toLowerCase() === preset.item.name.toLowerCase());
+    if (exists) return;
+    setWardrobe((prev) => [
+      {
+        ...preset.item,
+        id: `wd-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        createdAt: new Date().toISOString(),
       },
       ...prev,
     ]);
+    setSlotOverrides({});
+    trackBetaEvent('starter_preset_added', preset.id);
+  };
+
+  const handleAddCustomPiece = () => {
+    const clean = newPieceName.trim();
+    if (!clean) return;
+    setWardrobe((prev) => [
+      {
+        id: `wd-${Date.now()}`,
+        name: clean,
+        slot: 'top',
+        colorFamily: 'Custom',
+        colorHex: '#2563EB',
+        fabric: 'Cotton',
+        fit: 'relaxed',
+        formality: 3,
+        climateTags: ['hot_humid', 'moderate'],
+        estimatedValueInr: 999,
+        wearCount: 0,
+        createdAt: new Date().toISOString(),
+      },
+      ...prev,
+    ]);
+    setSlotOverrides({});
     setNewPieceName('');
+  };
+
+  const handleToggleSaveLook = (rec: OutfitRecommendation) => {
+    setSavedLooks((prev) =>
+      prev.some((s) => s.id === rec.id) ? prev.filter((s) => s.id !== rec.id) : [rec, ...prev]
+    );
+  };
+
+  const handleReportMismatch = (storeName: string, itemName: string, band: string) => {
+    setMismatchReports((prev) => [
+      {
+        id: `mm-${Date.now()}`,
+        storeName,
+        itemName,
+        targetBand: band,
+        reportedAt: new Date().toISOString(),
+      },
+      ...prev,
+    ]);
+    trackBetaEvent('price_stock_mismatch', storeName);
+  };
+
+  const shopMarketplaceLinks = useMemo(() => {
+    const combined = `${shopColor.trim()} ${shopSearch.trim()}`.trim() || 'cotton overshirt';
+    return buildMultiStoreSearchLinks({
+      query: combined,
+      maxPriceInr: budget,
+      presentation: profile.presentation,
+      currency: profile.currency,
+    });
+  }, [shopSearch, shopColor, budget, profile.presentation, profile.currency]);
+
+  const gapCatalogPieces = useMemo(() => {
+    const ownedSet = new Set(wardrobe.map((w) => w.name.toLowerCase()));
+    return CATALOG_ITEMS.filter(
+      (c) =>
+        c.presentationTags.includes(profile.presentation) &&
+        c.estimatedPriceInr <= budget &&
+        !ownedSet.has(c.name.toLowerCase())
+    ).slice(0, 6);
+  }, [wardrobe, profile.presentation, budget]);
+
+  const filteredBrands = useMemo(
+    () =>
+      brandVibe === 'All'
+        ? DESIGN_BRANDS
+        : brandVibe === 'Under ₹2,000'
+        ? DESIGN_BRANDS.filter((b) => b.estPriceRangeInr[0] <= 1999)
+        : DESIGN_BRANDS.filter((b) => b.vibes.includes(brandVibe)),
+    [brandVibe]
+  );
+
+  const comparedBrands = useMemo(
+    () => DESIGN_BRANDS.filter((b) => comparedBrandIds.includes(b.id)),
+    [comparedBrandIds]
+  );
+
+  const filteredCloset = useMemo(() => {
+    return wardrobe.filter((item) => {
+      if (closetSlotFilter !== 'all' && item.slot !== closetSlotFilter) return false;
+      if (
+        closetSearch.trim() &&
+        !item.name.toLowerCase().includes(closetSearch.trim().toLowerCase())
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [wardrobe, closetSlotFilter, closetSearch]);
+
+  const activeRemixAnchor = useMemo(
+    () => (remixItemId ? wardrobe.find((w) => w.id === remixItemId) ?? null : null),
+    [remixItemId, wardrobe]
+  );
+
+  const remixResult = useMemo(() => {
+    if (!activeRemixAnchor) return null;
+    return generatePieceRemixes({
+      anchorItem: activeRemixAnchor,
+      profile,
+      wardrobe,
+      hardBudgetInr: budget,
+      climateZone: requestObj.climateZone,
+      feedbackHistory: [],
+    });
+  }, [activeRemixAnchor, profile, wardrobe, budget, requestObj.climateZone]);
+
+  const activeOccasionLabel =
+    !occasionMode && occasion === 'weekend_smart'
+      ? 'Everyday Casual'
+      : OCCASION_OPTIONS.find((o) => o.id === occasion)?.label ?? 'Everyday Casual';
+
+  const funnel = getBetaFunnelSummary();
+  const hasSampleItems = wardrobe.some((i) => i.isSample);
+
+  const handleJoinWaitlist = () => {
+    const clean = waitEmail.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean)) {
+      setWaitMsg('Please enter a valid email address.');
+      return;
+    }
+    setWaitlist((prev) => [
+      { email: clean, role: 'Mobile Beta', city: 'India', joinedAt: new Date().toISOString() },
+      ...prev.filter((w) => w.email !== clean),
+    ]);
+    setWaitEmail('');
+    setWaitMsg('Joined local beta waitlist preview.');
+  };
+
+  const handleDeleteAllLocalData = () => {
+    setProfile(DEFAULT_PROFILE);
+    setWardrobe(SAMPLE_STARTER_WARDROBE);
+    setSavedLooks([]);
+    setWornHistory([]);
+    setMismatchReports([]);
+    setSlotOverrides({});
+    setAuthUser(null);
+    setConfirmDeleteAll(false);
   };
 
   return (
     <View style={[styles.root, { paddingTop: TOP_INSET }]}>
       <StatusBar style="dark" />
 
-      {/* Top Header */}
+      {/* Streamlined Luminous Header */}
       <View style={styles.header}>
-        <Text style={styles.logo}>STYLIQ</Text>
+        <View>
+          <Text style={styles.logo}>STYLIQ</Text>
+          <Text style={styles.trustSub}>18+ · Zero Body Scores · DPDP</Text>
+        </View>
         <View style={styles.headerRight}>
-          <Text style={styles.badge}>Cap ≤ ₹{budget.toLocaleString('en-IN')}</Text>
-          <Text style={styles.savedPill}>Saved ({savedIds.length})</Text>
+          <TouchableOpacity onPress={() => setInfoModal('how')} style={styles.infoPillBtn}>
+            <Text style={styles.infoPillText}>? Guide</Text>
+          </TouchableOpacity>
+          <Text style={styles.badge}>≤ {formatMoney(budget, profile.currency)}</Text>
+          <TouchableOpacity onPress={() => setTab('account')} style={styles.savedPillBtn}>
+            <Text style={styles.savedPillText}>
+              {authUser ? authUser.displayName || 'Account' : `Saved (${savedLooks.length})`}
+            </Text>
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -163,35 +535,105 @@ function StyliqMobileApp() {
           <Text style={styles.statusText}>{apiStatus}</Text>
         </View>
 
-        {/* FIT LAB */}
-        {tab === 'style' && (
+        {/* ================= 1. TODAY'S BRIEF ================= */}
+        {tab === 'today' && (
           <>
             <View style={styles.card}>
-              <Text style={styles.eyebrow}>FIT LAB · 0-TOKEN ENGINE</Text>
-              <Text style={styles.title}>Closet-First Looks</Text>
-              <Text style={styles.copy}>
-                Pick your occasion &amp; hard budget ceiling. Owned items cost ₹0 extra.
-              </Text>
+              <View style={styles.rowBetween}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.eyebrow}>
+                    {occasionMode ? 'OCCASION MODE' : 'TODAY’S BRIEF · EVERYDAY CASUAL'}
+                  </Text>
+                  <Text style={styles.title}>{activeOccasionLabel}</Text>
+                </View>
+                <TouchableOpacity
+                  onPress={() => {
+                    const next = !occasionMode;
+                    setOccasionMode(next);
+                    setOccasion(next ? 'campus_presentation' : 'weekend_smart');
+                    setSelectedLookIdx(0);
+                    setSlotOverrides({});
+                    setBackupIdx(0);
+                  }}
+                  style={[styles.chip, occasionMode && styles.chipActive]}
+                >
+                  <Text style={[styles.chipText, occasionMode && styles.chipTextActive]}>
+                    {occasionMode ? 'Everyday Default' : '+ Occasion Mode'}
+                  </Text>
+                </TouchableOpacity>
+              </View>
 
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.hScroll}>
-                {MOBILE_OCCASIONS.map((occ) => (
-                  <TouchableOpacity
-                    key={occ}
-                    onPress={() => setOccasion(occ)}
-                    style={[styles.chip, occasion === occ && styles.chipActive]}
-                  >
-                    <Text style={[styles.chipText, occasion === occ && styles.chipTextActive]}>
-                      {occ}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </ScrollView>
+              {occasionMode && (
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  style={styles.hScroll}
+                >
+                  {OCCASION_MODES.map((m) => (
+                    <TouchableOpacity
+                      key={m.id}
+                      onPress={() => {
+                        setOccasion(m.id);
+                        setSelectedLookIdx(0);
+                        setSlotOverrides({});
+                      }}
+                      style={[styles.chip, occasion === m.id && styles.chipActive]}
+                    >
+                      <Text style={[styles.chipText, occasion === m.id && styles.chipTextActive]}>
+                        {m.label}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </ScrollView>
+              )}
 
+              {/* Context Pills + Inline Calibration Trigger */}
+              <View style={styles.contextRow}>
+                <TouchableOpacity
+                  onPress={() =>
+                    setDailyContext((c) => ({
+                      ...c,
+                      timeOfDay: c.timeOfDay === 'daytime' ? 'evening' : 'daytime',
+                    }))
+                  }
+                  style={styles.contextPill}
+                >
+                  <Text style={styles.contextPillText}>
+                    {dailyContext.timeOfDay === 'daytime' ? '☀ Daytime' : '☾ Evening'}
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() =>
+                    setDailyContext((c) => ({
+                      ...c,
+                      weather: c.weather === 'warm_humid' ? 'cool_indoor' : 'warm_humid',
+                    }))
+                  }
+                  style={styles.contextPill}
+                >
+                  <Text style={styles.contextPillText}>
+                    {dailyContext.weather === 'warm_humid' ? 'Warm & Humid' : 'Moderate'}
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => setCalibrationOpen((v) => !v)}
+                  style={[styles.contextPill, calibrationOpen && { borderColor: LG.sapphire }]}
+                >
+                  <Text style={[styles.contextPillText, { color: LG.sapphire }]}>
+                    {calibrationOpen ? 'Close Calibration' : 'Calibrate Tone'}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+
+              {/* Max Budget Chips */}
               <View style={styles.row}>
                 {[0, 1500, 3500, 5000].map((b) => (
                   <TouchableOpacity
                     key={b}
-                    onPress={() => setBudget(b)}
+                    onPress={() => {
+                      setBudget(b);
+                      setSlotOverrides({});
+                    }}
                     style={[styles.chip, budget === b && styles.chipActive]}
                   >
                     <Text style={[styles.chipText, budget === b && styles.chipTextActive]}>
@@ -202,169 +644,330 @@ function StyliqMobileApp() {
               </View>
             </View>
 
-            {computedLooks.length === 0 ? (
-              <View style={styles.card}>
-                <Text style={styles.eyebrow}>NO EXACT MATCH UNDER ₹{budget}</Text>
-                <Text style={styles.title}>No ₹0 / Budget Match Yet</Text>
-                <Text style={styles.copy}>
-                  Add items you already own in Closet, or tap below to relax your budget ceiling.
-                </Text>
-                <View style={styles.lookActions}>
-                  <TouchableOpacity onPress={() => setBudget(3500)} style={styles.primaryBtn}>
-                    <Text style={styles.primaryBtnText}>Set ≤ ₹3,500</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity onPress={() => setTab('wardrobe')} style={styles.secondaryBtn}>
-                    <Text style={styles.secondaryBtnText}>Open Closet</Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
-            ) : (
-              computedLooks.map((look) => {
-              const isSaved = savedIds.includes(look.id);
-              return (
-                <View key={look.id} style={styles.lookCard}>
-                  <View style={styles.lookHeader}>
-                    <View style={{ flex: 1 }}>
-                      <Text style={styles.eyebrow}>
-                        {look.occasion} · {look.vibe}
-                      </Text>
-                      <Text style={styles.lookTitle}>{look.title}</Text>
-                    </View>
-                    <Text style={styles.priceBadge}>
-                      Est. ₹{look.incrementalCost.toLocaleString('en-IN')}
-                    </Text>
-                  </View>
-
-                  <Text style={styles.copy}>{look.whyItWorks}</Text>
-
-                  <View style={styles.slotList}>
-                    {look.items.map((item) => {
-                      const owned = ownedNames.has(item.name.toLowerCase());
-                      return (
-                        <View key={item.id} style={styles.slotRow}>
-                          <View style={[styles.swatch, { backgroundColor: item.colorHex }]} />
-                          <Text style={styles.slotName} numberOfLines={1}>
-                            {item.name}
-                          </Text>
-                          <Text style={owned ? styles.ownedTag : styles.buyTag}>
-                            {owned ? 'OWNED · ₹0' : `Est. ₹${item.estPriceInr}`}
-                          </Text>
-                        </View>
-                      );
-                    })}
-                  </View>
-
-                  <View style={styles.lookActions}>
-                    <TouchableOpacity
-                      onPress={() => toggleSave(look.id)}
-                      style={[styles.secondaryBtn, isSaved && styles.secondaryBtnActive]}
-                    >
-                      <Text style={[styles.secondaryBtnText, isSaved && { color: '#FFFFFF' }]}>
-                        {isSaved ? '✓ Saved' : 'Save Look'}
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity onPress={() => setTab('shop')} style={styles.primaryBtn}>
-                      <Text style={styles.primaryBtnText}>Shop Gaps →</Text>
-                    </TouchableOpacity>
-                  </View>
-                </View>
-              );
-            })
+            {calibrationOpen && (
+              <VisualCalibrationCard
+                profile={profile}
+                onUpdate={(patch) => {
+                  setProfile((p) => ({ ...p, ...patch, onboardingCompleted: true }));
+                  trackBetaEvent('onboarding_completed', 'mobile_calibration');
+                }}
+                onClose={() => setCalibrationOpen(false)}
+              />
             )}
-          </>
-        )}
 
-        {/* GROOM LAB */}
-        {tab === 'groom' && (
-          <View style={styles.card}>
-            <Text style={styles.eyebrow}>GROOM LAB · NON-MEDICAL</Text>
-            <Text style={styles.title}>Coordinated Presentation</Text>
-            <Text style={styles.copy}>
-              Non-medical hair framing, daily SPF/cleanser basics, and climate-aware scent pairing
-              for {occasion}.
-            </Text>
-            {computedLooks.slice(0, 3).map((look) => (
-              <View key={look.id} style={styles.subCard}>
-                <Text style={styles.subCardTitle}>{look.title}</Text>
-                <Text style={styles.copy}>{look.groomingTip}</Text>
-              </View>
-            ))}
-          </View>
-        )}
+            {primaryLook ? (
+              <View style={styles.card}>
+                <View style={styles.rowBetween}>
+                  <Text style={styles.ownedMetaBadge}>
+                    {primaryLook.ownedCount} Owned · {gapCount} Gap
+                  </Text>
+                  <Text style={styles.rotationCue}>{rotationBadge.text}</Text>
+                </View>
 
-        {/* COLOR IQ */}
-        {tab === 'color' && (
-          <View style={styles.card}>
-            <Text style={styles.eyebrow}>COLOR IQ · NO MANDATORY PHOTOS</Text>
-            <Text style={styles.title}>Harmonious Palettes</Text>
-            <Text style={styles.copy}>
-              Explore colors matched to your undertone—never any skin-lightening or complexion
-              hierarchy.
-            </Text>
-            {COLOR_PALETTES.map((pal) => (
-              <View key={pal.undertone} style={styles.subCard}>
-                <Text style={styles.subCardTitle}>{pal.undertone}</Text>
-                <Text style={styles.copy}>{pal.notes}</Text>
-                <View style={styles.swatchRow}>
-                  {pal.swatches.map((sw) => (
-                    <View key={sw.name} style={styles.swatchItem}>
-                      <View style={[styles.bigSwatch, { backgroundColor: sw.hex }]} />
-                      <Text style={styles.swatchLabel}>{sw.name}</Text>
+                {rotatedLooks.length > 1 && (
+                  <View style={styles.lookTabsRow}>
+                    {rotatedLooks.map((r, idx) => (
+                      <TouchableOpacity
+                        key={r.id}
+                        onPress={() => {
+                          setSelectedLookIdx(idx);
+                          setBackupIdx(0);
+                        }}
+                        style={[styles.miniTab, safeIdx === idx && styles.miniTabActive]}
+                      >
+                        <Text
+                          style={[styles.miniTabText, safeIdx === idx && styles.miniTabTextActive]}
+                        >
+                          Look {idx + 1}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
+
+                <Text style={styles.lookTitle}>{primaryLook.title}</Text>
+                <Text style={styles.copy}>{primaryLook.subtitle}</Text>
+
+                {/* Action Bar: Mark Worn Today / Swap Look / Save / Breakdown */}
+                <View style={styles.actionRow}>
+                  <TouchableOpacity
+                    onPress={() => handleMarkWornToday(primaryLook)}
+                    style={[
+                      styles.primaryBtnSmall,
+                      rotationBadge.wornToday && { backgroundColor: LG.green },
+                    ]}
+                  >
+                    <Text style={styles.primaryBtnText}>
+                      {rotationBadge.wornToday ? '✓ Worn Today' : 'Mark Worn Today'}
+                    </Text>
+                  </TouchableOpacity>
+                  {rotatedLooks.length > 1 && (
+                    <TouchableOpacity
+                      onPress={() => {
+                        setSelectedLookIdx((safeIdx + 1) % rotatedLooks.length);
+                        setBackupIdx(0);
+                      }}
+                      style={styles.secondaryBtnSmall}
+                    >
+                      <Text style={styles.secondaryBtnText}>↻ Swap Look</Text>
+                    </TouchableOpacity>
+                  )}
+                  <TouchableOpacity
+                    onPress={() => handleToggleSaveLook(primaryLook)}
+                    style={[
+                      styles.secondaryBtnSmall,
+                      savedLooks.some((s) => s.id === primaryLook.id) && styles.secondaryBtnActive,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.secondaryBtnText,
+                        savedLooks.some((s) => s.id === primaryLook.id) && { color: '#FFFFFF' },
+                      ]}
+                    >
+                      {savedLooks.some((s) => s.id === primaryLook.id) ? 'Saved ★' : 'Save'}
+                    </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => setInspectedLookId(primaryLook.id)}
+                    style={styles.secondaryBtnSmall}
+                  >
+                    <Text style={[styles.secondaryBtnText, { color: LG.sapphire }]}>
+                      Swap Pieces →
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+
+                {/* 1. Outfit Formula */}
+                <View style={styles.subPanel}>
+                  <Text style={styles.subHeading}>1. OUTFIT FORMULA</Text>
+                  {primaryLook.slots.map((slot) => (
+                    <View key={slot.slot} style={styles.slotRow}>
+                      <SwatchDot hex={slot.colorHex} size={15} />
+                      <View style={{ flex: 1 }}>
+                        <Text style={styles.slotLabel}>{SLOT_LABELS[slot.slot]}</Text>
+                        <Text style={styles.slotName} numberOfLines={1}>
+                          {slot.name}
+                        </Text>
+                      </View>
+                      <Text style={slot.isOwned ? styles.ownedTag : styles.buyTag}>
+                        {slot.isOwned ? 'OWNED' : 'GAP'}
+                      </Text>
                     </View>
                   ))}
                 </View>
-              </View>
-            ))}
-          </View>
-        )}
 
-        {/* CLOSET */}
-        {tab === 'wardrobe' && (
-          <View style={styles.card}>
-            <Text style={styles.eyebrow}>CLOSET · REUSE FIRST</Text>
-            <Text style={styles.title}>Your Owned Pieces ({closet.length})</Text>
-            <View style={styles.addRow}>
-              <TextInput
-                value={newPieceName}
-                onChangeText={setNewPieceName}
-                placeholder="Add garment (e.g., Navy Polo)"
-                placeholderTextColor="#525866"
-                style={styles.input}
-              />
-              <TouchableOpacity onPress={handleAddClosetPiece} style={styles.primaryBtn}>
-                <Text style={styles.primaryBtnText}>+ Add</Text>
-              </TouchableOpacity>
-            </View>
-            {closet.map((item) => (
-              <View key={item.id} style={styles.subCardRow}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 }}>
-                  <View style={[styles.swatch, { backgroundColor: item.colorHex }]} />
-                  <View>
-                    <Text style={styles.subCardTitle}>{item.name}</Text>
-                    <Text style={styles.storeSub}>
-                      {item.slot.toUpperCase()} · {item.fabric}
+                {/* 2. Color IQ Harmony */}
+                <View style={styles.subPanel}>
+                  <Text style={styles.subHeading}>2. COLOR IQ HARMONY</Text>
+                  <Text style={styles.boldSub}>{primaryLook.colorStory}</Text>
+                  <View style={styles.swatchRow}>
+                    {primaryLook.paletteHexes.map((hex) => (
+                      <SwatchDot key={hex} hex={hex} size={24} />
+                    ))}
+                  </View>
+                  <Text style={styles.copy}>{primaryLook.explanation.whyItWorks}</Text>
+                </View>
+
+                {/* 3. 2-Min Groom & Scent Sync */}
+                <View style={styles.subPanel}>
+                  <Text style={styles.subHeading}>3. 2-MIN GROOM &amp; SCENT SYNC</Text>
+                  <Text style={styles.boldSub}>{grooming.title}</Text>
+                  <Text style={styles.copy}>
+                    <Text style={styles.boldInline}>Hair: </Text>
+                    {grooming.hairGuidance}
+                  </Text>
+                  <Text style={styles.copy}>
+                    <Text style={styles.boldInline}>Scent: </Text>
+                    {grooming.fragranceFamily} ·{' '}
+                    {dailyContext.timeOfDay === 'evening' ? 'Evening (2 sprays)' : 'Daytime mist'}
+                  </Text>
+                  <Text style={styles.copy}>
+                    <Text style={styles.boldInline}>Care: </Text>
+                    {dailyContext.weather === 'warm_humid'
+                      ? `${grooming.summary} · Matte oil-control finish.`
+                      : grooming.summary}
+                  </Text>
+                </View>
+
+                {/* 1-Item Upgrade Piece (Gap-Fill) OR 100% Owned */}
+                {gapCount >= 1 && upgradeSlot && upgradeBand ? (
+                  <View style={styles.gapPanel}>
+                    <View style={styles.rowBetween}>
+                      <View style={{ flex: 1 }}>
+                        <Text style={styles.eyebrow}>1-ITEM UPGRADE PIECE (GAP-FILL)</Text>
+                        <Text style={styles.boldSub}>{upgradeSlot.name}</Text>
+                      </View>
+                      <TouchableOpacity
+                        onPress={() => handleSaveSlotToCloset(upgradeSlot)}
+                        style={styles.darkPillBtn}
+                      >
+                        <Text style={styles.darkPillText}>+ Add to Wardrobe</Text>
+                      </TouchableOpacity>
+                    </View>
+
+                    <Text style={styles.bandText}>
+                      Target Band: {formatMoney(upgradeBand.min, profile.currency)} –{' '}
+                      {formatMoney(upgradeBand.max, profile.currency)} · Catalog rules synced daily
+                    </Text>
+
+                    {backupArchetypes.length > 1 && (
+                      <ScrollView
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        style={styles.hScroll}
+                      >
+                        {backupArchetypes.map((opt, idx) => (
+                          <TouchableOpacity
+                            key={opt}
+                            onPress={() => setBackupIdx(idx)}
+                            style={[styles.chip, backupIdx === idx && styles.chipActive]}
+                          >
+                            <Text
+                              style={[styles.chipText, backupIdx === idx && styles.chipTextActive]}
+                            >
+                              {opt}
+                            </Text>
+                          </TouchableOpacity>
+                        ))}
+                      </ScrollView>
+                    )}
+
+                    <View style={styles.storeGrid}>
+                      {upgradeLinks.map((link) => {
+                        const bandLabel = `${formatMoney(
+                          upgradeBand.min,
+                          profile.currency
+                        )} – ${formatMoney(upgradeBand.max, profile.currency)}`;
+                        const flagged = mismatchReports.some(
+                          (r) => r.storeName === link.name && r.itemName === activeUpgradeQuery
+                        );
+                        return (
+                          <View key={link.id} style={styles.storeBox}>
+                            <TouchableOpacity
+                              onPress={() => openExternalUrl(link.url, link.name)}
+                              style={{ flex: 1 }}
+                            >
+                              <Text style={styles.storeBoxName}>{link.name} ↗</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity
+                              disabled={flagged}
+                              onPress={() =>
+                                handleReportMismatch(link.name, activeUpgradeQuery, bandLabel)
+                              }
+                            >
+                              <Text style={styles.flagText}>
+                                {flagged ? 'Flagged' : 'Price / Stock Off?'}
+                              </Text>
+                            </TouchableOpacity>
+                          </View>
+                        );
+                      })}
+                    </View>
+                    <Text style={styles.disclaimerText}>
+                      Live stock &amp; final checkout price verified directly on partner store.
                     </Text>
                   </View>
+                ) : (
+                  <View style={styles.subPanel}>
+                    <View style={styles.rowBetween}>
+                      <Text style={[styles.boldSub, { color: LG.green }]}>
+                        ✓ 100% Owned · ₹0 incremental spend today
+                      </Text>
+                      {gapLookIdx !== -1 && (
+                        <TouchableOpacity onPress={() => setSelectedLookIdx(gapLookIdx)}>
+                          <Text style={styles.linkInline}>Preview 1-Gap →</Text>
+                        </TouchableOpacity>
+                      )}
+                    </View>
+                  </View>
+                )}
+
+                {/* Usefulness Check-In */}
+                <View style={styles.checkinRow}>
+                  <Text style={styles.checkinPrompt}>Was this brief useful today?</Text>
+                  <View style={styles.checkinBtns}>
+                    {(
+                      [
+                        { id: 'useful', label: 'Useful' },
+                        { id: 'needs_tweak', label: 'Needs tweak' },
+                        { id: 'not_for_me', label: 'Not for me' },
+                      ] as const
+                    ).map((opt) => {
+                      const active = usefulnessReply[primaryLook.id] === opt.id;
+                      return (
+                        <TouchableOpacity
+                          key={opt.id}
+                          onPress={() => {
+                            setUsefulnessReply((prev) => ({
+                              ...prev,
+                              [primaryLook.id]: opt.id,
+                            }));
+                            trackBetaEvent('usefulness_checkin', opt.id);
+                            if (opt.id === 'useful') {
+                              trackBetaEvent('first_useful_look', primaryLook.templateSlug);
+                            }
+                          }}
+                          style={[styles.miniTab, active && styles.miniTabActive]}
+                        >
+                          <Text style={[styles.miniTabText, active && styles.miniTabTextActive]}>
+                            {opt.label}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
                 </View>
-                <TouchableOpacity
-                  onPress={() => setCloset((prev) => prev.filter((x) => x.id !== item.id))}
-                >
-                  <Text style={styles.removeText}>Remove</Text>
+              </View>
+            ) : (
+              <View style={styles.card}>
+                <Text style={styles.title}>No match under ₹{budget}</Text>
+                <TouchableOpacity onPress={() => setBudget(3500)} style={styles.primaryBtn}>
+                  <Text style={styles.primaryBtnText}>Reset Cap to ≤ ₹3,500</Text>
                 </TouchableOpacity>
               </View>
-            ))}
-          </View>
+            )}
+
+            {/* Pro Upgrade Banner (matching Web DailyBrief) */}
+            <View style={styles.card}>
+              <View style={styles.rowBetween}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.eyebrow}>STYLIQ PRO · FREE CLOSET {wardrobe.length}/15</Text>
+                  <Text style={styles.boldSub}>
+                    Unlock Unlimited Closet &amp; Seasonal Planner
+                  </Text>
+                  <Text style={styles.copy}>
+                    Daily casual looks, grooming &amp; Color IQ stay free forever.
+                  </Text>
+                </View>
+                <TouchableOpacity onPress={() => setProModalOpen(true)} style={styles.darkPillBtn}>
+                  <Text style={styles.darkPillText}>Free vs. Pro →</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </>
         )}
 
-        {/* SHOP SMART */}
+        {/* ================= 2. SHOP SMART ================= */}
         {tab === 'shop' && (
           <>
             <View style={styles.card}>
-              <Text style={styles.eyebrow}>TIER 1 · BUDGET-FILTERED STORES</Text>
-              <Text style={styles.title}>Major Marketplaces</Text>
-              <Text style={styles.copy}>
-                Prices are estimates. Verify live pricing on the retailer site.
-              </Text>
+              <Text style={styles.eyebrow}>SHOP SMART · BUDGET FILTERED</Text>
+              <Text style={styles.title}>Search Across Top Stores</Text>
+              <TextInput
+                value={shopSearch}
+                onChangeText={setShopSearch}
+                placeholder="Search item (auto typo-fixed, e.g. bloack tee)"
+                placeholderTextColor={LG.slate}
+                style={styles.input}
+              />
+              <TextInput
+                value={shopColor}
+                onChangeText={setShopColor}
+                placeholder="Color priority (optional, e.g. Navy, White)"
+                placeholderTextColor={LG.slate}
+                style={styles.input}
+              />
               <View style={styles.row}>
                 {[1500, 3500, 5000].map((b) => (
                   <TouchableOpacity
@@ -378,118 +981,561 @@ function StyliqMobileApp() {
                   </TouchableOpacity>
                 ))}
               </View>
-              {MOBILE_MARKETPLACES.map((s) => (
-                <TouchableOpacity
-                  key={s.name}
-                  onPress={() => openExternalUrl(s.buildUrl(budget))}
-                  style={[styles.storeBtn, { borderLeftColor: s.color }]}
-                >
-                  <Text style={styles.storeName}>{s.name}</Text>
-                  <Text style={styles.storeSub}>Filtered ≤ ₹{budget.toLocaleString('en-IN')} →</Text>
-                </TouchableOpacity>
-              ))}
+
+              <View style={styles.brandGrid}>
+                {shopMarketplaceLinks.slice(0, 5).map((m) => {
+                  const st = MARKETPLACE_STYLES[m.id] || { bg: LG.mist, accent: LG.ink };
+                  return (
+                    <TouchableOpacity
+                      key={m.id}
+                      onPress={() => openExternalUrl(m.url, m.name)}
+                      style={[styles.marketBtn, { backgroundColor: st.bg, borderColor: st.accent }]}
+                    >
+                      <Text style={[styles.marketBtnTitle, { color: st.accent }]}>{m.name} ↗</Text>
+                      <Text style={styles.marketBtnSub}>{m.budgetHint}</Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+              <Text style={styles.disclaimerText}>
+                Live stock &amp; final checkout price verified directly on partner store.
+              </Text>
             </View>
 
+            {/* Already in Your Closet (Avoid Duplicate Buys) */}
             <View style={styles.card}>
-              <View style={styles.lookHeader}>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.eyebrow}>TIER 2 · ORIGINAL DESIGN HOUSES</Text>
-                  <Text style={styles.title}>D2C &amp; Global Brands</Text>
-                </View>
-                {comparedBrands.length > 0 && (
-                  <TouchableOpacity
-                    onPress={() => setShowCompareModal((v) => !v)}
-                    style={styles.primaryBtn}
-                  >
-                    <Text style={styles.primaryBtnText}>
-                      {showCompareModal ? 'Hide Compare' : `Compare (${comparedBrands.length}/3)`}
+              <Text style={styles.eyebrow}>ALREADY IN YOUR CLOSET ({wardrobe.length})</Text>
+              <Text style={styles.copy}>Owned staples to pair first before buying anything new:</Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.hScroll}>
+                {wardrobe.map((w) => (
+                  <View key={w.id} style={styles.ownedMiniCard}>
+                    <SwatchDot hex={w.colorHex} size={13} />
+                    <Text style={styles.ownedMiniName} numberOfLines={1}>
+                      {w.name}
                     </Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-              <Text style={styles.copy}>
-                Selected for comparison: {comparedBrands.length}/3
-              </Text>
+                  </View>
+                ))}
+              </ScrollView>
+            </View>
 
-              {showCompareModal && comparedBrands.length > 0 && (
-                <View style={styles.compareBox}>
-                  <Text style={styles.eyebrow}>SIDE-BY-SIDE COMPARISON</Text>
-                  {MOBILE_DESIGN_BRANDS.filter((b) => comparedBrands.includes(b.id)).map((b) => (
-                    <View key={b.id} style={styles.subCard}>
-                      <View style={styles.lookHeader}>
-                        <Text style={styles.subCardTitle}>{b.name}</Text>
-                        <Text style={styles.badge}>{b.fit}</Text>
+            {/* High-Leverage Gap Pieces */}
+            {gapCatalogPieces.length > 0 && (
+              <View style={styles.card}>
+                <Text style={styles.eyebrow}>HIGH-LEVERAGE GAP PIECES ≤ ₹{budget}</Text>
+                <Text style={styles.title}>Fill Missing Slots Cleanly</Text>
+                {gapCatalogPieces.map((item) => (
+                  <View key={item.id} style={styles.brandCard}>
+                    <View style={styles.rowBetween}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
+                        <SwatchDot hex={item.colorHex} size={16} />
+                        <View style={{ flex: 1 }}>
+                          <Text style={styles.boldSub} numberOfLines={1}>
+                            {item.name}
+                          </Text>
+                          <Text style={styles.slotLabel}>
+                            {SLOT_LABELS[item.slot]} · Target Band ₹
+                            {item.estimatedRangeInr[0].toLocaleString('en-IN')}–₹
+                            {item.estimatedRangeInr[1].toLocaleString('en-IN')}
+                          </Text>
+                        </View>
                       </View>
-                      <Text style={styles.copy}>{b.dna}</Text>
-                      <Text style={styles.storeSub}>Est. {b.range}</Text>
                     </View>
-                  ))}
-                </View>
-              )}
-
-              {MOBILE_DESIGN_BRANDS.map((b) => {
-                const picked = comparedBrands.includes(b.id);
-                return (
-                  <View key={b.id} style={styles.subCard}>
-                    <View style={styles.lookHeader}>
-                      <Text style={styles.subCardTitle}>{b.name}</Text>
-                      <Text style={styles.badge}>{b.tier}</Text>
-                    </View>
-                    <Text style={styles.copy}>{b.dna}</Text>
-                    <Text style={styles.storeSub}>
-                      Fit: {b.fit} · Est. {b.range}
-                    </Text>
-                    <View style={styles.lookActions}>
+                    <View style={styles.actionRow}>
                       <TouchableOpacity
-                        onPress={() => openExternalUrl(b.url)}
-                        style={styles.primaryBtn}
+                        onPress={() => setShopSearch(item.searchQueryHint || item.name)}
+                        style={styles.darkPillBtn}
                       >
-                        <Text style={styles.primaryBtnText}>Shop ↗</Text>
+                        <Text style={styles.darkPillText}>Load Store Links ↑</Text>
                       </TouchableOpacity>
                       <TouchableOpacity
-                        onPress={() => toggleCompareBrand(b.id)}
-                        style={[styles.secondaryBtn, picked && styles.secondaryBtnActive]}
+                        onPress={() =>
+                          handleSaveSlotToCloset({
+                            name: item.name,
+                            slot: item.slot,
+                            colorFamily: item.colorFamily,
+                            colorHex: item.colorHex,
+                            fabric: item.fabric,
+                            fit: item.fit,
+                            estimatedPriceInr: item.estimatedPriceInr,
+                          })
+                        }
+                        style={styles.secondaryBtnSmall}
                       >
-                        <Text style={[styles.secondaryBtnText, picked && { color: '#FFFFFF' }]}>
-                          {picked ? '✓ Comparing' : '+ Compare'}
+                        <Text style={styles.secondaryBtnText}>+ I own this</Text>
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                ))}
+              </View>
+            )}
+
+            {/* Original Design & Streetwear Houses */}
+            <View style={styles.card}>
+              <Text style={styles.eyebrow}>ORIGINAL DESIGN &amp; STREETWEAR HOUSES</Text>
+              <Text style={styles.title}>D2C &amp; Global Brands</Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.hScroll}>
+                {VIBE_FILTERS.map((v) => (
+                  <TouchableOpacity
+                    key={v}
+                    onPress={() => setBrandVibe(v)}
+                    style={[styles.chip, brandVibe === v && styles.chipActive]}
+                  >
+                    <Text style={[styles.chipText, brandVibe === v && styles.chipTextActive]}>
+                      {v}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+
+              {comparedBrands.length > 0 && (
+                <TouchableOpacity onPress={() => setCompareOpen(true)} style={styles.compareBanner}>
+                  <Text style={styles.compareBannerText}>
+                    Compare Selected Brands ({comparedBrands.length}/3) → Tap to Open
+                  </Text>
+                </TouchableOpacity>
+              )}
+
+              {filteredBrands.map((brand) => {
+                const isCompared = comparedBrandIds.includes(brand.id);
+                return (
+                  <View
+                    key={brand.id}
+                    style={[
+                      styles.brandCard,
+                      { borderLeftWidth: 4, borderLeftColor: brand.accentHex },
+                    ]}
+                  >
+                    <View style={styles.rowBetween}>
+                      <View style={{ flex: 1 }}>
+                        <Text style={styles.brandName}>{brand.name}</Text>
+                        <Text style={styles.brandTier}>
+                          {brand.originTier} · {brand.fitProfile} · Est. ₹
+                          {brand.estPriceRangeInr[0].toLocaleString('en-IN')}–₹
+                          {brand.estPriceRangeInr[1].toLocaleString('en-IN')}
+                        </Text>
+                      </View>
+                      <TouchableOpacity
+                        onPress={() =>
+                          setComparedBrandIds((prev) =>
+                            prev.includes(brand.id)
+                              ? prev.filter((x) => x !== brand.id)
+                              : prev.length >= 3
+                              ? [...prev.slice(1), brand.id]
+                              : [...prev, brand.id]
+                          )
+                        }
+                        style={[styles.miniTab, isCompared && styles.miniTabActive]}
+                      >
+                        <Text style={[styles.miniTabText, isCompared && styles.miniTabTextActive]}>
+                          {isCompared ? '✓ Comparing' : '+ Compare'}
                         </Text>
                       </TouchableOpacity>
                     </View>
+                    <Text style={styles.copy}>{brand.designDna}</Text>
+                    <TouchableOpacity
+                      onPress={() =>
+                        openExternalUrl(
+                          brand.buildSearchUrl(normalizeSearchQuery(shopSearch || 'overshirt')),
+                          brand.name
+                        )
+                      }
+                      style={styles.darkPillBtn}
+                    >
+                      <Text style={styles.darkPillText}>
+                        Shop ≤ ₹{budget.toLocaleString('en-IN')} ↗
+                      </Text>
+                    </TouchableOpacity>
                   </View>
                 );
               })}
             </View>
           </>
         )}
+
+        {/* ================= 3. CLOSET ================= */}
+        {tab === 'closet' && (
+          <>
+            <View style={styles.card}>
+              <Text style={styles.eyebrow}>1-TAP STARTER CAPSULE PRESETS</Text>
+              <Text style={styles.title}>Seed Closet in Seconds</Text>
+              <Text style={styles.copy}>
+                Tap essentials you own to immediately recalculate 0-Gap / 1-Gap looks in Today.
+              </Text>
+              <View style={styles.row}>
+                {STARTER_CAPSULE_PRESETS.map((preset) => {
+                  const owned = wardrobe.some(
+                    (w) => w.name.toLowerCase() === preset.item.name.toLowerCase()
+                  );
+                  return (
+                    <TouchableOpacity
+                      key={preset.id}
+                      disabled={owned}
+                      onPress={() => handleAddPreset(preset)}
+                      style={[
+                        styles.presetChip,
+                        owned && { borderColor: LG.green, backgroundColor: LG.greenSoft },
+                      ]}
+                    >
+                      <SwatchDot hex={preset.item.colorHex} size={12} />
+                      <Text style={styles.presetChipText}>
+                        {preset.label} {owned ? '✓' : '+'}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            </View>
+
+            {/* Remix Result Panel */}
+            {activeRemixAnchor && remixResult && (
+              <View style={styles.gapPanel}>
+                <View style={styles.rowBetween}>
+                  <Text style={styles.eyebrow}>PIECE REMIX ENGINE</Text>
+                  <TouchableOpacity onPress={() => setRemixItemId(null)}>
+                    <Text style={styles.linkInline}>Close Remix</Text>
+                  </TouchableOpacity>
+                </View>
+                <Text style={styles.boldSub}>
+                  {remixResult.remixes.length} Outfits Around {activeRemixAnchor.name}
+                </Text>
+                {remixResult.remixes.map((rm) => (
+                  <View key={rm.recommendation.id} style={styles.subPanel}>
+                    <Text style={styles.microBlue}>{rm.vibeLabel}</Text>
+                    <Text style={styles.boldSub}>{rm.recommendation.title}</Text>
+                    <Text style={styles.copy}>
+                      {rm.recommendation.slots.map((s) => s.name).join(' + ')}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            )}
+
+            <View style={styles.card}>
+              <View style={styles.rowBetween}>
+                <Text style={styles.eyebrow}>YOUR CLOSET · {wardrobe.length} ITEMS</Text>
+                {hasSampleItems ? (
+                  <TouchableOpacity
+                    onPress={() => setWardrobe((prev) => prev.filter((i) => !i.isSample))}
+                  >
+                    <Text style={styles.removeText}>Clear Samples</Text>
+                  </TouchableOpacity>
+                ) : (
+                  <TouchableOpacity onPress={() => setWardrobe(SAMPLE_STARTER_WARDROBE)}>
+                    <Text style={styles.linkInline}>Restore Samples</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+              <Text style={styles.title}>Search &amp; Manage Pieces</Text>
+
+              <TextInput
+                value={closetSearch}
+                onChangeText={setClosetSearch}
+                placeholder="Filter closet by name…"
+                placeholderTextColor={LG.slate}
+                style={styles.input}
+              />
+
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.hScroll}>
+                {CLOSET_SLOTS.map((s) => (
+                  <TouchableOpacity
+                    key={s.id}
+                    onPress={() => setClosetSlotFilter(s.id)}
+                    style={[styles.chip, closetSlotFilter === s.id && styles.chipActive]}
+                  >
+                    <Text
+                      style={[styles.chipText, closetSlotFilter === s.id && styles.chipTextActive]}
+                    >
+                      {s.label}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+
+              <View style={styles.addRow}>
+                <TextInput
+                  value={newPieceName}
+                  onChangeText={setNewPieceName}
+                  placeholder="Add piece (e.g. Navy Overshirt)"
+                  placeholderTextColor={LG.slate}
+                  style={styles.inputInline}
+                />
+                <TouchableOpacity onPress={handleAddCustomPiece} style={styles.addBtn}>
+                  <Text style={styles.addBtnText}>Add</Text>
+                </TouchableOpacity>
+              </View>
+
+              {filteredCloset.map((item) => (
+                <View key={item.id} style={styles.closetRow}>
+                  <SwatchDot hex={item.colorHex} size={18} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.slotName}>{item.name}</Text>
+                    <Text style={styles.slotLabel}>
+                      {SLOT_LABELS[item.slot]} · {item.fabric} · Worn {item.wearCount}×
+                    </Text>
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => setRemixItemId(item.id)}
+                    style={styles.miniTab}
+                  >
+                    <Text style={styles.miniTabText}>Remix ↻</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => setWardrobe((prev) => prev.filter((x) => x.id !== item.id))}
+                  >
+                    <Text style={styles.removeText}>Remove</Text>
+                  </TouchableOpacity>
+                </View>
+              ))}
+            </View>
+          </>
+        )}
+
+        {/* ================= 4. ACCOUNT & CALIBRATION ================= */}
+        {tab === 'account' && (
+          <>
+            <VisualCalibrationCard
+              profile={profile}
+              onUpdate={(patch) => setProfile((p) => ({ ...p, ...patch, onboardingCompleted: true }))}
+            />
+
+            {/* Presentation & Fit Preferences */}
+            <View style={styles.card}>
+              <Text style={styles.eyebrow}>FIT &amp; PRESENTATION PREFERENCES</Text>
+              <Text style={styles.subHeading}>STYLE PRESENTATION</Text>
+              <View style={styles.row}>
+                {(['menswear', 'womenswear', 'androgynous', 'fluid'] as PresentationStyle[]).map(
+                  (pStyle) => (
+                    <TouchableOpacity
+                      key={pStyle}
+                      onPress={() => setProfile((p) => ({ ...p, presentation: pStyle }))}
+                      style={[styles.chip, profile.presentation === pStyle && styles.chipActive]}
+                    >
+                      <Text
+                        style={[
+                          styles.chipText,
+                          profile.presentation === pStyle && styles.chipTextActive,
+                        ]}
+                      >
+                        {pStyle}
+                      </Text>
+                    </TouchableOpacity>
+                  )
+                )}
+              </View>
+
+              <Text style={styles.subHeading}>PREFERRED FIT</Text>
+              <View style={styles.row}>
+                {(['slim', 'tailored', 'relaxed', 'oversized'] as FitPreference[]).map((fitOpt) => {
+                  const active = profile.preferredFits.includes(fitOpt);
+                  return (
+                    <TouchableOpacity
+                      key={fitOpt}
+                      onPress={() =>
+                        setProfile((p) => ({
+                          ...p,
+                          preferredFits: active && p.preferredFits.length > 1
+                            ? p.preferredFits.filter((x) => x !== fitOpt)
+                            : [...new Set([...p.preferredFits, fitOpt])],
+                        }))
+                      }
+                      style={[styles.chip, active && styles.chipActive]}
+                    >
+                      <Text style={[styles.chipText, active && styles.chipTextActive]}>
+                        {fitOpt}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            </View>
+
+            {/* Saved Looks */}
+            <View style={styles.card}>
+              <Text style={styles.eyebrow}>SAVED LOOKS · {savedLooks.length}</Text>
+              {savedLooks.length === 0 ? (
+                <Text style={styles.copy}>Tap Save on any Today brief to bookmark it here.</Text>
+              ) : (
+                savedLooks.map((rec) => (
+                  <View key={rec.id} style={styles.closetRow}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.slotName}>{rec.title}</Text>
+                      <Text style={styles.slotLabel}>{rec.colorStory}</Text>
+                    </View>
+                    <TouchableOpacity onPress={() => handleToggleSaveLook(rec)}>
+                      <Text style={styles.removeText}>Remove</Text>
+                    </TouchableOpacity>
+                  </View>
+                ))
+              )}
+            </View>
+
+            {/* Auth Panel */}
+            <NativeAuthPanel
+              user={authUser}
+              onAuthSuccess={(u) => setAuthUser(u)}
+              onSignOut={() => setAuthUser(null)}
+            />
+
+            {/* Early Beta Waitlist */}
+            <View style={styles.card}>
+              <Text style={styles.eyebrow}>EARLY BETA WAITLIST · {waitlist.length} JOINED</Text>
+              <View style={styles.addRow}>
+                <TextInput
+                  value={waitEmail}
+                  onChangeText={setWaitEmail}
+                  placeholder="you@example.com"
+                  placeholderTextColor={LG.slate}
+                  autoCapitalize="none"
+                  keyboardType="email-address"
+                  style={styles.inputInline}
+                />
+                <TouchableOpacity onPress={handleJoinWaitlist} style={styles.addBtn}>
+                  <Text style={styles.addBtnText}>Join</Text>
+                </TouchableOpacity>
+              </View>
+              {waitMsg ? <Text style={[styles.copy, { color: LG.sapphire }]}>{waitMsg}</Text> : null}
+            </View>
+
+            {/* Beta Funnel + DPDP Controls */}
+            <View style={styles.card}>
+              <View style={styles.rowBetween}>
+                <Text style={styles.eyebrow}>BETA FUNNEL &amp; DATA CONTROLS</Text>
+                {mismatchReports.length > 0 && (
+                  <TouchableOpacity onPress={() => setMismatchReports([])}>
+                    <Text style={styles.linkInline}>Clear Flags ({mismatchReports.length})</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+              <Text style={styles.copy}>
+                Worn Today: {funnel.wornTodayCount} · Useful Rate:{' '}
+                {funnel.checkinTotal > 0 ? `${funnel.usefulRatePct}%` : '—'} · Gap Clicks:{' '}
+                {funnel.gapFillClicks} · Mismatch Flags: {mismatchReports.length}
+              </Text>
+              <View style={styles.actionRow}>
+                <TouchableOpacity
+                  onPress={() => setInfoModal('privacy')}
+                  style={styles.secondaryBtnSmall}
+                >
+                  <Text style={styles.secondaryBtnText}>Privacy Policy (DPDP)</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => setExportOpen(true)}
+                  style={styles.secondaryBtnSmall}
+                >
+                  <Text style={styles.secondaryBtnText}>Export JSON</Text>
+                </TouchableOpacity>
+                {!confirmDeleteAll ? (
+                  <TouchableOpacity
+                    onPress={() => setConfirmDeleteAll(true)}
+                    style={[styles.secondaryBtnSmall, { borderColor: LG.red }]}
+                  >
+                    <Text style={[styles.secondaryBtnText, { color: LG.red }]}>Reset All Data</Text>
+                  </TouchableOpacity>
+                ) : (
+                  <TouchableOpacity
+                    onPress={handleDeleteAllLocalData}
+                    style={[styles.primaryBtnSmall, { backgroundColor: LG.red }]}
+                  >
+                    <Text style={styles.primaryBtnText}>Confirm Erase</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+            </View>
+          </>
+        )}
       </ScrollView>
 
-      {/* Fixed 5-Tab Bottom Bar */}
-      <View style={styles.bottomNav}>
+      {/* Modals */}
+      <OutfitDetailModal
+        look={inspectedLook}
+        currency={profile.currency}
+        onClose={() => setInspectedLookId(null)}
+        onSwapSlot={handleSwapSlot}
+      />
+
+      <ProUpgradeModal
+        visible={proModalOpen}
+        closetCount={wardrobe.length}
+        onClose={() => setProModalOpen(false)}
+      />
+
+      {infoModal && (
+        <HowItWorksModal
+          visible
+          initialTab={infoModal}
+          onClose={() => setInfoModal(null)}
+        />
+      )}
+
+      <ExportJsonModal
+        visible={exportOpen}
+        jsonString={JSON.stringify({ profile, wardrobe, savedLooks, mismatchReports }, null, 2)}
+        onClose={() => setExportOpen(false)}
+      />
+
+      {/* Brand Compare Modal */}
+      <Modal
+        visible={compareOpen}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setCompareOpen(false)}
+      >
+        <View style={styles.modalBackdrop}>
+          <View style={styles.modalCard}>
+            <View style={styles.rowBetween}>
+              <Text style={styles.title}>Compare Selected Brands</Text>
+              <TouchableOpacity onPress={() => setCompareOpen(false)}>
+                <Text style={styles.linkInline}>Close</Text>
+              </TouchableOpacity>
+            </View>
+            <ScrollView style={{ marginTop: 12 }}>
+              {comparedBrands.map((b) => (
+                <View key={b.id} style={styles.brandCard}>
+                  <Text style={styles.brandName}>{b.name}</Text>
+                  <Text style={styles.copy}>Fit: {b.fitProfile}</Text>
+                  <Text style={styles.copy}>
+                    Sweet Spot: Est. ₹{b.estPriceRangeInr[0].toLocaleString('en-IN')}–₹
+                    {b.estPriceRangeInr[1].toLocaleString('en-IN')}
+                  </Text>
+                  <Text style={styles.copy}>Best For: {b.bestOccasion}</Text>
+                  <TouchableOpacity
+                    onPress={() =>
+                      openExternalUrl(
+                        b.buildSearchUrl(normalizeSearchQuery(shopSearch || 'overshirt')),
+                        b.name
+                      )
+                    }
+                    style={styles.darkPillBtn}
+                  >
+                    <Text style={styles.darkPillText}>
+                      Shop ≤ ₹{budget.toLocaleString('en-IN')} ↗
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              ))}
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
+
+      {/* Streamlined 4-Tab Native Bottom Bar */}
+      <View style={styles.bottomBar}>
         {(
           [
-            { id: 'style', label: 'Fit Lab' },
-            { id: 'groom', label: 'Groom Lab' },
+            { id: 'today', label: 'Today' },
             { id: 'shop', label: 'Shop Smart' },
-            { id: 'color', label: 'Color IQ' },
-            { id: 'wardrobe', label: 'Closet' },
-          ] as const
+            { id: 'closet', label: 'Closet' },
+            { id: 'account', label: 'Account' },
+          ] as Array<{ id: MobileTab; label: string }>
         ).map((item) => {
           const active = tab === item.id;
           return (
             <TouchableOpacity
               key={item.id}
               onPress={() => setTab(item.id)}
-              style={[styles.navItem, item.id === 'shop' && styles.navHighlight]}
+              style={[styles.tabBtn, active && styles.tabBtnActive]}
             >
-              <Text
-                style={[
-                  styles.navText,
-                  active && styles.navTextActive,
-                  item.id === 'shop' && styles.navHighlightText,
-                ]}
-              >
-                {item.label}
-              </Text>
+              <Text style={[styles.tabText, active && styles.tabTextActive]}>{item.label}</Text>
             </TouchableOpacity>
           );
         })}
@@ -507,171 +1553,331 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#FFFFFF' },
+  root: { flex: 1, backgroundColor: LG.mist },
   header: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    justifyContent: 'space-between',
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    backgroundColor: LG.bg,
     borderBottomWidth: 1,
-    borderBottomColor: '#E2E8F0',
-    backgroundColor: '#FFFFFF',
+    borderBottomColor: LG.border,
   },
-  logo: { fontSize: 18, fontWeight: '800', letterSpacing: 3, color: '#09090B' },
-  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  badge: { fontSize: 11, fontWeight: '700', color: '#2563EB' },
-  savedPill: {
-    fontSize: 11,
-    fontWeight: '600',
-    color: '#09090B',
-    backgroundColor: '#F4F6FA',
+  logo: { fontSize: 18, fontWeight: '800', letterSpacing: 2.2, color: LG.ink },
+  trustSub: { fontSize: 10, color: LG.slate, marginTop: 1 },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  infoPillBtn: {
+    backgroundColor: LG.mist,
+    borderWidth: 1,
+    borderColor: LG.border,
     paddingHorizontal: 8,
     paddingVertical: 4,
-    borderRadius: 10,
+    borderRadius: 999,
   },
-  body: { padding: 16, gap: 14, paddingBottom: 96 },
+  infoPillText: { fontSize: 10, fontWeight: '700', color: LG.ink },
+  badge: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: LG.sapphire,
+    backgroundColor: LG.sapphireSoft,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 999,
+  },
+  savedPillBtn: {
+    backgroundColor: LG.ink,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: 999,
+  },
+  savedPillText: { fontSize: 10, fontWeight: '700', color: '#FFFFFF' },
+  body: { padding: 14, gap: 12, paddingBottom: 92 },
   statusPill: {
-    backgroundColor: '#F4F6FA',
+    alignSelf: 'flex-start',
+    backgroundColor: LG.bg,
+    borderColor: LG.border,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 12,
-    padding: 10,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
   },
-  statusText: { fontSize: 12, color: '#525866', fontWeight: '500' },
+  statusText: { fontSize: 10, fontWeight: '600', color: LG.slate },
   card: {
-    backgroundColor: '#F4F6FA',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    backgroundColor: LG.bg,
     borderRadius: 18,
     padding: 16,
-    gap: 10,
-  },
-  lookCard: {
-    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 18,
-    padding: 16,
-    gap: 10,
+    borderColor: LG.border,
   },
-  lookHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 },
-  lookTitle: { fontSize: 17, fontWeight: '700', color: '#09090B', marginTop: 2 },
-  priceBadge: { fontSize: 13, fontWeight: '700', color: '#2563EB' },
-  slotList: { gap: 6, paddingTop: 4 },
-  slotRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  swatch: { width: 14, height: 14, borderRadius: 7, borderWidth: 1, borderColor: '#CBD5E1' },
-  slotName: { flex: 1, fontSize: 12, fontWeight: '500', color: '#09090B' },
-  ownedTag: { fontSize: 11, fontWeight: '700', color: '#16A34A' },
-  buyTag: { fontSize: 11, fontWeight: '600', color: '#2563EB' },
-  lookActions: { flexDirection: 'row', gap: 8, marginTop: 4 },
-  primaryBtn: {
-    backgroundColor: '#2563EB',
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
+  eyebrow: { fontSize: 10, fontWeight: '700', letterSpacing: 1.3, color: LG.sapphire },
+  title: { fontSize: 20, fontWeight: '800', color: LG.ink, marginTop: 3 },
+  lookTitle: { fontSize: 21, fontWeight: '800', color: LG.ink, marginTop: 8 },
+  copy: { fontSize: 12, lineHeight: 18, color: LG.slate, marginTop: 4 },
+  boldSub: { fontSize: 13, fontWeight: '700', color: LG.ink, marginTop: 3 },
+  boldInline: { fontWeight: '700', color: LG.ink },
+  microBlue: { fontSize: 10, fontWeight: '800', color: LG.sapphire, letterSpacing: 1 },
+  subHeading: {
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.1,
+    color: LG.sapphire,
+    marginTop: 12,
+    marginBottom: 4,
   },
-  primaryBtnText: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
-  secondaryBtn: {
-    backgroundColor: '#F4F6FA',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  secondaryBtnActive: { backgroundColor: '#09090B', borderColor: '#09090B' },
-  secondaryBtnText: { color: '#09090B', fontSize: 12, fontWeight: '600' },
-  eyebrow: { fontSize: 10, fontWeight: '700', color: '#2563EB', letterSpacing: 1.2 },
-  title: { fontSize: 21, fontWeight: '800', color: '#09090B' },
-  copy: { fontSize: 13, color: '#525866', lineHeight: 19 },
-  hScroll: { flexDirection: 'row', marginVertical: 2 },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 2 },
+  hScroll: { marginTop: 10 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
+  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   chip: {
     paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 20,
-    backgroundColor: '#FFFFFF',
+    paddingVertical: 7,
+    borderRadius: 999,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: LG.border,
+    backgroundColor: LG.mist,
     marginRight: 6,
   },
-  chipActive: { backgroundColor: '#2563EB', borderColor: '#2563EB' },
-  chipText: { fontSize: 12, fontWeight: '600', color: '#525866' },
+  chipActive: { backgroundColor: LG.sapphire, borderColor: LG.sapphire },
+  chipText: { fontSize: 12, fontWeight: '600', color: LG.ink },
   chipTextActive: { color: '#FFFFFF' },
-  subCard: {
-    backgroundColor: '#FFFFFF',
+  contextRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
+  contextPill: {
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: LG.mist,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 14,
-    padding: 12,
-    gap: 6,
+    borderColor: LG.border,
   },
-  subCardRow: {
-    backgroundColor: '#FFFFFF',
+  contextPillText: { fontSize: 11, fontWeight: '700', color: LG.ink },
+  ownedMetaBadge: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: LG.sapphire,
+    backgroundColor: LG.sapphireSoft,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
+  },
+  rotationCue: { fontSize: 11, color: LG.slate, flexShrink: 1, textAlign: 'right' },
+  lookTabsRow: { flexDirection: 'row', gap: 6, marginTop: 10 },
+  miniTab: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 999,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 14,
+    borderColor: LG.border,
+    backgroundColor: LG.bg,
+  },
+  miniTabActive: { backgroundColor: LG.ink, borderColor: LG.ink },
+  miniTabText: { fontSize: 11, fontWeight: '600', color: LG.slate },
+  miniTabTextActive: { color: '#FFFFFF' },
+  actionRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
+  primaryBtn: {
+    marginTop: 12,
+    backgroundColor: LG.sapphire,
+    borderRadius: 999,
+    paddingVertical: 11,
+    alignItems: 'center',
+  },
+  primaryBtnSmall: {
+    backgroundColor: LG.sapphire,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+  },
+  primaryBtnText: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
+  secondaryBtnSmall: {
+    backgroundColor: LG.mist,
+    borderColor: LG.border,
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  secondaryBtnActive: { backgroundColor: LG.ink, borderColor: LG.ink },
+  secondaryBtnText: { fontSize: 12, fontWeight: '700', color: LG.ink },
+  subPanel: {
+    marginTop: 12,
     padding: 12,
+    borderRadius: 14,
+    backgroundColor: LG.mist,
+    borderWidth: 1,
+    borderColor: LG.border,
+  },
+  slotRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6 },
+  slotLabel: { fontSize: 10, color: LG.slate },
+  slotName: { fontSize: 13, fontWeight: '600', color: LG.ink },
+  ownedTag: { fontSize: 10, fontWeight: '800', color: LG.green },
+  buyTag: { fontSize: 10, fontWeight: '800', color: LG.sapphire },
+  swatchRow: { flexDirection: 'row', gap: 10, marginVertical: 8 },
+  gapPanel: {
+    marginTop: 12,
+    padding: 14,
+    borderRadius: 14,
+    backgroundColor: LG.sapphireSoft,
+    borderWidth: 1,
+    borderColor: '#BFDBFE',
+  },
+  bandText: { fontSize: 11, fontWeight: '700', color: LG.sapphire, marginTop: 6 },
+  darkPillBtn: {
+    marginTop: 6,
+    alignSelf: 'flex-start',
+    backgroundColor: LG.ink,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 999,
+  },
+  darkPillText: { color: '#FFFFFF', fontSize: 11, fontWeight: '700' },
+  storeGrid: { gap: 8, marginTop: 10 },
+  storeBox: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    backgroundColor: LG.bg,
+    borderWidth: 1,
+    borderColor: LG.border,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+  storeBoxName: { fontSize: 12, fontWeight: '700', color: LG.ink },
+  flagText: { fontSize: 11, fontWeight: '600', color: LG.slate },
+  disclaimerText: { fontSize: 10, color: LG.slate, marginTop: 8 },
+  linkInline: { fontSize: 12, fontWeight: '700', color: LG.sapphire },
+  checkinRow: {
+    marginTop: 14,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: LG.border,
     gap: 8,
   },
-  subCardTitle: { fontSize: 14, fontWeight: '700', color: '#09090B' },
-  swatchRow: { flexDirection: 'row', gap: 12, marginTop: 6 },
-  swatchItem: { alignItems: 'center', gap: 4 },
-  bigSwatch: { width: 28, height: 28, borderRadius: 14, borderWidth: 1, borderColor: '#CBD5E1' },
-  swatchLabel: { fontSize: 11, color: '#525866' },
-  addRow: { flexDirection: 'row', gap: 8 },
+  checkinPrompt: { fontSize: 12, color: LG.slate },
+  checkinBtns: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   input: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
+    marginTop: 10,
+    height: 44,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: LG.border,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    backgroundColor: LG.mist,
+    color: LG.ink,
+    fontSize: 13,
+  },
+  brandGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
+  marketBtn: {
+    width: '48%',
+    borderRadius: 14,
+    borderWidth: 1,
+    padding: 11,
+  },
+  marketBtnTitle: { fontSize: 13, fontWeight: '800' },
+  marketBtnSub: { fontSize: 10, color: LG.slate, marginTop: 2 },
+  ownedMiniCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    borderRadius: 12,
+    backgroundColor: LG.mist,
+    borderWidth: 1,
+    borderColor: LG.border,
+    marginRight: 8,
+    maxWidth: 180,
+  },
+  ownedMiniName: { fontSize: 12, fontWeight: '600', color: LG.ink },
+  compareBanner: {
+    marginTop: 10,
+    backgroundColor: LG.sapphire,
+    padding: 10,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  compareBannerText: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
+  brandCard: {
+    marginTop: 10,
+    backgroundColor: LG.mist,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: LG.border,
+    padding: 12,
+  },
+  brandName: { fontSize: 15, fontWeight: '800', color: LG.ink },
+  brandTier: { fontSize: 10, fontWeight: '700', color: LG.slate, marginTop: 2 },
+  presetChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: LG.border,
+    backgroundColor: LG.bg,
+  },
+  presetChipText: { fontSize: 11, fontWeight: '600', color: LG.ink },
+  addRow: { flexDirection: 'row', gap: 8, marginTop: 10 },
+  inputInline: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: LG.border,
     borderRadius: 12,
     paddingHorizontal: 12,
     height: 42,
+    backgroundColor: LG.mist,
+    color: LG.ink,
     fontSize: 13,
-    color: '#09090B',
   },
-  removeText: { fontSize: 12, fontWeight: '600', color: '#DC2626' },
-  storeBtn: {
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderLeftWidth: 4,
+  addBtn: {
+    backgroundColor: LG.sapphire,
     borderRadius: 12,
-    padding: 12,
+    paddingHorizontal: 16,
+    justifyContent: 'center',
+  },
+  addBtnText: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
+  closetRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: LG.border,
+  },
+  removeText: { fontSize: 11, fontWeight: '700', color: LG.red },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(9,9,11,0.45)',
+    justifyContent: 'flex-end',
+  },
+  modalCard: {
+    maxHeight: '80%',
+    backgroundColor: LG.bg,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: 18,
+  },
+  bottomBar: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    flexDirection: 'row',
+    backgroundColor: LG.bg,
+    borderTopWidth: 1,
+    borderTopColor: LG.border,
+    paddingHorizontal: 8,
+    paddingVertical: 8,
+    gap: 6,
+  },
+  tabBtn: {
+    flex: 1,
+    paddingVertical: 10,
+    borderRadius: 999,
     alignItems: 'center',
   },
-  storeName: { fontSize: 14, fontWeight: '700', color: '#09090B' },
-  storeSub: { fontSize: 12, color: '#525866' },
-  compareBox: {
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#2563EB',
-    borderRadius: 14,
-    padding: 12,
-    gap: 8,
-  },
-  bottomNav: {
-    flexDirection: 'row',
-    borderTopWidth: 1,
-    borderTopColor: '#E2E8F0',
-    backgroundColor: '#FFFFFF',
-    paddingVertical: 8,
-    paddingHorizontal: 6,
-  },
-  navItem: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 8 },
-  navHighlight: { backgroundColor: '#2563EB', borderRadius: 14 },
-  navText: { fontSize: 10, fontWeight: '600', color: '#525866' },
-  navTextActive: { color: '#2563EB', fontWeight: '700' },
-  navHighlightText: { color: '#FFFFFF', fontWeight: '700' },
+  tabBtnActive: { backgroundColor: LG.sapphire },
+  tabText: { fontSize: 11, fontWeight: '700', color: LG.slate },
+  tabTextActive: { color: '#FFFFFF' },
 });

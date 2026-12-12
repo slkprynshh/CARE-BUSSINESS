@@ -15,6 +15,7 @@ import { CATALOG_ITEMS, OCCASION_OPTIONS } from '../data/catalog';
 import { BrandVibe, DESIGN_BRANDS } from '../data/designBrands';
 import { buildMultiStoreSearchLinks, MARKETPLACE_META } from '../lib/marketplaces';
 import { formatMoney, SLOT_LABELS } from '../lib/storage';
+import { ColorSwatch } from './ColorSwatch';
 import {
   CatalogItem,
   CrossStoreProductMatch,
@@ -384,11 +385,7 @@ export const ShopSmartView: React.FC<ShopSmartViewProps> = ({
               {activeSearchTarget && (
                 <span className="inline-flex items-center gap-2 text-xs text-[#52524E] bg-[#F7F7F5] px-3 py-1.5 rounded-full border border-[#E2E2DC]">
                   {activeSearchTarget.colorHex && (
-                    <span
-                      className="w-3.5 h-3.5 rounded-full border border-[#C9C9C0]"
-                      style={{ backgroundColor: activeSearchTarget.colorHex }}
-                      aria-hidden="true"
-                    />
+                    <ColorSwatch hex={activeSearchTarget.colorHex} label={activeSearchTarget.name} size="xs" />
                   )}
                   <span>Loaded: {activeSearchTarget.name}</span>
                 </span>
@@ -808,11 +805,7 @@ export const ShopSmartView: React.FC<ShopSmartViewProps> = ({
                     key={item.id}
                     className="shrink-0 w-64 lg:w-auto snap-start bg-[#F7F7F5] border border-[#E2E2DC] rounded-2xl p-4 flex items-start gap-3"
                   >
-                    <span
-                      className="w-5 h-5 mt-0.5 shrink-0 border border-[#C9C9C0] rounded-full"
-                      style={{ backgroundColor: item.colorHex }}
-                      aria-hidden="true"
-                    />
+                    <ColorSwatch hex={item.colorHex} label={item.colorFamily} size="md" className="mt-0.5" />
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-[#141413] truncate">{item.name}</p>
                       <p className="text-xs text-[#6E6E68]">
@@ -961,10 +954,11 @@ export const ShopSmartView: React.FC<ShopSmartViewProps> = ({
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start gap-3.5 min-w-0">
-                          <span
-                            className="w-8 h-8 mt-0.5 shrink-0 border border-[#C9C9C0] rounded-xl"
-                            style={{ backgroundColor: item.colorHex }}
-                            aria-hidden="true"
+                          <ColorSwatch
+                            hex={item.colorHex}
+                            label={item.colorFamily}
+                            size="md"
+                            className="w-8 h-8 mt-0.5 rounded-xl"
                           />
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5 mb-1">
@@ -1233,10 +1227,7 @@ export const ShopSmartView: React.FC<ShopSmartViewProps> = ({
                   className="p-4 rounded-2xl border border-[#E2E2DC] bg-[#F7F7F5]/60 space-y-2"
                 >
                   <div className="flex items-center gap-2">
-                    <span
-                      className="w-4 h-4 rounded-full border border-[#C9C9C0]"
-                      style={{ backgroundColor: item.colorHex }}
-                    />
+                    <ColorSwatch hex={item.colorHex} label={item.colorFamily} size="sm" />
                     <span className="text-[11px] font-semibold text-[#6E6E68]">
                       {SLOT_LABELS[item.slot]}
                     </span>

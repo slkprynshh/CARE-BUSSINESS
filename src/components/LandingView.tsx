@@ -1,8 +1,35 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, Check, Scissors, Shirt, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  ExternalLink,
+  Flag,
+  Layers,
+  Moon,
+  Plus,
+  RefreshCw,
+  Scissors,
+  Shirt,
+  Sparkles,
+  Sun,
+  Thermometer,
+} from 'lucide-react';
 import { EDITORIAL_IMAGES } from '../data/catalog';
 import { DESIGN_BRANDS } from '../data/designBrands';
-import { AppView, OccasionId, WaitlistEntry } from '../types/styliq';
+import { trackBetaEvent } from '../lib/analytics';
+import { normalizeSearchQuery } from '../lib/marketplaces';
+import {
+  getRotationBadgeText,
+  loadDailyContext,
+  loadMismatchReports,
+  loadWornHistory,
+  saveDailyContext,
+  saveMismatchReports,
+  saveWornHistory,
+  STARTER_CAPSULE_PRESETS,
+} from '../lib/retention';
+import { AppView, OccasionId, WaitlistEntry, WardrobeItem } from '../types/styliq';
+import { ColorSwatch } from './ColorSwatch';
 import { EditorialImage } from './EditorialImage';
 import { PlatformButton, PlatformId } from './PlatformButton';
 
@@ -11,9 +38,13 @@ interface LandingViewProps {
   onQuickOccasion: (occasion: OccasionId) => void;
   waitlist: WaitlistEntry[];
   onJoinWaitlist: (entry: WaitlistEntry) => void;
+  wardrobe?: WardrobeItem[];
+  onAddWardrobeItem?: (item: Omit<WardrobeItem, 'id' | 'createdAt'>) => void;
 }
 
-type HeroVibeId = 'streetwear' | 'date_night' | 'everyday_clean';
+type RoutineHeroVibeId = 'everyday_casual' | 'streetwear' | 'minimalist_clean';
+type OccasionHeroVibeId = 'date_night' | 'campus_structured' | 'special_occasion';
+type HeroVibeId = RoutineHeroVibeId | OccasionHeroVibeId;
 
 const HERO_VIBES: Record<
   HeroVibeId,
@@ -24,22 +55,50 @@ const HERO_VIBES: Record<
     alt: string;
     groomingTip: string;
     outfit: string;
-    estTotalInr: number;
+    estBand: string;
     palette: Array<{ name: string; hex: string }>;
   }
 > = {
+  everyday_casual: {
+    label: 'Everyday Casual',
+    occasion: 'weekend_smart',
+    image: EDITORIAL_IMAGES.hero,
+    alt: 'Relaxed everyday casual breathable tee and straight-fit trousers',
+    groomingTip: 'Clean natural hair texture + matte SPF 50 + fresh citrus-cedar daytime scent.',
+    outfit: 'Heavyweight cotton tee + relaxed slate chinos + clean everyday white sneakers',
+    estBand: 'Target Band: ₹2,100 – ₹2,800',
+    palette: [
+      { name: 'Crisp White', hex: '#FFFFFF' },
+      { name: 'Cool Slate', hex: '#525866' },
+      { name: 'Jet Ink', hex: '#09090B' },
+    ],
+  },
   streetwear: {
-    label: 'Streetwear',
+    label: 'Oversized Street',
     occasion: 'weekend_smart',
     image: EDITORIAL_IMAGES.hero,
     alt: 'Relaxed street-ready indigo and linen smart-casual look',
     groomingTip: 'Textured crop or natural volume + matte clay finish; fresh citrus-wood scent.',
     outfit: 'Boxy heavy cotton tee + relaxed charcoal cargos + clean low-top sneakers',
-    estTotalInr: 2890,
+    estBand: 'Target Band: ₹2,400 – ₹3,100',
     palette: [
-      { name: 'Ink', hex: '#09090B' },
+      { name: 'Jet Ink', hex: '#09090B' },
       { name: 'Sapphire', hex: '#2563EB' },
-      { name: 'Ice', hex: '#F4F6FA' },
+      { name: 'Ice Mist', hex: '#F4F6FA' },
+    ],
+  },
+  minimalist_clean: {
+    label: 'Minimalist Clean',
+    occasion: 'weekend_smart',
+    image: EDITORIAL_IMAGES.womenSmart,
+    alt: 'Minimalist structured layer over neutral knit and wide-leg trousers',
+    groomingTip: 'Low-maintenance natural part + matte SPF 50 + subtle clean-musk mist.',
+    outfit: 'Unstructured cotton overshirt + breathable crew knit + wide-leg slate trousers',
+    estBand: 'Target Band: ₹2,500 – ₹3,200',
+    palette: [
+      { name: 'Electric Navy', hex: '#1E3A8A' },
+      { name: 'Liquid Silver', hex: '#E2E8F0' },
+      { name: 'Crisp White', hex: '#FFFFFF' },
     ],
   },
   date_night: {
@@ -49,32 +108,74 @@ const HERO_VIBES: Record<
     alt: 'Breathable crisp shirt paired with tailored dark trousers',
     groomingTip: 'Clean side-part or soft waves + crisp neckline/beard trim + warm amber scent.',
     outfit: 'Breathable linen-blend camp shirt + pleated relaxed trousers + minimal loafers',
-    estTotalInr: 3250,
+    estBand: 'Target Band: ₹2,800 – ₹3,500',
     palette: [
-      { name: 'White', hex: '#FFFFFF' },
-      { name: 'Slate', hex: '#525866' },
-      { name: 'Ink', hex: '#09090B' },
+      { name: 'Crisp White', hex: '#FFFFFF' },
+      { name: 'Cool Slate', hex: '#525866' },
+      { name: 'Jet Ink', hex: '#09090B' },
     ],
   },
-  everyday_clean: {
-    label: 'Everyday Clean',
+  campus_structured: {
+    label: 'Campus / Structured',
     occasion: 'campus_presentation',
     image: EDITORIAL_IMAGES.womenSmart,
-    alt: 'Minimalist structured layer over neutral knit and wide-leg trousers',
-    groomingTip: 'Low-maintenance natural part + matte SPF 50 + subtle clean-musk mist.',
-    outfit: 'Unstructured cotton overshirt + breathable crew knit + wide-leg slate trousers',
-    estTotalInr: 2990,
+    alt: 'Structured cotton overshirt and tailored trousers for presentations',
+    groomingTip: 'Tapered clean neckline + matte moisturizer + light bergamot scent.',
+    outfit: 'Crisp poplin shirt + tailored navy trousers + clean minimalist leather sneakers',
+    estBand: 'Target Band: ₹2,600 – ₹3,400',
     palette: [
+      { name: 'Crisp White', hex: '#FFFFFF' },
       { name: 'Navy', hex: '#1E3A8A' },
-      { name: 'Silver', hex: '#E2E8F0' },
-      { name: 'White', hex: '#FFFFFF' },
+      { name: 'Ice Grey', hex: '#E2E8F0' },
+    ],
+  },
+  special_occasion: {
+    label: 'Special Occasion',
+    occasion: 'office_formal',
+    image: EDITORIAL_IMAGES.menSmart,
+    alt: 'Elevated textured overshirt and tailored trousers for special events',
+    groomingTip: 'Sharp temple fade or sleek waves + hydrating serum + subtle oud-amber mist.',
+    outfit: 'Textured mandarin-collar overshirt + tailored charcoal trousers + loafers',
+    estBand: 'Target Band: ₹3,200 – ₹4,500',
+    palette: [
+      { name: 'Jet Ink', hex: '#09090B' },
+      { name: 'Sapphire', hex: '#2563EB' },
+      { name: 'Crisp White', hex: '#FFFFFF' },
     ],
   },
 };
 
-type ImpactVibe = 'Oversized Street' | 'Smart Casual' | 'Minimalist Clean';
-type ImpactFocus = 'Upgrade Wardrobe' | 'Hair & Grooming' | 'Full Glow-Up';
+const ROUTINE_HERO_IDS: RoutineHeroVibeId[] = ['everyday_casual', 'streetwear', 'minimalist_clean'];
+const OCCASION_HERO_IDS: OccasionHeroVibeId[] = ['date_night', 'campus_structured', 'special_occasion'];
+
+type RoutineImpactVibe = 'Everyday Casual' | 'Oversized Street' | 'Minimalist Clean';
+type OccasionImpactVibe = 'Date Night' | 'Campus / Structured' | 'Special Occasion';
+type ImpactVibe = RoutineImpactVibe | OccasionImpactVibe;
+type ImpactFocus = 'Full Glow-Up' | 'Upgrade Wardrobe' | 'Hair & Grooming';
 type ImpactBudget = 1500 | 3500 | 5000;
+
+const ROUTINE_IMPACT_VIBES: RoutineImpactVibe[] = [
+  'Everyday Casual',
+  'Oversized Street',
+  'Minimalist Clean',
+];
+const OCCASION_IMPACT_VIBES: OccasionImpactVibe[] = [
+  'Date Night',
+  'Campus / Structured',
+  'Special Occasion',
+];
+
+function buildGapPartnerLinks(query: string, maxBudget: number) {
+  const q = encodeURIComponent(normalizeSearchQuery(query));
+  return [
+    { name: 'Flipkart', url: `https://www.flipkart.com/search?q=${q}&p%5B%5D=facets.price_range.from%3DMin&p%5B%5D=facets.price_range.to%3D${maxBudget}` },
+    { name: 'Amazon.in', url: `https://www.amazon.in/s?k=${q}&rh=p_36%3A-${maxBudget * 100}` },
+    { name: 'Myntra', url: `https://www.myntra.com/${encodeURIComponent(query.toLowerCase().replace(/\s+/g, '-'))}?f=Price%3A0.0_${maxBudget}.0` },
+    { name: 'AJIO', url: `https://www.ajio.com/search/?text=${q}&maxPrice=${maxBudget}` },
+    { name: 'Snitch', url: `https://www.snitch.co.in/search?q=${q}` },
+    { name: 'Bonkers Corner', url: `https://www.bonkerscorner.com/search?q=${q}` },
+  ];
+}
 
 const MARKETPLACE_PILLS: Array<{ id: PlatformId; label: string; subtitle: string }> = [
   { id: 'flipkart', label: 'Flipkart', subtitle: 'Budget Picks' },
@@ -89,11 +190,23 @@ export const LandingView: React.FC<LandingViewProps> = ({
   onQuickOccasion,
   waitlist,
   onJoinWaitlist,
+  wardrobe = [],
+  onAddWardrobeItem,
 }) => {
-  const [heroVibe, setHeroVibe] = useState<HeroVibeId>('streetwear');
-  const [impactVibe, setImpactVibe] = useState<ImpactVibe>('Smart Casual');
+  const [heroOccasionMode, setHeroOccasionMode] = useState(false);
+  const [heroVibe, setHeroVibe] = useState<HeroVibeId>('everyday_casual');
+  const [impactOccasionMode, setImpactOccasionMode] = useState(false);
+  const [impactVibe, setImpactVibe] = useState<ImpactVibe>('Everyday Casual');
   const [impactFocus, setImpactFocus] = useState<ImpactFocus>('Full Glow-Up');
   const [impactBudget, setImpactBudget] = useState<ImpactBudget>(3500);
+  const [impactGapCount, setImpactGapCount] = useState<0 | 1>(1);
+  const [dailyContext, setDailyContext] = useState(() => loadDailyContext());
+  const [wornHistory, setWornHistory] = useState(() => loadWornHistory());
+  const [mismatchReports, setMismatchReports] = useState(() => loadMismatchReports());
+  const [usefulnessChoice, setUsefulnessChoice] = useState<
+    Record<string, 'useful' | 'needs_tweak' | 'not_for_me'>
+  >({});
+  const [addedToClosetNames, setAddedToClosetNames] = useState<string[]>([]);
   const [activeEngine, setActiveEngine] = useState<'grooming' | 'wardrobe'>('grooming');
 
   const [email, setEmail] = useState('');
@@ -103,38 +216,166 @@ export const LandingView: React.FC<LandingViewProps> = ({
   const [submitted, setSubmitted] = useState(false);
 
   const activeHero = HERO_VIBES[heroVibe];
+  const visibleHeroIds = heroOccasionMode ? OCCASION_HERO_IDS : ROUTINE_HERO_IDS;
+  const visibleImpactVibes = impactOccasionMode ? OCCASION_IMPACT_VIBES : ROUTINE_IMPACT_VIBES;
+
+  const toggleHeroOccasionMode = () => {
+    const next = !heroOccasionMode;
+    setHeroOccasionMode(next);
+    setHeroVibe(next ? 'date_night' : 'everyday_casual');
+  };
+
+  const toggleImpactOccasionMode = () => {
+    const next = !impactOccasionMode;
+    setImpactOccasionMode(next);
+    setImpactVibe(next ? 'Date Night' : 'Everyday Casual');
+  };
+
+  const blueprintTemplateKey = `bp_${impactVibe.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
+  const blueprintRotation = useMemo(
+    () => getRotationBadgeText(blueprintTemplateKey, wornHistory),
+    [blueprintTemplateKey, wornHistory]
+  );
+
+  const handleMarkBlueprintWorn = () => {
+    const nowIso = new Date().toISOString();
+    const next = [
+      { templateId: blueprintTemplateKey, wornAt: nowIso, itemIds: [] },
+      ...wornHistory.filter((h) => h.templateId !== blueprintTemplateKey),
+    ];
+    setWornHistory(next);
+    saveWornHistory(next);
+    trackBetaEvent('worn_today', blueprintTemplateKey);
+  };
+
+  const handleSwapBlueprintLook = () => {
+    const pool = visibleImpactVibes;
+    const idx = pool.indexOf(impactVibe as never);
+    const nextVibe = pool[(idx + 1) % pool.length];
+    setImpactVibe(nextVibe);
+  };
+
+  const handleToggleContextTime = () => {
+    const next = {
+      ...dailyContext,
+      timeOfDay: dailyContext.timeOfDay === 'daytime' ? ('evening' as const) : ('daytime' as const),
+    };
+    setDailyContext(next);
+    saveDailyContext(next);
+  };
+
+  const handleToggleContextWeather = () => {
+    const next = {
+      ...dailyContext,
+      weather: dailyContext.weather === 'warm_humid' ? ('cool_indoor' as const) : ('warm_humid' as const),
+    };
+    setDailyContext(next);
+    saveDailyContext(next);
+  };
 
   const liveImpactPlan = useMemo(() => {
-    const fit =
+    const baseFit =
       impactVibe === 'Oversized Street'
         ? 'Drop-shoulder boxy tee + wide-leg relaxed bottoms'
         : impactVibe === 'Minimalist Clean'
         ? 'Crisp straight-cut poplin shirt + tailored neutral trousers'
-        : 'Breathable linen-blend overshirt + tapered smart chinos';
+        : impactVibe === 'Date Night'
+        ? 'Breathable linen-blend camp shirt + pleated relaxed trousers'
+        : impactVibe === 'Campus / Structured'
+        ? 'Structured cotton overshirt + tapered smart chinos'
+        : impactVibe === 'Special Occasion'
+        ? 'Textured mandarin-collar overshirt + tailored charcoal trousers'
+        : 'Heavyweight everyday tee + relaxed slate chinos + clean sneakers';
 
-    const colors =
+    const fit =
+      dailyContext.weather === 'warm_humid'
+        ? `${baseFit} · Breathable high-airflow cotton/linen`
+        : `${baseFit} · Clean layered drape`;
+
+    const swatches: Array<{ name: string; hex: string }> =
       impactVibe === 'Oversized Street'
-        ? 'Jet Ink, Cool Slate & Crisp White'
+        ? [
+            { name: 'Jet Ink', hex: '#09090B' },
+            { name: 'Cool Slate', hex: '#525866' },
+            { name: 'Crisp White', hex: '#FFFFFF' },
+          ]
         : impactVibe === 'Minimalist Clean'
-        ? 'Radiant White, Electric Navy & Charcoal'
-        : 'Slate, Ice Grey & Crisp White';
+        ? [
+            { name: 'Crisp White', hex: '#FFFFFF' },
+            { name: 'Electric Navy', hex: '#1E3A8A' },
+            { name: 'Ice Grey', hex: '#E2E8F0' },
+          ]
+        : impactVibe === 'Date Night'
+        ? [
+            { name: 'Crisp White', hex: '#FFFFFF' },
+            { name: 'Cool Slate', hex: '#525866' },
+            { name: 'Jet Ink', hex: '#09090B' },
+          ]
+        : [
+            { name: 'Crisp White', hex: '#FFFFFF' },
+            { name: 'Sand', hex: '#EAE6DF' },
+            { name: 'Cool Slate', hex: '#525866' },
+          ];
 
-    const grooming =
+    const colors = swatches.map((s) => s.name).join(' · ');
+
+    const baseGrooming =
       impactFocus === 'Hair & Grooming'
-        ? 'Ask for tapered sides with natural crown texture; pair with matte SPF & clean neckline.'
+        ? impactOccasionMode
+          ? `Sharp neckline & temple taper for ${impactVibe.toLowerCase()}; finish with matte SPF & clean evening scent.`
+          : 'Ask for tapered sides with natural crown texture; pair with matte SPF & clean neckline.'
         : impactFocus === 'Upgrade Wardrobe'
         ? 'Anchor 2 reusable neutral bottoms first so every top multiplies your weekly outfits.'
-        : 'Sync a low-effort textured haircut + breathable fabric drape + 1 signature daytime scent.';
+        : impactVibe === 'Date Night'
+        ? 'Clean side-part or soft waves + crisp neckline trim + warm amber evening scent.'
+        : impactVibe === 'Campus / Structured'
+        ? 'Tapered clean neckline + matte moisturizer + light bergamot daytime scent.'
+        : impactVibe === 'Special Occasion'
+        ? 'Sharp temple fade or sleek waves + hydrating serum + subtle oud-amber mist.'
+        : 'Sync a low-effort natural hair texture + breathable cotton drape + citrus-cedar daytime scent.';
+
+    const grooming = `${baseGrooming} (${
+      dailyContext.timeOfDay === 'evening' ? 'Evening: 2 sprays pulse points' : 'Daytime: light mist + SPF'
+    })`;
+
+    const upgradeItem =
+      impactVibe === 'Oversized Street'
+        ? 'Relaxed Charcoal Cargo Trousers'
+        : impactVibe === 'Minimalist Clean'
+        ? 'Unstructured Ice-Grey Overshirt'
+        : impactVibe === 'Date Night'
+        ? 'Breathable Linen Camp Shirt'
+        : impactVibe === 'Campus / Structured'
+        ? 'Crisp White Poplin Overshirt'
+        : impactVibe === 'Special Occasion'
+        ? 'Textured Mandarin-Collar Shirt'
+        : 'Heavyweight Crisp White Crew Tee';
+
+    const upgradeBand =
+      impactBudget === 1500
+        ? 'Target Band: ₹700 – ₹1,200'
+        : impactBudget === 3500
+        ? 'Target Band: ₹900 – ₹1,400'
+        : 'Target Band: ₹1,400 – ₹2,400';
+
+    const upgradeUnlocks =
+      impactVibe === 'Everyday Casual'
+        ? 'Unlocks 5+ weekly outfits with your owned slate chinos & white sneakers'
+        : 'Unlocks 4+ new outfit combinations from items already in your Closet';
 
     const budgetNote =
-      impactBudget === 1500
-        ? 'Reuse owned bottoms + add 1 high-impact top (Est. ≤ ₹1,500)'
+      impactGapCount === 0
+        ? '100% Owned · ₹0 incremental spend today'
+        : impactBudget === 1500
+        ? '2 Owned items + 1 Upgrade Piece (Target Band: ₹700 – ₹1,200)'
         : impactBudget === 3500
-        ? 'Complete 2-piece refresh paired with owned footwear (Est. ≤ ₹3,500)'
-        : 'Full head-to-toe capsule upgrade with D2C + marketplace options (Est. ≤ ₹5,000)';
+        ? '2 Owned items + 1 Upgrade Piece (Target Band: ₹900 – ₹1,400)'
+        : '2 Owned items + 1 Upgrade Piece (Target Band: ₹1,400 – ₹2,400)';
 
-    return { fit, colors, grooming, budgetNote };
-  }, [impactVibe, impactFocus, impactBudget]);
+    const partnerLinks = buildGapPartnerLinks(upgradeItem, impactBudget);
+
+    return { fit, swatches, colors, grooming, upgradeItem, upgradeBand, upgradeUnlocks, budgetNote, partnerLinks };
+  }, [impactVibe, impactFocus, impactBudget, impactGapCount, impactOccasionMode, dailyContext]);
 
   const handleWaitlist = (e: React.FormEvent) => {
     e.preventDefault();
@@ -180,22 +421,28 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 budget-filtered shopping across major marketplaces and original design houses.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-8 space-y-3">
                 <button
                   type="button"
-                  onClick={() => onNavigate('discover')}
+                  onClick={() =>
+                    document
+                      .getElementById('blueprint-widget')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
                   className="inline-flex items-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-semibold bg-[#2563EB] text-white rounded-full hover:bg-[#1D4ED8] hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.4)] transition-all duration-200 cursor-pointer min-h-[44px] whitespace-nowrap active:scale-95"
                 >
-                  <span>Build My Style Profile</span>
+                  <span>Build My 10-Second Blueprint</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('shop')}
-                  className="inline-flex items-center px-6 py-3.5 text-xs sm:text-sm font-semibold text-[#09090B] border border-[#E2E8F0] bg-[#FFFFFF] rounded-full hover:border-[#2563EB] hover:text-[#2563EB] transition-all duration-200 cursor-pointer min-h-[44px] whitespace-nowrap active:scale-95"
-                >
-                  Explore Shop Smart
-                </button>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('shop')}
+                    className="text-xs font-medium text-[#525866] hover:text-[#2563EB] underline underline-offset-4 cursor-pointer"
+                  >
+                    or explore Shop Smart →
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -236,8 +483,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
             <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Hero look vibes">
-                  {(Object.keys(HERO_VIBES) as HeroVibeId[]).map((vId) => {
+                <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Hero look vibes">
+                  {visibleHeroIds.map((vId) => {
                     const active = heroVibe === vId;
                     return (
                       <button
@@ -256,9 +503,22 @@ export const LandingView: React.FC<LandingViewProps> = ({
                       </button>
                     );
                   })}
+                  <button
+                    type="button"
+                    aria-pressed={heroOccasionMode}
+                    onClick={toggleHeroOccasionMode}
+                    className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer active:scale-95 ${
+                      heroOccasionMode
+                        ? 'bg-[#09090B] text-white border-[#09090B]'
+                        : 'bg-white text-[#2563EB] border-[#2563EB]/40 hover:border-[#2563EB]'
+                    }`}
+                  >
+                    {heroOccasionMode ? <RefreshCw className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                    <span>{heroOccasionMode ? 'Everyday Default' : 'Occasion Mode'}</span>
+                  </button>
                 </div>
                 <span className="font-mono text-xs font-bold text-[#2563EB] tabular-nums">
-                  Est. ₹{activeHero.estTotalInr.toLocaleString('en-IN')}
+                  {activeHero.estBand}
                 </span>
               </div>
 
@@ -281,12 +541,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] font-medium text-[#525866]">Palette:</span>
                   {activeHero.palette.map((swatch) => (
-                    <span
-                      key={swatch.name}
-                      title={swatch.name}
-                      className="w-4 h-4 rounded-full border border-[#E2E8F0]"
-                      style={{ backgroundColor: swatch.hex }}
-                    />
+                    <ColorSwatch key={swatch.name} hex={swatch.hex} label={swatch.name} size="sm" />
                   ))}
                 </div>
                 <button
@@ -303,7 +558,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
       </section>
 
       {/* Interactive 10-Second Impact Preview (Cool Ice Mist Section) */}
-      <section className="bg-[#F4F6FA] border-y border-[#E2E8F0] py-16 px-4 sm:px-6">
+      <section id="blueprint-widget" className="bg-[#F4F6FA] border-y border-[#E2E8F0] py-16 px-4 sm:px-6">
         <div className="max-w-[1200px] mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
             <div>
@@ -320,26 +575,39 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 space-y-6">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#525866] mb-2.5">
-                  01. Pick your vibe
-                </p>
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#525866]">
+                    01. Pick your vibe {impactOccasionMode ? '(Occasion Mode)' : '(Everyday Default)'}
+                  </p>
+                  <button
+                    type="button"
+                    aria-pressed={impactOccasionMode}
+                    onClick={toggleImpactOccasionMode}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all cursor-pointer ${
+                      impactOccasionMode
+                        ? 'bg-[#09090B] text-white border-[#09090B]'
+                        : 'bg-[#F4F6FA] text-[#2563EB] border-[#2563EB]/30 hover:border-[#2563EB]'
+                    }`}
+                  >
+                    {impactOccasionMode ? <RefreshCw className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                    <span>{impactOccasionMode ? 'Back to Everyday' : 'Occasion Mode'}</span>
+                  </button>
+                </div>
                 <div className="flex flex-wrap gap-2">
-                  {(['Oversized Street', 'Smart Casual', 'Minimalist Clean'] as ImpactVibe[]).map(
-                    (v) => (
-                      <button
-                        key={v}
-                        type="button"
-                        onClick={() => setImpactVibe(v)}
-                        className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer active:scale-95 ${
-                          impactVibe === v
-                            ? 'bg-[#2563EB] text-white border-[#2563EB]'
-                            : 'bg-[#F4F6FA] text-[#525866] border-[#E2E8F0] hover:border-[#2563EB] hover:text-[#09090B]'
-                        }`}
-                      >
-                        {v}
-                      </button>
-                    )
-                  )}
+                  {visibleImpactVibes.map((v) => (
+                    <button
+                      key={v}
+                      type="button"
+                      onClick={() => setImpactVibe(v)}
+                      className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer active:scale-95 ${
+                        impactVibe === v
+                          ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                          : 'bg-[#F4F6FA] text-[#525866] border-[#E2E8F0] hover:border-[#2563EB] hover:text-[#09090B]'
+                      }`}
+                    >
+                      {v}
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -348,7 +616,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   02. Pick your focus
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {(['Upgrade Wardrobe', 'Hair & Grooming', 'Full Glow-Up'] as ImpactFocus[]).map(
+                  {(['Full Glow-Up', 'Upgrade Wardrobe', 'Hair & Grooming'] as ImpactFocus[]).map(
                     (f) => (
                       <button
                         key={f}
@@ -367,25 +635,103 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 </div>
               </div>
 
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#525866] mb-2.5">
-                  03. Pick your max budget
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {([1500, 3500, 5000] as ImpactBudget[]).map((b) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#525866] mb-2.5">
+                    03. Max budget
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {([1500, 3500, 5000] as ImpactBudget[]).map((b) => (
+                      <button
+                        key={b}
+                        type="button"
+                        onClick={() => setImpactBudget(b)}
+                        className={`px-3.5 py-2 rounded-full text-xs font-mono font-semibold border transition-all cursor-pointer active:scale-95 ${
+                          impactBudget === b
+                            ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                            : 'bg-[#F4F6FA] text-[#525866] border-[#E2E8F0] hover:border-[#2563EB] hover:text-[#09090B]'
+                        }`}
+                      >
+                        ≤ ₹{b.toLocaleString('en-IN')}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#525866] mb-2.5">
+                    04. Closet state
+                  </p>
+                  <div className="flex flex-wrap gap-2">
                     <button
-                      key={b}
                       type="button"
-                      onClick={() => setImpactBudget(b)}
-                      className={`px-4 py-2 rounded-full text-xs font-mono font-semibold border transition-all cursor-pointer active:scale-95 ${
-                        impactBudget === b
+                      onClick={() => setImpactGapCount(1)}
+                      className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer active:scale-95 ${
+                        impactGapCount === 1
                           ? 'bg-[#2563EB] text-white border-[#2563EB]'
                           : 'bg-[#F4F6FA] text-[#525866] border-[#E2E8F0] hover:border-[#2563EB] hover:text-[#09090B]'
                       }`}
                     >
-                      ≤ ₹{b.toLocaleString('en-IN')}
+                      1 Gap · Upgrade Piece
                     </button>
-                  ))}
+                    <button
+                      type="button"
+                      onClick={() => setImpactGapCount(0)}
+                      className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer active:scale-95 ${
+                        impactGapCount === 0
+                          ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                          : 'bg-[#F4F6FA] text-[#525866] border-[#E2E8F0] hover:border-[#2563EB] hover:text-[#09090B]'
+                      }`}
+                    >
+                      0 Gap · 100% Owned
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* 1-Tap Starter Staples Seeder */}
+              <div className="pt-4 border-t border-[#E2E8F0] space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#525866]">
+                    05. 1-Tap Starter Staples (Seed Closet in 10s)
+                  </p>
+                  <span className="text-[11px] font-mono text-[#525866]">
+                    {wardrobe.length + addedToClosetNames.length} owned
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {STARTER_CAPSULE_PRESETS.map((preset) => {
+                    const owned =
+                      wardrobe.some((w) => w.name.toLowerCase() === preset.item.name.toLowerCase()) ||
+                      addedToClosetNames.includes(preset.item.name);
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        disabled={owned}
+                        onClick={() => {
+                          onAddWardrobeItem?.(preset.item);
+                          setAddedToClosetNames((prev) =>
+                            prev.includes(preset.item.name) ? prev : [...prev, preset.item.name]
+                          );
+                          trackBetaEvent('starter_preset_added', preset.id);
+                        }}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors ${
+                          owned
+                            ? 'bg-[#F4F6FA] text-[#16A34A] border-[#16A34A]/40 cursor-default'
+                            : 'bg-white text-[#09090B] border-[#E2E8F0] hover:border-[#2563EB] cursor-pointer'
+                        }`}
+                      >
+                        <ColorSwatch hex={preset.item.colorHex} label={preset.item.colorFamily} size="xs" />
+                        <span>{preset.label}</span>
+                        {owned ? (
+                          <Check className="w-3 h-3 text-[#16A34A]" />
+                        ) : (
+                          <Plus className="w-3 h-3 text-[#2563EB]" />
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -393,19 +739,86 @@ export const LandingView: React.FC<LandingViewProps> = ({
             {/* Instant Live Output Card (Pure Radiant White + Electric Sapphire Accent) */}
             <div className="lg:col-span-5 bg-white border border-[#2563EB]/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-[0_12px_32px_-16px_rgba(37,99,235,0.25)]">
               <div className="space-y-3.5">
-                <span className="inline-block px-3 py-1 rounded-full bg-[#2563EB]/10 text-[#2563EB] text-[11px] font-semibold uppercase tracking-wider">
-                  10-Second Blueprint
-                </span>
-                <h3 className="font-display text-2xl font-bold text-[#09090B]">
-                  {impactVibe} · {impactFocus}
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#2563EB]/10 text-[#2563EB] text-[11px] font-semibold uppercase tracking-wider">
+                    10-Second Blueprint
+                  </span>
+                  <span className="font-mono text-[11px] font-semibold text-[#525866]">
+                    {impactGapCount === 0
+                      ? `${2 + addedToClosetNames.length} Owned · 0 Gap`
+                      : `${2 + addedToClosetNames.length} Owned · 1 Gap`}
+                  </span>
+                </div>
+
+                {/* Context Pills + Rotation Cue */}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={handleToggleContextTime}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F4F6FA] border border-[#E2E8F0] hover:border-[#2563EB] font-semibold text-[#09090B] cursor-pointer"
+                    >
+                      {dailyContext.timeOfDay === 'daytime' ? (
+                        <Sun className="w-3 h-3 text-[#2563EB]" />
+                      ) : (
+                        <Moon className="w-3 h-3 text-[#2563EB]" />
+                      )}
+                      <span>{dailyContext.timeOfDay === 'daytime' ? 'Daytime' : 'Evening'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleToggleContextWeather}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F4F6FA] border border-[#E2E8F0] hover:border-[#2563EB] font-semibold text-[#09090B] cursor-pointer"
+                    >
+                      <Thermometer className="w-3 h-3 text-[#2563EB]" />
+                      <span>
+                        {dailyContext.weather === 'warm_humid' ? 'Warm & Humid' : 'Moderate'}
+                      </span>
+                    </button>
+                  </div>
+                  <span className="text-[11px] text-[#525866]">{blueprintRotation.text}</span>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-2xl font-bold text-[#09090B]">
+                    {impactVibe} · {impactFocus}
+                  </h3>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={handleMarkBlueprintWorn}
+                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer ${
+                        blueprintRotation.wornToday
+                          ? 'bg-[#16A34A]/10 text-[#16A34A] border-[#16A34A]/40'
+                          : 'bg-[#2563EB] text-white border-[#2563EB] hover:bg-[#1D4ED8]'
+                      }`}
+                    >
+                      <Check className="w-3 h-3" />
+                      <span>{blueprintRotation.wornToday ? 'Worn Today' : 'Mark Worn Today'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSwapBlueprintLook}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#F4F6FA] text-[#09090B] border border-[#E2E8F0] hover:border-[#2563EB] cursor-pointer"
+                    >
+                      <RefreshCw className="w-3 h-3" />
+                      <span>Swap Look</span>
+                    </button>
+                  </div>
+                </div>
                 <div className="space-y-2.5 text-xs text-[#525866] leading-relaxed">
                   <p>
                     <strong className="text-[#09090B]">Recommended Fit:</strong> {liveImpactPlan.fit}
                   </p>
-                  <p>
-                    <strong className="text-[#09090B]">Color Pairing:</strong> {liveImpactPlan.colors}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <strong className="text-[#09090B]">Color Pairing:</strong>
+                    <div className="inline-flex items-center gap-1.5">
+                      {liveImpactPlan.swatches.map((sw) => (
+                        <ColorSwatch key={sw.name} hex={sw.hex} label={sw.name} size="xs" />
+                      ))}
+                    </div>
+                    <span>{liveImpactPlan.colors}</span>
+                  </div>
                   <p>
                     <strong className="text-[#09090B]">Grooming Action:</strong>{' '}
                     {liveImpactPlan.grooming}
@@ -413,6 +826,162 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   <p className="text-[#2563EB] font-mono font-semibold pt-1">
                     {liveImpactPlan.budgetNote}
                   </p>
+                </div>
+
+                {impactGapCount >= 1 ? (
+                  <div className="mt-2 p-4 rounded-xl bg-[#F4F6FA] border border-[#2563EB]/30 space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
+                          <Layers className="w-3.5 h-3.5" /> 1-Item Upgrade Piece (Gap-Fill)
+                        </p>
+                        <p className="text-sm font-bold text-[#09090B] mt-0.5">
+                          {liveImpactPlan.upgradeItem}
+                        </p>
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#E2E8F0] font-mono text-[10px] font-semibold text-[#09090B] shrink-0">
+                        {liveImpactPlan.upgradeBand}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-[11px] text-[#525866] leading-relaxed">
+                        {liveImpactPlan.upgradeUnlocks} ·{' '}
+                        <span className="font-mono text-[#09090B]">Catalog rules synced daily</span>
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onAddWardrobeItem?.({
+                            name: liveImpactPlan.upgradeItem,
+                            slot: 'top',
+                            colorFamily: 'Crisp White',
+                            colorHex: '#FFFFFF',
+                            fabric: 'Breathable Cotton',
+                            fit: 'relaxed',
+                            formality: 2,
+                            climateTags: ['hot_humid', 'moderate'],
+                            estimatedValueInr: 1199,
+                            wearCount: 0,
+                            notes: 'Added from 10-Second Blueprint Gap-Fill',
+                          });
+                          setAddedToClosetNames((prev) =>
+                            prev.includes(liveImpactPlan.upgradeItem)
+                              ? prev
+                              : [...prev, liveImpactPlan.upgradeItem]
+                          );
+                          setImpactGapCount(0);
+                          trackBetaEvent('starter_preset_added', 'blueprint_gap_fill');
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#09090B] text-white hover:bg-[#2563EB] text-[11px] font-semibold transition-colors cursor-pointer shrink-0"
+                      >
+                        <Plus className="w-3 h-3" />
+                        <span>Add to Wardrobe</span>
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {liveImpactPlan.partnerLinks.map((store) => (
+                        <a
+                          key={store.name}
+                          href={store.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => trackBetaEvent('gap_fill_click', store.name)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#E2E8F0] hover:border-[#2563EB] text-[11px] font-semibold text-[#09090B] hover:text-[#2563EB] transition-colors"
+                        >
+                          <span>{store.name}</span>
+                          <ExternalLink className="w-2.5 h-2.5" />
+                        </a>
+                      ))}
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <p className="text-[10px] text-[#525866]">
+                        Live stock &amp; final checkout price verified directly on partner store.
+                      </p>
+                      {(() => {
+                        const flagged = mismatchReports.some(
+                          (r) => r.itemName === liveImpactPlan.upgradeItem
+                        );
+                        return (
+                          <button
+                            type="button"
+                            disabled={flagged}
+                            onClick={() => {
+                              const next = [
+                                {
+                                  id: `mm-${Date.now()}`,
+                                  storeName: 'Partner Links',
+                                  itemName: liveImpactPlan.upgradeItem,
+                                  targetBand: liveImpactPlan.upgradeBand,
+                                  reportedAt: new Date().toISOString(),
+                                },
+                                ...mismatchReports,
+                              ];
+                              setMismatchReports(next);
+                              saveMismatchReports(next);
+                              trackBetaEvent('price_stock_mismatch', liveImpactPlan.upgradeItem);
+                            }}
+                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border transition-colors cursor-pointer ${
+                              flagged
+                                ? 'bg-white text-[#525866] border-[#E2E8F0]'
+                                : 'bg-white text-[#525866] border-[#E2E8F0] hover:border-[#2563EB] hover:text-[#2563EB]'
+                            }`}
+                          >
+                            <Flag className="w-2.5 h-2.5" />
+                            <span>{flagged ? 'Flagged for Review' : 'Price / Stock Off?'}</span>
+                          </button>
+                        );
+                      })()}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="mt-2 p-3.5 rounded-xl bg-[#F4F6FA] border border-[#E2E8F0] flex items-center justify-between gap-2">
+                    <p className="text-[11px] text-[#525866]">
+                      <strong className="text-[#09090B]">100% Owned:</strong> No new purchase needed today.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setImpactGapCount(1)}
+                      className="text-[11px] font-semibold text-[#2563EB] hover:underline shrink-0 cursor-pointer"
+                    >
+                      Preview 1-Item Upgrade →
+                    </button>
+                  </div>
+                )}
+
+                {/* Quiet Morning Usefulness Check-In */}
+                <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <span className="text-[#525866]">Was this look useful today?</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {(
+                      [
+                        { id: 'useful', label: 'Useful' },
+                        { id: 'needs_tweak', label: 'Needs tweak' },
+                        { id: 'not_for_me', label: 'Not for me' },
+                      ] as const
+                    ).map((opt) => {
+                      const active = usefulnessChoice[blueprintTemplateKey] === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => {
+                            setUsefulnessChoice((prev) => ({
+                              ...prev,
+                              [blueprintTemplateKey]: opt.id,
+                            }));
+                            trackBetaEvent('usefulness_checkin', opt.id);
+                          }}
+                          className={`px-2.5 py-1 rounded-full font-semibold border transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                              : 'bg-white text-[#525866] border-[#E2E8F0] hover:border-[#2563EB] hover:text-[#09090B]'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
@@ -498,7 +1067,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
       </section>
 
       {/* 3-Step Visual Journey (Cool Ice Mist) */}
-      <section className="bg-[#F4F6FA] border-y border-[#E2E8F0] py-16 px-4 sm:px-6">
+      <section id="how-it-works" className="bg-[#F4F6FA] border-y border-[#E2E8F0] py-16 px-4 sm:px-6">
         <div className="max-w-[1200px] mx-auto">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
             Simple 3-Step Flow

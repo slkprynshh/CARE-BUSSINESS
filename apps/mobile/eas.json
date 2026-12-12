@@ -11,7 +11,8 @@
     "preview": {
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_API_BASE_URL": "https://care-bussiness.onrender.com"
+        "EXPO_PUBLIC_API_BASE_URL": "https://care-bussiness.onrender.com",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://nekapiidixogwxhbtmjg.supabase.co"
       },
       "android": {
         "buildType": "apk"
@@ -19,7 +20,8 @@
     },
     "production": {
       "env": {
-        "EXPO_PUBLIC_API_BASE_URL": "https://care-bussiness.onrender.com"
+        "EXPO_PUBLIC_API_BASE_URL": "https://care-bussiness.onrender.com",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://nekapiidixogwxhbtmjg.supabase.co"
       }
     }
   }

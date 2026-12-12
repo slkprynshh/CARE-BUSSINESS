@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   Bookmark,
+  Check,
   Edit2,
   Plus,
   Repeat2,
@@ -12,7 +13,10 @@ import {
 } from 'lucide-react';
 import { COLOR_PALETTE_OPTIONS, SAMPLE_STARTER_WARDROBE } from '../data/catalog';
 import { generatePieceRemixes } from '../engine/stylingEngine';
+import { STARTER_CAPSULE_PRESETS } from '../lib/retention';
+import { trackBetaEvent } from '../lib/analytics';
 import { formatMoney, SLOT_LABELS } from '../lib/storage';
+import { ColorSwatch } from './ColorSwatch';
 import {
   ClimateZone,
   CrossStoreSearchTarget,
@@ -256,7 +260,52 @@ export const WardrobeView: React.FC<WardrobeViewProps> = ({
           <span aria-hidden="true">·</span>
           <span>Est. value {formatMoney(totalValue, currency)}</span>
         </div>
+      </div>
 
+      {/* 1-Tap Starter Capsule Presets (seed Closet in under 20s) */}
+      <section className="mt-5 p-4 rounded-2xl bg-[#F4F6FA] border border-[#E2E8F0] space-y-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+            1-Tap Starter Capsule Presets
+          </p>
+          <span className="text-[11px] text-[#525866]">
+            Tap any essential below to add it to your Closet and recalculate 1-Gap combos
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {STARTER_CAPSULE_PRESETS.map((preset) => {
+            const alreadyOwned = items.some(
+              (w) => w.name.toLowerCase() === preset.item.name.toLowerCase()
+            );
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                disabled={alreadyOwned}
+                onClick={() => {
+                  onAddItem(preset.item);
+                  trackBetaEvent('starter_preset_added', preset.id);
+                }}
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold border transition-colors ${
+                  alreadyOwned
+                    ? 'bg-white text-[#16A34A] border-[#16A34A]/40 cursor-default'
+                    : 'bg-white text-[#09090B] border-[#E2E8F0] hover:border-[#2563EB] cursor-pointer'
+                }`}
+              >
+                <ColorSwatch hex={preset.item.colorHex} label={preset.item.colorFamily} size="xs" />
+                <span>{preset.label}</span>
+                {alreadyOwned ? (
+                  <Check className="w-3.5 h-3.5 text-[#16A34A]" />
+                ) : (
+                  <Plus className="w-3.5 h-3.5 text-[#2563EB]" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <div className="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-[#525866]">
         <div className="flex items-center gap-4">
           {hasSamples ? (
             <button
