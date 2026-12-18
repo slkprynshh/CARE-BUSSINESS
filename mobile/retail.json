@@ -1,0 +1,2836 @@
+{
+  "checked": "2026-12-13T08:40:11.853Z",
+  "products": [
+    {
+      "url": "https://veirdo.in/products/dollar-teal-green-oversized-textured-t-shirt",
+      "store": "Veirdo",
+      "type": "Top",
+      "style": "Street",
+      "id": "store-15404949536823",
+      "name": "Dollar Teal Green Oversized Textured T-shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/1982/7331/files/Artboard21-2026-10-10T104838.151.jpg?v=1791609760&width=480",
+      "variants": [
+        {
+          "size": "S",
+          "id": "67608967512119",
+          "price": 499
+        },
+        {
+          "size": "M",
+          "id": "67608967544887",
+          "price": 499
+        },
+        {
+          "size": "L",
+          "id": "67608967577655",
+          "price": 499
+        },
+        {
+          "size": "XL",
+          "id": "67608967610423",
+          "price": 499
+        },
+        {
+          "size": "XXL",
+          "id": "67608967643191",
+          "price": 499
+        }
+      ],
+      "collection": "Men"
+    },
+    {
+      "url": "https://veirdo.in/products/cool-khakhi-oversized-textured-t-shirt",
+      "store": "Veirdo",
+      "type": "Top",
+      "style": "Street",
+      "id": "store-15404948062263",
+      "name": "Cool Khakhi Oversized Textured T-shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/1982/7331/files/Artboard1-2026-10-10T102156.850.jpg?v=1791608289&width=480",
+      "variants": [
+        {
+          "size": "S",
+          "id": "67608954404919",
+          "price": 499
+        },
+        {
+          "size": "M",
+          "id": "67608954437687",
+          "price": 499
+        },
+        {
+          "size": "L",
+          "id": "67608954470455",
+          "price": 499
+        },
+        {
+          "size": "XL",
+          "id": "67608954503223",
+          "price": 499
+        },
+        {
+          "size": "XXL",
+          "id": "67608954535991",
+          "price": 499
+        }
+      ],
+      "collection": "Men"
+    },
+    {
+      "url": "https://veirdo.in/products/beige-solid-baggy-fit-cargo-pants",
+      "store": "Veirdo",
+      "type": "Bottom",
+      "style": "Street",
+      "id": "store-7116016648247",
+      "name": "Beige Solid Baggy Fit Cargo Joggers",
+      "photo": "https://cdn.shopify.com/s/files/1/1982/7331/files/5_3.jpg?v=1754544048&width=480",
+      "variants": [
+        {
+          "size": "S",
+          "id": "41092822532151",
+          "price": 799
+        },
+        {
+          "size": "M",
+          "id": "41092822564919",
+          "price": 799
+        },
+        {
+          "size": "L",
+          "id": "41092822597687",
+          "price": 799
+        },
+        {
+          "size": "XL",
+          "id": "41092822630455",
+          "price": 799
+        },
+        {
+          "size": "XXL",
+          "id": "41092822663223",
+          "price": 799
+        }
+      ],
+      "collection": "Men"
+    },
+    {
+      "url": "https://veirdo.in/products/black-minimalist-loopknit-loose-fit-streetwear-jogger",
+      "store": "Veirdo",
+      "type": "Bottom",
+      "style": "Sport",
+      "id": "store-15404501106743",
+      "name": "Black Classic Straignt Fit Jogger",
+      "photo": "https://cdn.shopify.com/s/files/1/1982/7331/files/Artboard31_84.jpg?v=1791535639&width=480",
+      "variants": [
+        {
+          "size": "S",
+          "id": "67606557196343",
+          "price": 1099
+        },
+        {
+          "size": "M",
+          "id": "67606557229111",
+          "price": 1099
+        },
+        {
+          "size": "L",
+          "id": "67606557261879",
+          "price": 1099
+        },
+        {
+          "size": "XL",
+          "id": "67606557294647",
+          "price": 1099
+        },
+        {
+          "size": "XXL",
+          "id": "67606557327415",
+          "price": 1099
+        }
+      ],
+      "collection": "Men"
+    },
+    {
+      "url": "https://veirdo.in/products/cork-interlock-plain-regular-fit-zipper-polo-t-shirt",
+      "store": "Veirdo",
+      "type": "Top",
+      "style": "Classic",
+      "id": "store-15412834730039",
+      "name": "Cork Interlock Plain Regular Fit Button Polo T-shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/1982/7331/files/Artboard15-2026-10-24T165404.318.jpg?v=1792841135&width=480",
+      "variants": [
+        {
+          "size": "S",
+          "id": "67659693588535",
+          "price": 699
+        },
+        {
+          "size": "M",
+          "id": "67659693621303",
+          "price": 699
+        },
+        {
+          "size": "L",
+          "id": "67659693654071",
+          "price": 699
+        },
+        {
+          "size": "XL",
+          "id": "67659693686839",
+          "price": 699
+        },
+        {
+          "size": "XXL",
+          "id": "67659693719607",
+          "price": 699
+        }
+      ],
+      "collection": "Men"
+    },
+    {
+      "url": "https://www.snitch.co.in/products/washed-straight-fit-jeans-4msd4135-03",
+      "store": "Snitch",
+      "type": "Bottom",
+      "style": "Classic",
+      "id": "store-10447334375586",
+      "name": "Washed Straight Fit Jeans",
+      "photo": "https://cdn.shopify.com/s/files/1/0420/7073/7058/files/1_d794b33b-a895-4a3a-b8d5-8306a0aa0d71.jpg?v=1796578540&width=480",
+      "variants": [
+        {
+          "size": "Grey / 28",
+          "id": "51133772333218",
+          "price": 1999
+        },
+        {
+          "size": "Grey / 30",
+          "id": "51133772365986",
+          "price": 1999
+        },
+        {
+          "size": "Grey / 32",
+          "id": "51133772398754",
+          "price": 1999
+        },
+        {
+          "size": "Grey / 34",
+          "id": "51133772431522",
+          "price": 1999
+        },
+        {
+          "size": "Grey / 36",
+          "id": "51133772464290",
+          "price": 1999
+        },
+        {
+          "size": "Grey / 38",
+          "id": "51133772497058",
+          "price": 1999
+        }
+      ],
+      "collection": "Men"
+    },
+    {
+      "url": "https://www.snitch.co.in/products/self-design-regular-fit-shirt-4sfs0094-02",
+      "store": "Snitch",
+      "type": "Top",
+      "style": "Classic",
+      "id": "store-10404351672482",
+      "name": "Self-Design Regular Fit Shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/0420/7073/7058/files/1_aa7b2217-1790-4c64-9965-050a3d0af003.jpg?v=1795006971&width=480",
+      "variants": [
+        {
+          "size": "Navy / XS",
+          "id": "50909810098338",
+          "price": 1099
+        },
+        {
+          "size": "Navy / S",
+          "id": "50909810131106",
+          "price": 1099
+        },
+        {
+          "size": "Navy / M",
+          "id": "50909810163874",
+          "price": 1099
+        },
+        {
+          "size": "Navy / L",
+          "id": "50909810196642",
+          "price": 1099
+        },
+        {
+          "size": "Navy / XL",
+          "id": "50909810229410",
+          "price": 1099
+        },
+        {
+          "size": "Navy / XXL",
+          "id": "50909810262178",
+          "price": 1099
+        }
+      ],
+      "collection": "Men"
+    },
+    {
+      "url": "https://www.snitch.co.in/products/off-white-solid-sneakers-sh0206-01",
+      "store": "Snitch",
+      "type": "Shoes",
+      "style": "Classic",
+      "id": "store-10429258039458",
+      "name": "Evo Off White Casual Sneakers",
+      "photo": "https://cdn.shopify.com/s/files/1/0420/7073/7058/files/1_680f88fb-3230-4e2e-a5f2-fe657ee41954.jpg?v=1796032762&width=480",
+      "variants": [
+        {
+          "size": "Off White / 6",
+          "id": "51017017032866",
+          "price": 2499
+        },
+        {
+          "size": "Off White / 7",
+          "id": "51017017065634",
+          "price": 2499
+        },
+        {
+          "size": "Off White / 8",
+          "id": "51017017098402",
+          "price": 2499
+        },
+        {
+          "size": "Off White / 9",
+          "id": "51017017131170",
+          "price": 2499
+        },
+        {
+          "size": "Off White / 10",
+          "id": "51017017163938",
+          "price": 2499
+        },
+        {
+          "size": "Off White / 11",
+          "id": "51017017196706",
+          "price": 2499
+        }
+      ],
+      "collection": "Men"
+    },
+    {
+      "url": "https://www.campusshoes.com/products/brazil-adv-pro-wht-navy-mens-running-shoes",
+      "store": "Campus",
+      "type": "Shoes",
+      "style": "Sport",
+      "id": "store-7494590988519",
+      "name": "BRAZIL ADV PRO White Men's Sports Shoes",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/BRAZILADVPRO_WHT-NAVY_01.webp?v=1791789432&width=480",
+      "variants": [
+        {
+          "size": "White / 6",
+          "id": "50814443978983",
+          "price": 979,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/BRAZILADVPRO_WHT-NAVY_02.jpg?v=1791789433&width=480"
+        },
+        {
+          "size": "White / 7",
+          "id": "48520959557863",
+          "price": 979,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/BRAZILADVPRO_WHT-NAVY_02.jpg?v=1791789433&width=480"
+        },
+        {
+          "size": "White / 8",
+          "id": "48520959590631",
+          "price": 979,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/BRAZILADVPRO_WHT-NAVY_02.jpg?v=1791789433&width=480"
+        },
+        {
+          "size": "White / 9",
+          "id": "48520959623399",
+          "price": 979,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/BRAZILADVPRO_WHT-NAVY_02.jpg?v=1791789433&width=480"
+        },
+        {
+          "size": "White / 10",
+          "id": "51408632479975",
+          "price": 979,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/BRAZILADVPRO_WHT-NAVY_02.jpg?v=1791789433&width=480"
+        }
+      ],
+      "collection": "Men"
+    },
+    {
+      "url": "https://www.campusshoes.com/products/serve-cw-navy-v-orng-mens-walking-shoes",
+      "store": "Campus",
+      "type": "Shoes",
+      "style": "Sport",
+      "id": "store-10335038669031",
+      "name": "SERVE CW Navy Men's Walking Shoes",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/SERVECW_22G-13531_NAVY-VORNG_01.webp?v=1791177909&width=480",
+      "variants": [
+        {
+          "size": "Navy / 6",
+          "id": "52763487240423",
+          "price": 1249,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/SERVECW_22G-13531_NAVY-VORNG_02.jpg?v=1791177909&width=480"
+        },
+        {
+          "size": "Navy / 7",
+          "id": "52763487273191",
+          "price": 1249,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/SERVECW_22G-13531_NAVY-VORNG_02.jpg?v=1791177909&width=480"
+        },
+        {
+          "size": "Navy / 8",
+          "id": "52763487305959",
+          "price": 1249,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/SERVECW_22G-13531_NAVY-VORNG_02.jpg?v=1791177909&width=480"
+        },
+        {
+          "size": "Navy / 9",
+          "id": "52763487338727",
+          "price": 1249,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/SERVECW_22G-13531_NAVY-VORNG_02.jpg?v=1791177909&width=480"
+        },
+        {
+          "size": "Navy / 10",
+          "id": "52763487371495",
+          "price": 1249,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/SERVECW_22G-13531_NAVY-VORNG_02.jpg?v=1791177909&width=480"
+        }
+      ],
+      "collection": "Men"
+    },
+    {
+      "url": "https://www.campusshoes.com/products/rosil-white-sky-mens-running-shoes",
+      "store": "Campus",
+      "type": "Shoes",
+      "style": "Sport",
+      "id": "store-9477680136423",
+      "name": "ROSIL White Men's Running Shoes",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ROSIL_22G-13388_WHITE-SKY_01copy.webp?v=1773052924&width=480",
+      "variants": [
+        {
+          "size": "White / 6",
+          "id": "51848099922151",
+          "price": 1029,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ROSIL_22G-13388_WHITE-SKY_02.jpg?v=1773052924&width=480"
+        },
+        {
+          "size": "White / 7",
+          "id": "51848099954919",
+          "price": 1029,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ROSIL_22G-13388_WHITE-SKY_02.jpg?v=1773052924&width=480"
+        },
+        {
+          "size": "White / 8",
+          "id": "51848099987687",
+          "price": 1029,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ROSIL_22G-13388_WHITE-SKY_02.jpg?v=1773052924&width=480"
+        }
+      ],
+      "collection": "Men"
+    },
+    {
+      "url": "https://www.campusshoes.com/products/womens-blue-self-design-round-neck-t-shirt-1",
+      "store": "Campus",
+      "type": "Top",
+      "style": "Sport",
+      "collection": "Women",
+      "id": "store-9421114310887",
+      "name": "Women's Blue Self Design Round Neck T-Shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/MELANGE-DRYFIT-TSHIRT-LBLUE_01.jpg?v=1765869084&width=480",
+      "variants": [
+        {
+          "size": "Blue / XS",
+          "id": "51637150515431",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/MELANGE-DRYFIT-TSHIRT-LBLUE_01.jpg?v=1765869084&width=480"
+        },
+        {
+          "size": "Blue / S",
+          "id": "51637150548199",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/MELANGE-DRYFIT-TSHIRT-LBLUE_01.jpg?v=1765869084&width=480"
+        },
+        {
+          "size": "Blue / M",
+          "id": "51637150580967",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/MELANGE-DRYFIT-TSHIRT-LBLUE_01.jpg?v=1765869084&width=480"
+        },
+        {
+          "size": "Blue / L",
+          "id": "51637150613735",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/MELANGE-DRYFIT-TSHIRT-LBLUE_01.jpg?v=1765869084&width=480"
+        },
+        {
+          "size": "Blue / XL",
+          "id": "51637150646503",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/MELANGE-DRYFIT-TSHIRT-LBLUE_01.jpg?v=1765869084&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://www.campusshoes.com/products/womens-mauve-self-design-round-neck-t-shirt-2",
+      "store": "Campus",
+      "type": "Top",
+      "style": "Sport",
+      "collection": "Women",
+      "id": "store-9421114212583",
+      "name": "Women's Mauve Self Design Round Neck T-Shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/MELANGE-DRYFIT-TSHIRT-MAUVE_01.jpg?v=1765869180&width=480",
+      "variants": [
+        {
+          "size": "Mauve / XS",
+          "id": "51637150286055",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/MELANGE-DRYFIT-TSHIRT-MAUVE_01.jpg?v=1765869180&width=480"
+        },
+        {
+          "size": "Mauve / S",
+          "id": "51637150318823",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/MELANGE-DRYFIT-TSHIRT-MAUVE_01.jpg?v=1765869180&width=480"
+        },
+        {
+          "size": "Mauve / M",
+          "id": "51637150351591",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/MELANGE-DRYFIT-TSHIRT-MAUVE_01.jpg?v=1765869180&width=480"
+        },
+        {
+          "size": "Mauve / L",
+          "id": "51637150384359",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/MELANGE-DRYFIT-TSHIRT-MAUVE_01.jpg?v=1765869180&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://www.campusshoes.com/products/womens-black-solid-round-neck-t-shirt-1",
+      "store": "Campus",
+      "type": "Top",
+      "style": "Sport",
+      "collection": "Women",
+      "id": "store-9421113983207",
+      "name": "Women's Black Solid Round Neck T-Shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/COTTON-ROUNDNECK-T-SHIRT-BLACK_01.jpg?v=1765869432&width=480",
+      "variants": [
+        {
+          "size": "Black / XS",
+          "id": "51637149663463",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/COTTON-ROUNDNECK-T-SHIRT-BLACK_01.jpg?v=1765869432&width=480"
+        },
+        {
+          "size": "Black / S",
+          "id": "51637149696231",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/COTTON-ROUNDNECK-T-SHIRT-BLACK_01.jpg?v=1765869432&width=480"
+        },
+        {
+          "size": "Black / M",
+          "id": "51637149728999",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/COTTON-ROUNDNECK-T-SHIRT-BLACK_01.jpg?v=1765869432&width=480"
+        },
+        {
+          "size": "Black / L",
+          "id": "51637149761767",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/COTTON-ROUNDNECK-T-SHIRT-BLACK_01.jpg?v=1765869432&width=480"
+        },
+        {
+          "size": "Black / XL",
+          "id": "51637149794535",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/COTTON-ROUNDNECK-T-SHIRT-BLACK_01.jpg?v=1765869432&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://www.campusshoes.com/products/womens-white-solid-round-neck-t-shirt-2",
+      "store": "Campus",
+      "type": "Top",
+      "style": "Sport",
+      "collection": "Women",
+      "id": "store-9421113884903",
+      "name": "Women's White Solid Round Neck T-Shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/COTTON-ROUNDNECK-T-SHIRT-WHITE_01.jpg?v=1765869528&width=480",
+      "variants": [
+        {
+          "size": "White / XS",
+          "id": "51637149434087",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/COTTON-ROUNDNECK-T-SHIRT-WHITE_01.jpg?v=1765869528&width=480"
+        },
+        {
+          "size": "White / S",
+          "id": "51637149466855",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/COTTON-ROUNDNECK-T-SHIRT-WHITE_01.jpg?v=1765869528&width=480"
+        },
+        {
+          "size": "White / M",
+          "id": "51637149499623",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/COTTON-ROUNDNECK-T-SHIRT-WHITE_01.jpg?v=1765869528&width=480"
+        },
+        {
+          "size": "White / L",
+          "id": "51637149532391",
+          "price": 599,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/COTTON-ROUNDNECK-T-SHIRT-WHITE_01.jpg?v=1765869528&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://www.campusshoes.com/products/womens-off-white-self-design-polo-collar-t-shirt-10",
+      "store": "Campus",
+      "type": "Top",
+      "style": "Sport",
+      "collection": "Women",
+      "id": "store-10322306564327",
+      "name": "Women's Off White Self Design Polo Collar T-Shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWT9T1025-OFFWHT_01.jpg?v=1790422922&width=480",
+      "variants": [
+        {
+          "size": "Off White / XS",
+          "id": "52688648012007",
+          "price": 799,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWT9T1025-OFFWHT_01.jpg?v=1790422922&width=480"
+        },
+        {
+          "size": "Off White / S",
+          "id": "52688648044775",
+          "price": 799,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWT9T1025-OFFWHT_01.jpg?v=1790422922&width=480"
+        },
+        {
+          "size": "Off White / M",
+          "id": "52688648077543",
+          "price": 799,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWT9T1025-OFFWHT_01.jpg?v=1790422922&width=480"
+        },
+        {
+          "size": "Off White / L",
+          "id": "52688648110311",
+          "price": 799,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWT9T1025-OFFWHT_01.jpg?v=1790422922&width=480"
+        },
+        {
+          "size": "Off White / XL",
+          "id": "52688648143079",
+          "price": 799,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWT9T1025-OFFWHT_01.jpg?v=1790422922&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://www.campusshoes.com/products/rapid-cr-black-pink-womens-running-shoes",
+      "store": "Campus",
+      "type": "Shoes",
+      "style": "Sport",
+      "collection": "Women",
+      "id": "store-10346371088615",
+      "name": "RAPID CR Black Women's Running Shoes",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/RAPIDCR_22L-1107_BLACK-PINK_01.webp?v=1791799935&width=480",
+      "variants": [
+        {
+          "size": "Black / 4",
+          "id": "52807964098791",
+          "price": 1019,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/RAPIDCR_22L-1107_BLACK-PINK_02.jpg?v=1791799935&width=480"
+        },
+        {
+          "size": "Black / 5",
+          "id": "52807964131559",
+          "price": 1019,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/RAPIDCR_22L-1107_BLACK-PINK_02.jpg?v=1791799935&width=480"
+        },
+        {
+          "size": "Black / 6",
+          "id": "52807964164327",
+          "price": 1019,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/RAPIDCR_22L-1107_BLACK-PINK_02.jpg?v=1791799935&width=480"
+        },
+        {
+          "size": "Black / 7",
+          "id": "52807964197095",
+          "price": 1019,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/RAPIDCR_22L-1107_BLACK-PINK_02.jpg?v=1791799935&width=480"
+        },
+        {
+          "size": "Black / 8",
+          "id": "52807964229863",
+          "price": 1019,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/RAPIDCR_22L-1107_BLACK-PINK_02.jpg?v=1791799935&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://www.campusshoes.com/products/garu-n-ivory-sky-blu-womens-walking-shoes",
+      "store": "Campus",
+      "type": "Shoes",
+      "style": "Sport",
+      "collection": "Women",
+      "id": "store-9619338395879",
+      "name": "GARU-N White Women's Walking Shoes",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/GARU_22L-1056_IVORY-SKYBLU_01.webp?v=1778065845&width=480",
+      "variants": [
+        {
+          "size": "White / 4",
+          "id": "52274402132199",
+          "price": 1049,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/GARU_22L-1056_IVORY-SKYBLU_02.jpg?v=1778065845&width=480"
+        },
+        {
+          "size": "White / 5",
+          "id": "52274402164967",
+          "price": 1049,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/GARU_22L-1056_IVORY-SKYBLU_02.jpg?v=1778065845&width=480"
+        },
+        {
+          "size": "White / 6",
+          "id": "52274402197735",
+          "price": 1049,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/GARU_22L-1056_IVORY-SKYBLU_02.jpg?v=1778065845&width=480"
+        },
+        {
+          "size": "White / 7",
+          "id": "52274402230503",
+          "price": 1049,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/GARU_22L-1056_IVORY-SKYBLU_02.jpg?v=1778065845&width=480"
+        },
+        {
+          "size": "White / 8",
+          "id": "52274402263271",
+          "price": 1049,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/GARU_22L-1056_IVORY-SKYBLU_02.jpg?v=1778065845&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://www.campusshoes.com/products/creo-n-l-sky-peach-womens-running-shoes",
+      "store": "Campus",
+      "type": "Shoes",
+      "style": "Sport",
+      "collection": "Women",
+      "id": "store-9619338789095",
+      "name": "CREO-N Sky Blue Women's Running Shoes",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/CREO_22L-1055_LSKY-PEACH_01.webp?v=1778065234&width=480",
+      "variants": [
+        {
+          "size": "Sky Blue / 4",
+          "id": "52274403868903",
+          "price": 1199
+        },
+        {
+          "size": "Sky Blue / 5",
+          "id": "52274403901671",
+          "price": 1199
+        },
+        {
+          "size": "Sky Blue / 6",
+          "id": "52274403934439",
+          "price": 1199
+        },
+        {
+          "size": "Sky Blue / 7",
+          "id": "52274403967207",
+          "price": 1199
+        }
+      ]
+    },
+    {
+      "url": "https://www.campusshoes.com/products/zoe-plus-l-gry-b-pink-womens-walking-shoes",
+      "store": "Campus",
+      "type": "Shoes",
+      "style": "Sport",
+      "collection": "Women",
+      "id": "store-9719075930343",
+      "name": "ZOE PLUS Grey Women's Walking Shoes",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ZOE-PLUSE_10G-149_L.GRY-B.PINK_2.jpg?v=1789557580&width=480",
+      "variants": [
+        {
+          "size": "Grey / 4",
+          "id": "52642889138407",
+          "price": 729,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ZOE-PLUSE_10G-149_L.GRY-B.PINK_2.jpg?v=1789557580&width=480"
+        },
+        {
+          "size": "Grey / 5",
+          "id": "52642889171175",
+          "price": 729,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ZOE-PLUSE_10G-149_L.GRY-B.PINK_2.jpg?v=1789557580&width=480"
+        },
+        {
+          "size": "Grey / 6",
+          "id": "52642889203943",
+          "price": 729,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ZOE-PLUSE_10G-149_L.GRY-B.PINK_2.jpg?v=1789557580&width=480"
+        },
+        {
+          "size": "Grey / 7",
+          "id": "52642889236711",
+          "price": 729,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ZOE-PLUSE_10G-149_L.GRY-B.PINK_2.jpg?v=1789557580&width=480"
+        },
+        {
+          "size": "Grey / 8",
+          "id": "52642889269479",
+          "price": 729,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ZOE-PLUSE_10G-149_L.GRY-B.PINK_2.jpg?v=1789557580&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://www.campusshoes.com/products/womens-taupe-straight-fit-track-pants-3",
+      "store": "Campus",
+      "type": "Bottom",
+      "style": "Sport",
+      "collection": "Women",
+      "id": "store-10337591656679",
+      "name": "Women's Taupe Straight Fit Track Pants",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWB4P1027-TAUPE_01.jpg?v=1791374452&width=480",
+      "variants": [
+        {
+          "size": "Taupe / 28",
+          "id": "52779305205991",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWB4P1027-TAUPE_01.jpg?v=1791374452&width=480"
+        },
+        {
+          "size": "Taupe / 30",
+          "id": "52779305238759",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWB4P1027-TAUPE_01.jpg?v=1791374452&width=480"
+        },
+        {
+          "size": "Taupe / 32",
+          "id": "52779305271527",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWB4P1027-TAUPE_01.jpg?v=1791374452&width=480"
+        },
+        {
+          "size": "Taupe / 34",
+          "id": "52779305304295",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWB4P1027-TAUPE_01.jpg?v=1791374452&width=480"
+        },
+        {
+          "size": "Taupe / 36",
+          "id": "52779305337063",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWB4P1027-TAUPE_01.jpg?v=1791374452&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://www.campusshoes.com/products/womens-black-straight-fit-track-pants-4",
+      "store": "Campus",
+      "type": "Bottom",
+      "style": "Sport",
+      "collection": "Women",
+      "id": "store-10337591722215",
+      "name": "Women's Black Straight Fit Track Pants",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWB4P1027-BLACK_01.jpg?v=1791374357&width=480",
+      "variants": [
+        {
+          "size": "Black / 28",
+          "id": "52779305402599",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWB4P1027-BLACK_01.jpg?v=1791374357&width=480"
+        },
+        {
+          "size": "Black / 30",
+          "id": "52779305435367",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWB4P1027-BLACK_01.jpg?v=1791374357&width=480"
+        },
+        {
+          "size": "Black / 32",
+          "id": "52779305468135",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWB4P1027-BLACK_01.jpg?v=1791374357&width=480"
+        },
+        {
+          "size": "Black / 34",
+          "id": "52779305500903",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWB4P1027-BLACK_01.jpg?v=1791374357&width=480"
+        },
+        {
+          "size": "Black / 36",
+          "id": "52779305533671",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/APWB4P1027-BLACK_01.jpg?v=1791374357&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://freakins.com/products/women-mid-blue-high-rise-stretchable-wide-leg-jeans",
+      "store": "Freakins",
+      "type": "Bottom",
+      "style": "Street",
+      "collection": "Women",
+      "id": "store-10438019481875",
+      "name": "Wide Jeans",
+      "photo": "https://cdn.shopify.com/s/files/1/0995/7995/3427/files/FKE11767_3.jpg?v=1782461963&width=480",
+      "variants": [
+        {
+          "size": "26",
+          "id": "54345382035731",
+          "price": 2399
+        },
+        {
+          "size": "28",
+          "id": "54345382068499",
+          "price": 2399
+        },
+        {
+          "size": "30",
+          "id": "54345382101267",
+          "price": 2399
+        },
+        {
+          "size": "32",
+          "id": "54345382134035",
+          "price": 2399
+        },
+        {
+          "size": "34",
+          "id": "54345382166803",
+          "price": 2399
+        }
+      ]
+    },
+    {
+      "url": "https://freakins.com/products/women-jet-black-high-rise-stretchable-wide-leg-jeans",
+      "store": "Freakins",
+      "type": "Bottom",
+      "style": "Street",
+      "collection": "Women",
+      "id": "store-10438019285267",
+      "name": "Wide Jeans",
+      "photo": "https://cdn.shopify.com/s/files/1/0995/7995/3427/files/FKE11777_2.jpg?v=1782461985&width=480",
+      "variants": [
+        {
+          "size": "26",
+          "id": "54345381052691",
+          "price": 2399
+        },
+        {
+          "size": "28",
+          "id": "54345381085459",
+          "price": 2399
+        },
+        {
+          "size": "30",
+          "id": "54345381118227",
+          "price": 2399
+        },
+        {
+          "size": "32",
+          "id": "54345381150995",
+          "price": 2399
+        },
+        {
+          "size": "34",
+          "id": "54345381183763",
+          "price": 2399
+        }
+      ]
+    },
+    {
+      "url": "https://freakins.com/products/women-blue-high-rise-stretchable-straight-jeans",
+      "store": "Freakins",
+      "type": "Bottom",
+      "style": "Street",
+      "collection": "Women",
+      "id": "store-10438018957587",
+      "name": "Straight Jeans",
+      "photo": "https://cdn.shopify.com/s/files/1/0995/7995/3427/files/FKE11995_1.jpg?v=1782461942&width=480",
+      "variants": [
+        {
+          "size": "26",
+          "id": "54345379479827",
+          "price": 2399
+        },
+        {
+          "size": "28",
+          "id": "54345379512595",
+          "price": 2399
+        },
+        {
+          "size": "30",
+          "id": "54345379545363",
+          "price": 2399
+        },
+        {
+          "size": "32",
+          "id": "54345379578131",
+          "price": 2399
+        },
+        {
+          "size": "34",
+          "id": "54345379610899",
+          "price": 2399
+        }
+      ]
+    },
+    {
+      "url": "https://blissclub.com/products/the-last-tee-v-neck",
+      "store": "Blissclub",
+      "type": "Top",
+      "style": "Street",
+      "collection": "Women",
+      "id": "store-10325593129216",
+      "name": "The Last Tee - V Neck",
+      "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/products/last-tee-v-neck-2538780.jpg?v=1781850107&width=480",
+      "variants": [
+        {
+          "size": "Wahida White Cloud / XS-elene",
+          "id": "51052106219776",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1994915.jpg?v=1782720150&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / S-elene",
+          "id": "51052106252544",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1994915.jpg?v=1782720150&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / M-aia",
+          "id": "51052106285312",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1994915.jpg?v=1782720150&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / L-una",
+          "id": "51052106318080",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1994915.jpg?v=1782720150&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / XL-una",
+          "id": "51052106350848",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1994915.jpg?v=1782720150&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / 2XL-una",
+          "id": "51052106383616",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1994915.jpg?v=1782720150&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / 3XL-una",
+          "id": "51052106416384",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1994915.jpg?v=1782720150&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / 4XL-una",
+          "id": "51052106449152",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1994915.jpg?v=1782720150&width=480"
+        },
+        {
+          "size": "Bliss Black / XS-elene",
+          "id": "51052106481920",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1025521.jpg?v=1781850515&width=480"
+        },
+        {
+          "size": "Bliss Black / S-elene",
+          "id": "51052106514688",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1025521.jpg?v=1781850515&width=480"
+        },
+        {
+          "size": "Bliss Black / M-aia",
+          "id": "51052106547456",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1025521.jpg?v=1781850515&width=480"
+        },
+        {
+          "size": "Bliss Black / L-una",
+          "id": "51052106580224",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1025521.jpg?v=1781850515&width=480"
+        },
+        {
+          "size": "Bliss Black / XL-una",
+          "id": "51052106612992",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1025521.jpg?v=1781850515&width=480"
+        },
+        {
+          "size": "Bliss Black / 2XL-una",
+          "id": "51052106645760",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1025521.jpg?v=1781850515&width=480"
+        },
+        {
+          "size": "Bliss Black / 3XL-una",
+          "id": "51052106678528",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1025521.jpg?v=1781850515&width=480"
+        },
+        {
+          "size": "Bliss Black / 4XL-una",
+          "id": "51052106711296",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1025521.jpg?v=1781850515&width=480"
+        },
+        {
+          "size": "Tara Teal Sea / XS-elene",
+          "id": "51052106744064",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7939460.jpg?v=1790722388&width=480"
+        },
+        {
+          "size": "Tara Teal Sea / S-elene",
+          "id": "51052106776832",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7939460.jpg?v=1790722388&width=480"
+        },
+        {
+          "size": "Tara Teal Sea / M-aia",
+          "id": "51052106809600",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7939460.jpg?v=1790722388&width=480"
+        },
+        {
+          "size": "Tara Teal Sea / L-una",
+          "id": "51052106842368",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7939460.jpg?v=1790722388&width=480"
+        },
+        {
+          "size": "Tara Teal Sea / XL-una",
+          "id": "51052106875136",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7939460.jpg?v=1790722388&width=480"
+        },
+        {
+          "size": "Tara Teal Sea / 4XL-una",
+          "id": "51052106973440",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7939460.jpg?v=1790722388&width=480"
+        },
+        {
+          "size": "Mandy Maroon / XS-elene",
+          "id": "51052107006208",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7112634.jpg?v=1781850573&width=480"
+        },
+        {
+          "size": "Mandy Maroon / S-elene",
+          "id": "51052107038976",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7112634.jpg?v=1781850573&width=480"
+        },
+        {
+          "size": "Mandy Maroon / M-aia",
+          "id": "51052107071744",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7112634.jpg?v=1781850573&width=480"
+        },
+        {
+          "size": "Mandy Maroon / L-una",
+          "id": "51052107104512",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7112634.jpg?v=1781850573&width=480"
+        },
+        {
+          "size": "Mandy Maroon / XL-una",
+          "id": "51052107137280",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7112634.jpg?v=1781850573&width=480"
+        },
+        {
+          "size": "Mandy Maroon / 2XL-una",
+          "id": "51052107170048",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7112634.jpg?v=1781850573&width=480"
+        },
+        {
+          "size": "Mandy Maroon / 3XL-una",
+          "id": "51052107202816",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7112634.jpg?v=1781850573&width=480"
+        },
+        {
+          "size": "Mandy Maroon / 4XL-una",
+          "id": "51052107235584",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-7112634.jpg?v=1781850573&width=480"
+        },
+        {
+          "size": "Prachi Purple Rebel / 2XL-una",
+          "id": "51052107432192",
+          "price": 999
+        },
+        {
+          "size": "Barkha Brown Taupe / S-elene",
+          "id": "51052107825408",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2092643.jpg?v=1782720150&width=480"
+        },
+        {
+          "size": "Barkha Brown Taupe / M-aia",
+          "id": "51052107858176",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2092643.jpg?v=1782720150&width=480"
+        },
+        {
+          "size": "Barkha Brown Taupe / 3XL-una",
+          "id": "51052107989248",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2092643.jpg?v=1782720150&width=480"
+        },
+        {
+          "size": "Yasmeen Yellow / XS-elene",
+          "id": "51052108054784",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2867248.jpg?v=1781850865&width=480"
+        },
+        {
+          "size": "Yasmeen Yellow / M-aia",
+          "id": "51052108120320",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2867248.jpg?v=1781850865&width=480"
+        },
+        {
+          "size": "Yasmeen Yellow / L-una",
+          "id": "51052108153088",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2867248.jpg?v=1781850865&width=480"
+        },
+        {
+          "size": "Yasmeen Yellow / 2XL-una",
+          "id": "51052108218624",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2867248.jpg?v=1781850865&width=480"
+        },
+        {
+          "size": "Yasmeen Yellow / 3XL-una",
+          "id": "51052108251392",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2867248.jpg?v=1781850865&width=480"
+        },
+        {
+          "size": "Yasmeen Yellow / 4XL-una",
+          "id": "51052108284160",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2867248.jpg?v=1781850865&width=480"
+        },
+        {
+          "size": "Naina Navy / XS-elene",
+          "id": "51052108316928",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-6807182.jpg?v=1781850454&width=480"
+        },
+        {
+          "size": "Naina Navy / 4XL-una",
+          "id": "51052108546304",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-6807182.jpg?v=1781850454&width=480"
+        },
+        {
+          "size": "Baani Beige Camel / XS-elene",
+          "id": "51052108579072",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-3282218.jpg?v=1781850976&width=480"
+        },
+        {
+          "size": "Gargi Green Seaweed / XS-elene",
+          "id": "51052108841216",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2360256.jpg?v=1781851095&width=480"
+        },
+        {
+          "size": "Gargi Green Seaweed / S-elene",
+          "id": "51052108873984",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2360256.jpg?v=1781851095&width=480"
+        },
+        {
+          "size": "Gargi Green Seaweed / M-aia",
+          "id": "51052108906752",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2360256.jpg?v=1781851095&width=480"
+        },
+        {
+          "size": "Gargi Green Seaweed / L-una",
+          "id": "51052108939520",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2360256.jpg?v=1781851095&width=480"
+        },
+        {
+          "size": "Gargi Green Seaweed / 2XL-una",
+          "id": "51052109005056",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2360256.jpg?v=1781851095&width=480"
+        },
+        {
+          "size": "Gargi Green Seaweed / 3XL-una",
+          "id": "51052109037824",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2360256.jpg?v=1781851095&width=480"
+        },
+        {
+          "size": "Gargi Green Seaweed / 4XL-una",
+          "id": "51052109070592",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2360256.jpg?v=1781851095&width=480"
+        },
+        {
+          "size": "Olivia Olive Earth / XS-elene",
+          "id": "51052109103360",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-9229089.jpg?v=1781850688&width=480"
+        },
+        {
+          "size": "Olivia Olive Earth / S-elene",
+          "id": "51052109136128",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-9229089.jpg?v=1781850688&width=480"
+        },
+        {
+          "size": "Olivia Olive Earth / XL-una",
+          "id": "51052109234432",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-9229089.jpg?v=1781850688&width=480"
+        },
+        {
+          "size": "Bliss Peach / XS-elene",
+          "id": "51052109365504",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-4320393.jpg?v=1781850746&width=480"
+        },
+        {
+          "size": "Bliss Peach / M-aia",
+          "id": "51052109431040",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-4320393.jpg?v=1781850746&width=480"
+        },
+        {
+          "size": "Bliss Peach / 3XL-una",
+          "id": "51052109562112",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-4320393.jpg?v=1781850746&width=480"
+        },
+        {
+          "size": "Bliss Peach / 4XL-una",
+          "id": "51052109594880",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-4320393.jpg?v=1781850746&width=480"
+        },
+        {
+          "size": "Baani Beige Cream / L-una",
+          "id": "51052109725952",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1945335.jpg?v=1781850688&width=480"
+        },
+        {
+          "size": "Baani Beige Cream / 2XL-una",
+          "id": "51052109791488",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-1945335.jpg?v=1781850688&width=480"
+        },
+        {
+          "size": "Penelope Pink / XS-elene",
+          "id": "51052110151936",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2519962.jpg?v=1781850397&width=480"
+        },
+        {
+          "size": "Penelope Pink / S-elene",
+          "id": "51052110184704",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2519962.jpg?v=1781850397&width=480"
+        },
+        {
+          "size": "Penelope Pink / XL-una",
+          "id": "51052110283008",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2519962.jpg?v=1781850397&width=480"
+        },
+        {
+          "size": "Penelope Pink / 4XL-una",
+          "id": "51052110381312",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2519962.jpg?v=1781850397&width=480"
+        },
+        {
+          "size": "Baani Beige Biscotti / XS-elene",
+          "id": "51052110414080",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2519962.jpg?v=1781850397&width=480"
+        },
+        {
+          "size": "Baani Beige Biscotti / S-elene",
+          "id": "51052110446848",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2519962.jpg?v=1781850397&width=480"
+        },
+        {
+          "size": "Baani Beige Biscotti / M-aia",
+          "id": "51052110479616",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2519962.jpg?v=1781850397&width=480"
+        },
+        {
+          "size": "Baani Beige Biscotti / L-una",
+          "id": "51052110512384",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2519962.jpg?v=1781850397&width=480"
+        },
+        {
+          "size": "Baani Beige Biscotti / XL-una",
+          "id": "51052110545152",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2519962.jpg?v=1781850397&width=480"
+        },
+        {
+          "size": "Baani Beige Biscotti / 2XL-una",
+          "id": "51052110577920",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2519962.jpg?v=1781850397&width=480"
+        },
+        {
+          "size": "Baani Beige Biscotti / 3XL-una",
+          "id": "51052110610688",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2519962.jpg?v=1781850397&width=480"
+        },
+        {
+          "size": "Baani Beige Biscotti / 4XL-una",
+          "id": "51052110643456",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-v-neck-2519962.jpg?v=1781850397&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://blissclub.com/products/the-last-tee-boyfriend",
+      "store": "Blissclub",
+      "type": "Top",
+      "style": "Street",
+      "collection": "Women",
+      "id": "store-10325091746048",
+      "name": "The Last Tee - Boyfriend",
+      "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-2934388.jpg?v=1781849927&width=480",
+      "variants": [
+        {
+          "size": "Pamela Pink Rose / L-una",
+          "id": "51050094362880",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-5550469.png?v=1789241528&width=480"
+        },
+        {
+          "size": "Pamela Pink Rose / XL-una",
+          "id": "51050094395648",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-5550469.png?v=1789241528&width=480"
+        },
+        {
+          "size": "Pamela Pink Rose / 2XL-una",
+          "id": "51050094428416",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-5550469.png?v=1789241528&width=480"
+        },
+        {
+          "size": "Pamela Pink Rose / 3XL-una",
+          "id": "51050094461184",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-5550469.png?v=1789241528&width=480"
+        },
+        {
+          "size": "Pamela Pink Rose / 4XL-una",
+          "id": "51050094493952",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-5550469.png?v=1789241528&width=480"
+        },
+        {
+          "size": "Bliss Black / XS-elene",
+          "id": "51050094526720",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4605999.jpg?v=1781850038&width=480"
+        },
+        {
+          "size": "Bliss Black / S-elene",
+          "id": "51050094559488",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4605999.jpg?v=1781850038&width=480"
+        },
+        {
+          "size": "Bliss Black / M-aia",
+          "id": "51050094592256",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4605999.jpg?v=1781850038&width=480"
+        },
+        {
+          "size": "Bliss Black / L-una",
+          "id": "51050094625024",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4605999.jpg?v=1781850038&width=480"
+        },
+        {
+          "size": "Bliss Black / XL-una",
+          "id": "51050094657792",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4605999.jpg?v=1781850038&width=480"
+        },
+        {
+          "size": "Bliss Black / 2XL-una",
+          "id": "51050094690560",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4605999.jpg?v=1781850038&width=480"
+        },
+        {
+          "size": "Bliss Black / 3XL-una",
+          "id": "51050094723328",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4605999.jpg?v=1781850038&width=480"
+        },
+        {
+          "size": "Bliss Black / 4XL-una",
+          "id": "51050094756096",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4605999.jpg?v=1781850038&width=480"
+        },
+        {
+          "size": "Prachi Purple Mulberry / XS-elene",
+          "id": "51050094788864",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Mulberry / S-elene",
+          "id": "51050094821632",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Mulberry / M-aia",
+          "id": "51050094854400",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Mulberry / L-una",
+          "id": "51050094887168",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Mulberry / XL-una",
+          "id": "51050094919936",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Mulberry / 2XL-una",
+          "id": "51050094952704",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Mulberry / 3XL-una",
+          "id": "51050094985472",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Mulberry / 4XL-una",
+          "id": "51050095018240",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Pamela Pink Sugar / L-una",
+          "id": "51050095149312",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-1434665.jpg?v=1781851215&width=480"
+        },
+        {
+          "size": "Barkha Brown Taupe / XS-elene",
+          "id": "51050095313152",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7864226.jpg?v=1782539421&width=480"
+        },
+        {
+          "size": "Barkha Brown Taupe / M-aia",
+          "id": "51050095378688",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7864226.jpg?v=1782539421&width=480"
+        },
+        {
+          "size": "Barkha Brown Taupe / L-una",
+          "id": "51050095411456",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7864226.jpg?v=1782539421&width=480"
+        },
+        {
+          "size": "Barkha Brown Taupe / XL-una",
+          "id": "51050095444224",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7864226.jpg?v=1782539421&width=480"
+        },
+        {
+          "size": "Barkha Brown Taupe / 2XL-una",
+          "id": "51050095476992",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7864226.jpg?v=1782539421&width=480"
+        },
+        {
+          "size": "Barkha Brown Taupe / 3XL-una",
+          "id": "51050095509760",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7864226.jpg?v=1782539421&width=480"
+        },
+        {
+          "size": "Diving into Bliss - Baani Beige Cream / XS-elene",
+          "id": "51050095575296",
+          "price": 1199,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-5054505.jpg?v=1781850916&width=480"
+        },
+        {
+          "size": "Mandy Maroon / XS-elene",
+          "id": "51050095837440",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-5605957.jpg?v=1781850038&width=480"
+        },
+        {
+          "size": "Wahida White Salt / XS-elene",
+          "id": "51050096099584",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-6397488.jpg?v=1781850746&width=480"
+        },
+        {
+          "size": "Wahida White Salt / L-una",
+          "id": "51050096197888",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-6397488.jpg?v=1781850746&width=480"
+        },
+        {
+          "size": "Keep Moving - Baani Beige Cream / 4XL-una",
+          "id": "51050096591104",
+          "price": 1199,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-3534940.jpg?v=1781850916&width=480"
+        },
+        {
+          "size": "Barkha Brown Ash / XS-elene",
+          "id": "51050096623872",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7496225.jpg?v=1781850856&width=480"
+        },
+        {
+          "size": "Barkha Brown Ash / S-elene",
+          "id": "51050096656640",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7496225.jpg?v=1781850856&width=480"
+        },
+        {
+          "size": "Barkha Brown Ash / XL-una",
+          "id": "51050096754944",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7496225.jpg?v=1781850856&width=480"
+        },
+        {
+          "size": "Barkha Brown Ash / 2XL-una",
+          "id": "51050096787712",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7496225.jpg?v=1781850856&width=480"
+        },
+        {
+          "size": "Barkha Brown Ash / 3XL-una",
+          "id": "51050096820480",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7496225.jpg?v=1781850856&width=480"
+        },
+        {
+          "size": "Barkha Brown Ash / 4XL-una",
+          "id": "51050096853248",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7496225.jpg?v=1781850856&width=480"
+        },
+        {
+          "size": "Barkha Brown / S-elene",
+          "id": "51050096918784",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7072490.jpg?v=1781850855&width=480"
+        },
+        {
+          "size": "Barkha Brown / XL-una",
+          "id": "51050097017088",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-7072490.jpg?v=1781850855&width=480"
+        },
+        {
+          "size": "Baani Beige Biscotti / XS-elene",
+          "id": "51050097148160",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4374941.jpg?v=1781850686&width=480"
+        },
+        {
+          "size": "Baani Beige Biscotti / M-aia",
+          "id": "51050097213696",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4374941.jpg?v=1781850686&width=480"
+        },
+        {
+          "size": "Baani Beige Biscotti / 2XL-una",
+          "id": "51050097312000",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4374941.jpg?v=1781850686&width=480"
+        },
+        {
+          "size": "Olivia Olive Earth / XS-elene",
+          "id": "51050097410304",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-5643834.jpg?v=1781850217&width=480"
+        },
+        {
+          "size": "Olivia Olive Earth / 3XL-una",
+          "id": "51050097606912",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-5643834.jpg?v=1781850217&width=480"
+        },
+        {
+          "size": "Prachi Purple Wine / XS-elene",
+          "id": "51050097672448",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Wine / S-elene",
+          "id": "51050097705216",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Wine / M-aia",
+          "id": "51050097737984",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Wine / L-una",
+          "id": "51050097770752",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Wine / XL-una",
+          "id": "51050097803520",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Wine / 2XL-una",
+          "id": "51050097836288",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Wine / 3XL-una",
+          "id": "51050097869056",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Prachi Purple Wine / 4XL-una",
+          "id": "51050097901824",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9327712.jpg?v=1790722333&width=480"
+        },
+        {
+          "size": "Baani Beige Cream / 3XL-una",
+          "id": "51050098131200",
+          "price": 999
+        },
+        {
+          "size": "Bliss Peach / XS-elene",
+          "id": "51050098196736",
+          "price": 999
+        },
+        {
+          "size": "Bliss Peach Graphic / XS-elene",
+          "id": "51050098458880",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9717987.jpg?v=1781850392&width=480"
+        },
+        {
+          "size": "Bliss Peach Graphic / S-elene",
+          "id": "51050098491648",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9717987.jpg?v=1781850392&width=480"
+        },
+        {
+          "size": "Bliss Peach Graphic / M-aia",
+          "id": "51050098524416",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9717987.jpg?v=1781850392&width=480"
+        },
+        {
+          "size": "Bliss Peach Graphic / 2XL-una",
+          "id": "51050098622720",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9717987.jpg?v=1781850392&width=480"
+        },
+        {
+          "size": "Bliss Peach Graphic / 3XL-una",
+          "id": "51050098655488",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9717987.jpg?v=1781850392&width=480"
+        },
+        {
+          "size": "Bliss Peach Graphic / 4XL-una",
+          "id": "51050098688256",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-9717987.jpg?v=1781850392&width=480"
+        },
+        {
+          "size": "Gargi Green Seaweed / XS-elene",
+          "id": "51050098721024",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4284327.jpg?v=1781850626&width=480"
+        },
+        {
+          "size": "Gargi Green Seaweed / S-elene",
+          "id": "51050098753792",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4284327.jpg?v=1781850626&width=480"
+        },
+        {
+          "size": "Gargi Green Seaweed / L-una",
+          "id": "51050098819328",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4284327.jpg?v=1781850626&width=480"
+        },
+        {
+          "size": "Gargi Green Seaweed / 4XL-una",
+          "id": "51050098950400",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-4284327.jpg?v=1781850626&width=480"
+        },
+        {
+          "size": "Bulbull Burgundy Maroon / XS-elene",
+          "id": "51050098983168",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/last-tee-boyfriend-3251832.jpg?v=1782539421&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://blissclub.com/products/cloud-baby-tee",
+      "store": "Blissclub",
+      "type": "Top",
+      "style": "Street",
+      "collection": "Women",
+      "id": "store-9467730788608",
+      "name": "Cloud Baby Tee",
+      "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-4055362.jpg?v=1781848396&width=480",
+      "variants": [
+        {
+          "size": "Wahida White Cloud / XS-elene",
+          "id": "48784188866816",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-8198087.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / S-elene",
+          "id": "48784188899584",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-8198087.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / M-aia",
+          "id": "48784188932352",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-8198087.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / L-una",
+          "id": "48784188965120",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-8198087.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / XL-una",
+          "id": "48784188997888",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-8198087.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / 2XL-una",
+          "id": "48784189030656",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-8198087.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / 3XL-una",
+          "id": "48784189063424",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-8198087.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Wahida White Cloud / 4XL-una",
+          "id": "48784189096192",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-8198087.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Bliss Black / XS-elene",
+          "id": "48784187621632",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-4055362.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Bliss Black / S-elene",
+          "id": "48784187654400",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-4055362.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Bliss Black / M-aia",
+          "id": "48784187687168",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-4055362.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Bliss Black / L-una",
+          "id": "48784187719936",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-4055362.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Bliss Black / XL-una",
+          "id": "48784187752704",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-4055362.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Bliss Black / 2XL-una",
+          "id": "48784187785472",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-4055362.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Bliss Black / 3XL-una",
+          "id": "48784187818240",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-4055362.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Bliss Black / 4XL-una",
+          "id": "48784187851008",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-4055362.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Baani Beige Toast / XS-elene",
+          "id": "48784188604672",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-1915908.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Baani Beige Toast / M-aia",
+          "id": "48784188670208",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-1915908.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Baani Beige Toast / L-una",
+          "id": "48784188702976",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-1915908.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Baani Beige Toast / XL-una",
+          "id": "48784188735744",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-1915908.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Baani Beige Toast / 2XL-una",
+          "id": "48784188768512",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-1915908.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Baani Beige Toast / 3XL-una",
+          "id": "48784188801280",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-1915908.jpg?v=1781848396&width=480"
+        },
+        {
+          "size": "Baani Beige Toast / 4XL-una",
+          "id": "48784188834048",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/cloud-baby-tee-1915908.jpg?v=1781848396&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://blissclub.com/products/the-ultimate-flare-pants-lite",
+      "store": "Blissclub",
+      "type": "Bottom",
+      "style": "Sport",
+      "collection": "Women",
+      "id": "store-10305644003584",
+      "name": "The Ultimate Flare Pants - Lite",
+      "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/test-product-color-hide-2800051.jpg?v=1781848754&width=480",
+      "variants": [
+        {
+          "size": "Barkha Brown / 3XL-una",
+          "id": "50980760256768",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/test-product-color-hide-2573489.jpg?v=1781849777&width=480"
+        },
+        {
+          "size": "Barkha Brown / 4XL-una",
+          "id": "50980760289536",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/test-product-color-hide-2573489.jpg?v=1781849777&width=480"
+        },
+        {
+          "size": "Pamela Pink Rouge / 3XL-una",
+          "id": "50980760781056",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/the-ultimate-flare-pants-lite-1070239.webp?v=1794925930&width=480"
+        },
+        {
+          "size": "Pamela Pink Rouge / 4XL-una",
+          "id": "50980760813824",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/the-ultimate-flare-pants-lite-1070239.webp?v=1794925930&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://blissclub.com/products/ultimate-cuffed-joggers",
+      "store": "Blissclub",
+      "type": "Bottom",
+      "style": "Sport",
+      "collection": "Women",
+      "id": "store-9249958592768",
+      "name": "Ultimate Cuffed Joggers",
+      "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/ultimate-cuffed-joggers-3816801.jpg?v=1781848476&width=480",
+      "variants": [
+        {
+          "size": "Prachi Purple Rebel / XS-elene / Tall - Above 5'5",
+          "id": "47304268677376",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/ultimate-cuffed-joggers-5450903.jpg?v=1781848476&width=480"
+        },
+        {
+          "size": "Bliss Black / XS-elene / Tall - Above 5'5",
+          "id": "47304268546304",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/ultimate-cuffed-joggers-3816801.jpg?v=1781848476&width=480"
+        },
+        {
+          "size": "Bliss Black / M-aia / Regular - Upto 5'4",
+          "id": "47304268906752",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/ultimate-cuffed-joggers-3816801.jpg?v=1781848476&width=480"
+        },
+        {
+          "size": "Bliss Black / 2XL-una / Tall - Above 5'5",
+          "id": "47304269529344",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/ultimate-cuffed-joggers-3816801.jpg?v=1781848476&width=480"
+        },
+        {
+          "size": "Bliss Black / 3XL-una / Tall - Above 5'5",
+          "id": "47304269725952",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/ultimate-cuffed-joggers-3816801.jpg?v=1781848476&width=480"
+        },
+        {
+          "size": "Naina Navy / XS-elene / Regular - Upto 5'4",
+          "id": "47304268579072",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/ultimate-cuffed-joggers-4240193.jpg?v=1781848476&width=480"
+        },
+        {
+          "size": "Naina Navy / S-elene / Regular - Upto 5'4",
+          "id": "47304268775680",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/ultimate-cuffed-joggers-4240193.jpg?v=1781848476&width=480"
+        },
+        {
+          "size": "Naina Navy / M-aia / Regular - Upto 5'4",
+          "id": "47304268972288",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/ultimate-cuffed-joggers-4240193.jpg?v=1781848476&width=480"
+        },
+        {
+          "size": "Naina Navy / M-aia / Tall - Above 5'5",
+          "id": "47304269005056",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/ultimate-cuffed-joggers-4240193.jpg?v=1781848476&width=480"
+        },
+        {
+          "size": "Naina Navy / 3XL-una / Regular - Upto 5'4",
+          "id": "47304269758720",
+          "price": 999,
+          "photo": "https://cdn.shopify.com/s/files/1/0404/0196/1115/files/ultimate-cuffed-joggers-4240193.jpg?v=1781848476&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://www.only.in/products/902220501-printed-long-cotton-shirt",
+      "store": "ONLY",
+      "type": "Top",
+      "style": "Classic",
+      "collection": "Women",
+      "id": "store-9116870574294",
+      "name": "Printed Long Cotton Shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/0748/1049/1094/files/902220501_g0_487a9052-7644-40c7-89a7-18bf88821f56.jpg?v=1759741361&width=480",
+      "variants": [
+        {
+          "size": "XS",
+          "id": "47347289325782",
+          "price": 1520
+        },
+        {
+          "size": "S",
+          "id": "47347289358550",
+          "price": 1520
+        },
+        {
+          "size": "M",
+          "id": "47347289391318",
+          "price": 1520
+        },
+        {
+          "size": "L",
+          "id": "47347289424086",
+          "price": 1520
+        },
+        {
+          "size": "XL",
+          "id": "47347289456854",
+          "price": 1520
+        }
+      ]
+    },
+    {
+      "url": "https://www.only.in/products/902154601-vintage-washed-denim-shirt",
+      "store": "ONLY",
+      "type": "Top",
+      "style": "Classic",
+      "collection": "Women",
+      "id": "store-9116869656790",
+      "name": "Vintage Washed Denim Shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/0748/1049/1094/files/902154601_g0_77bcdac9-d700-4d44-98d0-10b4a38632f7.jpg?v=1759741335&width=480",
+      "variants": [
+        {
+          "size": "XS",
+          "id": "47347285590230",
+          "price": 2659
+        },
+        {
+          "size": "S",
+          "id": "47347285622998",
+          "price": 2659
+        },
+        {
+          "size": "M",
+          "id": "47347285655766",
+          "price": 2659
+        },
+        {
+          "size": "L",
+          "id": "47347285688534",
+          "price": 2659
+        }
+      ]
+    },
+    {
+      "url": "https://www.only.in/products/902075901-patrick-printed-cotton-t-shirt",
+      "store": "ONLY",
+      "type": "Top",
+      "style": "Classic",
+      "collection": "Women",
+      "id": "store-9071743533270",
+      "name": "SpongeBob Cotton T-shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/0748/1049/1094/files/902075901_g0_e9421069-f68c-43d9-9280-6c64a0813136.jpg?v=1755595065&width=480",
+      "variants": [
+        {
+          "size": "XS",
+          "id": "47170610659542",
+          "price": 1120
+        },
+        {
+          "size": "S",
+          "id": "47170610692310",
+          "price": 1120
+        },
+        {
+          "size": "M",
+          "id": "47170610725078",
+          "price": 1120
+        },
+        {
+          "size": "L",
+          "id": "47170610757846",
+          "price": 1120
+        },
+        {
+          "size": "XL",
+          "id": "47170610790614",
+          "price": 1120
+        }
+      ]
+    },
+    {
+      "url": "https://www.snitch.co.in/products/slim-fit-white-shirt-4sfs0084-04",
+      "store": "Snitch",
+      "type": "Top",
+      "style": "Classic",
+      "collection": "Men",
+      "id": "store-10447335227554",
+      "name": "White Slim Fit Shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/0420/7073/7058/files/1_result_3c3dc352-44f5-4f64-9b8b-64d60ca78329.jpg?v=1796578563&width=480",
+      "variants": [
+        {
+          "size": "White / XS",
+          "id": "51133774954658",
+          "price": 1299
+        },
+        {
+          "size": "White / S",
+          "id": "51133774987426",
+          "price": 1299
+        },
+        {
+          "size": "White / M",
+          "id": "51133775020194",
+          "price": 1299
+        },
+        {
+          "size": "White / L",
+          "id": "51133775052962",
+          "price": 1299
+        },
+        {
+          "size": "White / XL",
+          "id": "51133775085730",
+          "price": 1299
+        },
+        {
+          "size": "White / XXL",
+          "id": "51133775118498",
+          "price": 1299
+        }
+      ]
+    },
+    {
+      "url": "https://www.snitch.co.in/products/slim-fit-black-shirt-4sfs0084-02",
+      "store": "Snitch",
+      "type": "Top",
+      "style": "Classic",
+      "collection": "Men",
+      "id": "store-10447335194786",
+      "name": "Black Slim Fit Shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/0420/7073/7058/files/1_result_df7da2f5-6ca5-4d9f-abe9-f6148e928e26.jpg?v=1796578560&width=480",
+      "variants": [
+        {
+          "size": "Black / XS",
+          "id": "51133774758050",
+          "price": 1299
+        },
+        {
+          "size": "Black / S",
+          "id": "51133774790818",
+          "price": 1299
+        },
+        {
+          "size": "Black / M",
+          "id": "51133774823586",
+          "price": 1299
+        },
+        {
+          "size": "Black / L",
+          "id": "51133774856354",
+          "price": 1299
+        },
+        {
+          "size": "Black / XL",
+          "id": "51133774889122",
+          "price": 1299
+        },
+        {
+          "size": "Black / XXL",
+          "id": "51133774921890",
+          "price": 1299
+        }
+      ]
+    },
+    {
+      "url": "https://www.snitch.co.in/products/slim-fit-burgundy-shirt-4sfs0084-01",
+      "store": "Snitch",
+      "type": "Top",
+      "style": "Classic",
+      "collection": "Men",
+      "id": "store-10447335129250",
+      "name": "Burgundy Slim Fit Shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/0420/7073/7058/files/1_result_b05b99df-d598-48c7-8d25-18670c76ab14.jpg?v=1796578558&width=480",
+      "variants": [
+        {
+          "size": "Maroon / XS",
+          "id": "51133774528674",
+          "price": 1299
+        },
+        {
+          "size": "Maroon / S",
+          "id": "51133774561442",
+          "price": 1299
+        },
+        {
+          "size": "Maroon / M",
+          "id": "51133774594210",
+          "price": 1299
+        },
+        {
+          "size": "Maroon / L",
+          "id": "51133774626978",
+          "price": 1299
+        },
+        {
+          "size": "Maroon / XL",
+          "id": "51133774659746",
+          "price": 1299
+        },
+        {
+          "size": "Maroon / XXL",
+          "id": "51133774692514",
+          "price": 1299
+        }
+      ]
+    },
+    {
+      "url": "https://www.snitch.co.in/products/slim-fit-mauve-shirt-4sfs0084-05",
+      "store": "Snitch",
+      "type": "Top",
+      "style": "Classic",
+      "collection": "Men",
+      "id": "store-10439408943266",
+      "name": "Mauve Slim Fit Shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/0420/7073/7058/files/1_ba4a845a-8f8f-4ba9-a8e9-b1ab5fa13743.jpg?v=1796315834&width=480",
+      "variants": [
+        {
+          "size": "Mauve / XS",
+          "id": "51060742291618",
+          "price": 1299
+        },
+        {
+          "size": "Mauve / S",
+          "id": "51060742324386",
+          "price": 1299
+        },
+        {
+          "size": "Mauve / M",
+          "id": "51060742357154",
+          "price": 1299
+        },
+        {
+          "size": "Mauve / L",
+          "id": "51060742389922",
+          "price": 1299
+        },
+        {
+          "size": "Mauve / XL",
+          "id": "51060742422690",
+          "price": 1299
+        },
+        {
+          "size": "Mauve / XXL",
+          "id": "51060742455458",
+          "price": 1299
+        }
+      ]
+    },
+    {
+      "url": "https://www.snitch.co.in/products/washed-straight-fit-jeans-4msd4135-02",
+      "store": "Snitch",
+      "type": "Bottom",
+      "style": "Street",
+      "collection": "Men",
+      "id": "store-10391568875682",
+      "name": "Washed Straight Fit Jeans",
+      "photo": "https://cdn.shopify.com/s/files/1/0420/7073/7058/files/1_07b915de-b03c-425e-ab33-349e7c2a90ef.jpg?v=1794574828&width=480",
+      "variants": [
+        {
+          "size": "Blue / 28",
+          "id": "50868311589026",
+          "price": 1999
+        },
+        {
+          "size": "Blue / 30",
+          "id": "50868311621794",
+          "price": 1999
+        },
+        {
+          "size": "Blue / 32",
+          "id": "50868311654562",
+          "price": 1999
+        },
+        {
+          "size": "Blue / 34",
+          "id": "50868311687330",
+          "price": 1999
+        },
+        {
+          "size": "Blue / 36",
+          "id": "50868311720098",
+          "price": 1999
+        },
+        {
+          "size": "Blue / 38",
+          "id": "50868311752866",
+          "price": 1999
+        }
+      ]
+    },
+    {
+      "url": "https://www.snitch.co.in/products/washed-baggy-jeans-4je150-04",
+      "store": "Snitch",
+      "type": "Bottom",
+      "style": "Street",
+      "collection": "Men",
+      "id": "store-10447334310050",
+      "name": "Washed Baggy Jeans",
+      "photo": "https://cdn.shopify.com/s/files/1/0420/7073/7058/files/1_ce7afb07-8870-4122-b13b-cfff797244f5.jpg?v=1796578538&width=480",
+      "variants": [
+        {
+          "size": "Grey / 28",
+          "id": "51133772071074",
+          "price": 2099
+        },
+        {
+          "size": "Grey / 30",
+          "id": "51133772103842",
+          "price": 2099
+        },
+        {
+          "size": "Grey / 32",
+          "id": "51133772136610",
+          "price": 2099
+        },
+        {
+          "size": "Grey / 34",
+          "id": "51133772169378",
+          "price": 2099
+        },
+        {
+          "size": "Grey / 36",
+          "id": "51133772202146",
+          "price": 2099
+        },
+        {
+          "size": "Grey / 38",
+          "id": "51133772234914",
+          "price": 2099
+        }
+      ]
+    },
+    {
+      "url": "https://www.snitch.co.in/products/washed-baggy-jeans-4je150-01",
+      "store": "Snitch",
+      "type": "Bottom",
+      "style": "Street",
+      "collection": "Men",
+      "id": "store-10447334178978",
+      "name": "Washed Baggy Jeans",
+      "photo": "https://cdn.shopify.com/s/files/1/0420/7073/7058/files/1_b0b74579-6a9e-4393-a914-78a9daeb51e3.jpg?v=1796578536&width=480",
+      "variants": [
+        {
+          "size": "Blue / 28",
+          "id": "51133771808930",
+          "price": 2099
+        },
+        {
+          "size": "Blue / 30",
+          "id": "51133771841698",
+          "price": 2099
+        },
+        {
+          "size": "Blue / 32",
+          "id": "51133771874466",
+          "price": 2099
+        },
+        {
+          "size": "Blue / 34",
+          "id": "51133771907234",
+          "price": 2099
+        },
+        {
+          "size": "Blue / 36",
+          "id": "51133771940002",
+          "price": 2099
+        },
+        {
+          "size": "Blue / 38",
+          "id": "51133771972770",
+          "price": 2099
+        }
+      ]
+    },
+    {
+      "url": "https://www.snitch.co.in/products/grey-solid-sneakers-sh0205-01",
+      "store": "Snitch",
+      "type": "Shoes",
+      "style": "Street",
+      "collection": "Men",
+      "id": "store-10429258203298",
+      "name": "Evo Grey Casual Sneakers",
+      "photo": "https://cdn.shopify.com/s/files/1/0420/7073/7058/files/1_6f56adab-e769-4dd8-8176-59d238bbcaf4.jpg?v=1796032767&width=480",
+      "variants": [
+        {
+          "size": "Grey / 6",
+          "id": "51017017852066",
+          "price": 2499
+        },
+        {
+          "size": "Grey / 7",
+          "id": "51017017884834",
+          "price": 2499
+        },
+        {
+          "size": "Grey / 8",
+          "id": "51017017917602",
+          "price": 2499
+        },
+        {
+          "size": "Grey / 9",
+          "id": "51017017950370",
+          "price": 2499
+        },
+        {
+          "size": "Grey / 10",
+          "id": "51017017983138",
+          "price": 2499
+        },
+        {
+          "size": "Grey / 11",
+          "id": "51017018015906",
+          "price": 2499
+        }
+      ]
+    },
+    {
+      "url": "https://www.snitch.co.in/products/blue-solid-sneakers-sh0194-06",
+      "store": "Snitch",
+      "type": "Shoes",
+      "style": "Street",
+      "collection": "Men",
+      "id": "store-10388693418146",
+      "name": "Slide-Easy Denim Blue Sneaker Mules",
+      "photo": "https://cdn.shopify.com/s/files/1/0420/7073/7058/files/1_b14ae69f-22dd-43bf-92bf-5b949ebed4b8.jpg?v=1794394022&width=480",
+      "variants": [
+        {
+          "size": "Blue / 6",
+          "id": "50853800083618",
+          "price": 2299
+        },
+        {
+          "size": "Blue / 7",
+          "id": "50853800116386",
+          "price": 2299
+        },
+        {
+          "size": "Blue / 8",
+          "id": "50853800149154",
+          "price": 2299
+        },
+        {
+          "size": "Blue / 9",
+          "id": "50853800181922",
+          "price": 2299
+        },
+        {
+          "size": "Blue / 10",
+          "id": "50853800214690",
+          "price": 2299
+        },
+        {
+          "size": "Blue / 11",
+          "id": "50853800247458",
+          "price": 2299
+        }
+      ]
+    },
+    {
+      "url": "https://www.snitch.co.in/products/beige-solid-sneakers-sh0194-05",
+      "store": "Snitch",
+      "type": "Shoes",
+      "style": "Street",
+      "collection": "Men",
+      "id": "store-10388693385378",
+      "name": "Slide-Easy Beige Sneaker Mules",
+      "photo": "https://cdn.shopify.com/s/files/1/0420/7073/7058/files/1_ad2aacb0-0837-452e-b23b-03a9441edd90.jpg?v=1794394019&width=480",
+      "variants": [
+        {
+          "size": "Beige / 6",
+          "id": "50853799887010",
+          "price": 2299
+        },
+        {
+          "size": "Beige / 7",
+          "id": "50853799919778",
+          "price": 2299
+        },
+        {
+          "size": "Beige / 8",
+          "id": "50853799952546",
+          "price": 2299
+        },
+        {
+          "size": "Beige / 9",
+          "id": "50853799985314",
+          "price": 2299
+        },
+        {
+          "size": "Beige / 10",
+          "id": "50853800018082",
+          "price": 2299
+        },
+        {
+          "size": "Beige / 11",
+          "id": "50853800050850",
+          "price": 2299
+        }
+      ]
+    },
+    {
+      "url": "https://www.campusshoes.com/products/athero-wht-agate-gry-mens-walking-shoes",
+      "store": "Campus",
+      "type": "Shoes",
+      "style": "Sport",
+      "collection": "Men",
+      "id": "store-9717182791911",
+      "name": "ATHERO White Men's Walking Shoes",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ATHERO_22G-13499_WHT-AGATEGRY_01.webp?v=1789474046&width=480",
+      "variants": [
+        {
+          "size": "White / 6",
+          "id": "52637351149799",
+          "price": 1239,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ATHERO_22G-13499_WHT-AGATEGRY_02.jpg?v=1789474046&width=480"
+        },
+        {
+          "size": "White / 7",
+          "id": "52637351182567",
+          "price": 1239,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ATHERO_22G-13499_WHT-AGATEGRY_02.jpg?v=1789474046&width=480"
+        },
+        {
+          "size": "White / 8",
+          "id": "52637351215335",
+          "price": 1239,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ATHERO_22G-13499_WHT-AGATEGRY_02.jpg?v=1789474046&width=480"
+        },
+        {
+          "size": "White / 9",
+          "id": "52637351248103",
+          "price": 1239,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ATHERO_22G-13499_WHT-AGATEGRY_02.jpg?v=1789474046&width=480"
+        },
+        {
+          "size": "White / 10",
+          "id": "52637351280871",
+          "price": 1239,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/ATHERO_22G-13499_WHT-AGATEGRY_02.jpg?v=1789474046&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://www.campusshoes.com/products/post-black-silver-mens-running-shoes",
+      "store": "Campus",
+      "type": "Shoes",
+      "style": "Sport",
+      "collection": "Men",
+      "id": "store-9717183054055",
+      "name": "POST Black Men's Running Shoes",
+      "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/POST_22G-13511_BLACK-SILVER_01.webp?v=1789473830&width=480",
+      "variants": [
+        {
+          "size": "Black / 6",
+          "id": "52637352067303",
+          "price": 1334,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/POST_22G-13511_BLACK-SILVER_02.jpg?v=1789473830&width=480"
+        },
+        {
+          "size": "Black / 7",
+          "id": "52637352100071",
+          "price": 1334,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/POST_22G-13511_BLACK-SILVER_02.jpg?v=1789473830&width=480"
+        },
+        {
+          "size": "Black / 8",
+          "id": "52637352132839",
+          "price": 1334,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/POST_22G-13511_BLACK-SILVER_02.jpg?v=1789473830&width=480"
+        },
+        {
+          "size": "Black / 9",
+          "id": "52637352165607",
+          "price": 1334,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/POST_22G-13511_BLACK-SILVER_02.jpg?v=1789473830&width=480"
+        },
+        {
+          "size": "Black / 10",
+          "id": "52637352198375",
+          "price": 1334,
+          "photo": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/POST_22G-13511_BLACK-SILVER_02.jpg?v=1789473830&width=480"
+        }
+      ]
+    },
+    {
+      "url": "https://veirdo.in/products/stoner-things-red-oversized-textured-t-shirt",
+      "store": "Veirdo",
+      "type": "Top",
+      "style": "Street",
+      "collection": "Men",
+      "id": "store-15404949307447",
+      "name": "Stoner Things Red Oversized Textured T-shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/1982/7331/files/Artboard15-2026-10-10T104607.171.jpg?v=1791609448&width=480",
+      "variants": [
+        {
+          "size": "S",
+          "id": "67608966398007",
+          "price": 499
+        },
+        {
+          "size": "M",
+          "id": "67608966430775",
+          "price": 499
+        },
+        {
+          "size": "L",
+          "id": "67608966463543",
+          "price": 499
+        },
+        {
+          "size": "XL",
+          "id": "67608966496311",
+          "price": 499
+        },
+        {
+          "size": "XXL",
+          "id": "67608966529079",
+          "price": 499
+        }
+      ]
+    },
+    {
+      "url": "https://veirdo.in/products/fire-skull-white-oversized-textured-t-shirt",
+      "store": "Veirdo",
+      "type": "Top",
+      "style": "Street",
+      "collection": "Men",
+      "id": "store-15404948586551",
+      "name": "Fire Skull White Oversized Textured T-shirt",
+      "photo": "https://cdn.shopify.com/s/files/1/1982/7331/files/Artboard12-2026-10-10T103256.234.jpg?v=1791608663&width=480",
+      "variants": [
+        {
+          "size": "S",
+          "id": "67608955256887",
+          "price": 499
+        },
+        {
+          "size": "M",
+          "id": "67608955289655",
+          "price": 499
+        },
+        {
+          "size": "L",
+          "id": "67608955322423",
+          "price": 499
+        },
+        {
+          "size": "XL",
+          "id": "67608955355191",
+          "price": 499
+        },
+        {
+          "size": "XXL",
+          "id": "67608955387959",
+          "price": 499
+        }
+      ]
+    },
+    {
+      "url": "https://veirdo.in/products/swanwhite-minimalist-loopknit-loose-fit-streetwear-jogger",
+      "store": "Veirdo",
+      "type": "Bottom",
+      "style": "Sport",
+      "collection": "Men",
+      "id": "store-15404501532727",
+      "name": "Swanwhite Classic Straight Fit Jogger",
+      "photo": "https://cdn.shopify.com/s/files/1/1982/7331/files/Artboard37_70.jpg?v=1791535753&width=480",
+      "variants": [
+        {
+          "size": "M",
+          "id": "67606559653943",
+          "price": 1099
+        },
+        {
+          "size": "L",
+          "id": "67606559686711",
+          "price": 1099
+        },
+        {
+          "size": "XL",
+          "id": "67606559719479",
+          "price": 1099
+        }
+      ]
+    },
+    {
+      "url": "https://veirdo.in/products/skipper-blue-minimalist-loopknit-loose-fit-streetwear-jogger",
+      "store": "Veirdo",
+      "type": "Bottom",
+      "style": "Sport",
+      "collection": "Men",
+      "id": "store-15404500615223",
+      "name": "Skipper Blue Classic Straight Fit Jogger",
+      "photo": "https://cdn.shopify.com/s/files/1/1982/7331/files/Artboard25_100.jpg?v=1791535391&width=480",
+      "variants": [
+        {
+          "size": "S",
+          "id": "67606556409911",
+          "price": 1099
+        },
+        {
+          "size": "M",
+          "id": "67606556442679",
+          "price": 1099
+        },
+        {
+          "size": "L",
+          "id": "67606556475447",
+          "price": 1099
+        },
+        {
+          "size": "XL",
+          "id": "67606556508215",
+          "price": 1099
+        },
+        {
+          "size": "XXL",
+          "id": "67606556540983",
+          "price": 1099
+        }
+      ]
+    }
+  ]
+}
